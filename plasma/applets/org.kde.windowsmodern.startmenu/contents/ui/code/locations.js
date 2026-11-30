@@ -1,7 +1,8 @@
 /***************************************************************************
  *   License: GPL-3.0-or-later
  *
- *   The Start menu's Places shortcuts (SystemLocationsColumn).
+ *   The Start menu's folder shortcuts, shown as icons next to the power
+ *   button (Windows 11: Settings → Personalisation → Start → Folders).
  *   Plasmoid.configuration.rightColumnItems picks and orders them by key.
  ***************************************************************************/
 .pragma library
@@ -28,7 +29,7 @@ var all = [
     { key: "thispc",    text: QT_TR_NOOP("This PC"),      icon: "computer",               command: "dolphin" },
     { key: "update",    text: QT_TR_NOOP("Update"),       icon: "system-software-update", command: autoUpdateCommand },
     // Run opens the user's terminal (General/TerminalApplication), not
-    // KRunner: the menu's search box already launches by name.
+    // KRunner: the search box at the top already launches by name.
     { key: "run",       text: QT_TR_NOOP("Run..."),       icon: "system-run",             command: "T=$(kreadconfig6 --file kdeglobals --group General --key TerminalApplication); command -v ${T:-konsole} >/dev/null 2>&1 && exec ${T:-konsole} || exec alacritty" },
     { key: "settings",  text: QT_TR_NOOP("Settings"),     icon: "preferences-system",     command: "systemsettings" }
 ];

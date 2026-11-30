@@ -2,7 +2,7 @@
  *   License: GPL-3.0-or-later
  *   Author: Jeysef
  *
- *   Power options popup for the "Shut down" split button.  Rendered as
+ *   Power options popup for the footer's power button.  Rendered as
  *   an in-dialog floating panel (NOT a separate PlasmaComponents3.Menu
  *   window) so the parent dialog's hideOnWindowDeactivate does not fire
  *   and close the whole start menu.

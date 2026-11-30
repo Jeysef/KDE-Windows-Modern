@@ -2,9 +2,9 @@
  *   License: GPL-3.0-or-later
  *   Author: Jeysef
  *
- *   StartAllBack-style pinned page: a vertical list of favorite apps using
- *   ListItemDelegate.  The "All apps >" header toggle asks the shell to
- *   swap the left column to the full alphabetical list.
+ *   Windows 11 pinned page: favorite apps as a grid of icons
+ *   (GridItemDelegate). The "All apps >" header toggle asks the shell to
+ *   swap in the full alphabetical list.
  ***************************************************************************/
 
 import QtQuick
@@ -25,22 +25,29 @@ ColumnLayout {
     signal showAllAppsRequested
     signal keyNavUpFromList
 
+    // Windows 11 shows pinned apps six to a row.
+    readonly property int columns: 6
+
     function tryActivate(row) {
         if (favoritesListView.count > 0) {
             favoritesListView.currentIndex = Math.min(row, favoritesListView.count - 1);
+            favoritesListView.forceActiveFocus();
         }
     }
 
     function navigateUp() {
-        if (favoritesListView.count > 0) {
-            favoritesListView.currentIndex = Math.max(0, favoritesListView.currentIndex - 1);
+        if (favoritesListView.currentIndex < columns) {
+            favoritesListView.currentIndex = -1;
+            pinnedPage.keyNavUpFromList();
+        } else {
+            favoritesListView.moveCurrentIndexUp();
         }
     }
 
     function navigateDown() {
-        if (favoritesListView.count > 0) {
-            favoritesListView.currentIndex = Math.min(favoritesListView.count - 1, favoritesListView.currentIndex + 1);
-        }
+        if (favoritesListView.count === 0) return;
+        if (favoritesListView.currentIndex < 0) favoritesListView.currentIndex = 0;
+        else favoritesListView.moveCurrentIndexDown();
     }
 
     function activateCurrent() {
@@ -76,21 +83,21 @@ ColumnLayout {
         }
     }
 
-    // ── Pinned favorites vertical list ──────────────────────────────────
-    ListView {
+    // ── Pinned favorites grid ────────────────────────────────────────────
+    GridView {
         id: favoritesListView
         Layout.fillWidth: true
         Layout.fillHeight: true
         clip: true
         interactive: true
-        spacing: Kirigami.Units.smallSpacing / 2
         boundsBehavior: Flickable.StopAtBounds
         currentIndex: -1
+        keyNavigationEnabled: true
 
-        // Drag-reorder tracking.  draggingIndex is the index currently
-        // being dragged (or -1); dropTargetIndex is where it would land
-        // if released (or -1).  Delegates read these to show the drop
-        // indicator and lift the dragged row.
+        cellWidth: Math.floor(width / pinnedPage.columns)
+        cellHeight: Math.round(Kirigami.Units.gridUnit * 4.6)
+
+        // Drag-reorder tracking, read by GridItemDelegate.
         property int draggingIndex: -1
         property int dropTargetIndex: -1
 
@@ -98,18 +105,13 @@ ColumnLayout {
             policy: PlasmaComponents3.ScrollBar.AsNeeded
         }
 
-        delegate: ListItemDelegate {
-            iconSize: Kirigami.Units.iconSizes.smallMedium
-            dragEnabled: true
-        }
+        delegate: GridItemDelegate {}
 
         highlightMoveDuration: 0
 
         Keys.onUpPressed: event => {
-            if (currentIndex <= 0) {
-                event.accepted = true;
-                pinnedPage.keyNavUpFromList();
-            }
+            event.accepted = true;
+            pinnedPage.navigateUp();
         }
     }
 }

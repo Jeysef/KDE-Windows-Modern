@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: windows-modern\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 16:35+0100\n"
+"POT-Creation-Date: 2026-11-30 16:38+0100\n"
 "PO-Revision-Date: 2026-11-18 07:22+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -22,43 +22,43 @@ msgstr ""
 msgid "General"
 msgstr "Général"
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:22
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:23
 msgid "Home"
 msgstr "Dossier personnel"
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:23
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:24
 msgid "Documents"
 msgstr "Documents"
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:24
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:25
 msgid "Pictures"
 msgstr "Images"
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:25
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:26
 msgid "Music"
 msgstr "Musique"
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:26
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:27
 msgid "Downloads"
 msgstr "Téléchargements"
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:27
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:28
 msgid "Recent Items"
 msgstr "Éléments récents"
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:28
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:29
 msgid "This PC"
 msgstr "Ce PC"
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:29
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:30
 msgid "Update"
 msgstr "Mises à jour"
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:32
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:33
 msgid "Run..."
 msgstr "Exécuter..."
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:33
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:34
 #: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/pages/SearchPage.qml:132
 msgid "Settings"
 msgstr "Paramètres"
@@ -93,14 +93,9 @@ msgctxt "@info:tooltip"
 msgid "Open the Start menu"
 msgstr "Ouvrir le menu Démarrer"
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/BottomBar.qml:53
-msgid "Search programs and files"
-msgstr "Rechercher des applications et des fichiers"
-
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/BottomBar.qml:147
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/ShutdownMenu.qml:124
-msgid "Shut down"
-msgstr "Arrêter"
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/SearchBar.qml:46
+msgid "Search for apps, settings, and documents"
+msgstr "Rechercher des applications, des paramètres et des documents"
 
 #: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/ShutdownMenu.qml:75
 msgid "Lock"
@@ -118,11 +113,23 @@ msgstr "Mettre en veille"
 msgid "Restart"
 msgstr "Redémarrer"
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/SystemLocationsColumn.qml:94
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/ShutdownMenu.qml:124
+msgid "Shut down"
+msgstr "Arrêter"
+
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/StartFooter.qml:70
+msgid "Manage account"
+msgstr "Gérer le compte"
+
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/StartFooter.qml:137
 msgid "No software updater found. Choose one in the Start menu settings."
 msgstr ""
 "Aucun gestionnaire de mises à jour trouvé. Choisissez-en un dans les "
 "paramètres du menu Démarrer."
+
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/StartFooter.qml:154
+msgid "Power"
+msgstr "Alimentation"
 
 #: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:73
 #: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:230
@@ -160,8 +167,8 @@ msgid "Left bottom"
 msgstr "En bas à gauche"
 
 #: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:148
-msgid "Show places column"
-msgstr "Afficher la colonne des emplacements"
+msgid "Show folders next to the power button"
+msgstr "Afficher les dossiers à côté du bouton d'alimentation"
 
 #: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:153
 msgid "All apps sort"
@@ -248,12 +255,8 @@ msgstr "Applications (*.desktop)"
 msgid "Edit Applications…"
 msgstr "Modifier les applications…"
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/MenuRepresentation.qml:364
-msgid "Places"
-msgstr "Emplacements"
-
 #: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/pages/AllAppsPage.qml:72
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/pages/PinnedPage.qml:73
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/pages/PinnedPage.qml:80
 msgid "All apps"
 msgstr "Toutes les applications"
 
@@ -261,7 +264,7 @@ msgstr "Toutes les applications"
 msgid "Back"
 msgstr "Retour"
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/pages/PinnedPage.qml:60
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/pages/PinnedPage.qml:67
 msgid "Pinned"
 msgstr "Épinglées"
 

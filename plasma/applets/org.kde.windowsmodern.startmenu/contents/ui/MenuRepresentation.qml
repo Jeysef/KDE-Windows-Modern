@@ -21,7 +21,6 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
-import Qt5Compat.GraphicalEffects
 
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
@@ -30,7 +29,6 @@ import org.kde.plasma.components as PlasmaComponents3
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.plasma5support as Plasma5Support
 import org.kde.kitemmodels 1.0 as KItemModels
-import org.kde.coreaddons as KCoreAddons
 
 import "components"
 import "pages"
@@ -74,7 +72,7 @@ Item {
                          ? PlasmaCore.Dialog.SolidBackground
                          : PlasmaCore.Dialog.StandardBackground
 
-        property bool searching: bottomBarContent.searchText !== ""
+        property bool searching: searchBar.searchText !== ""
 
         // Left-column state: 0 = pinned, 1 = all apps, 2 = search results
         property int leftColumnState: 0
@@ -114,7 +112,7 @@ Item {
         }
 
         function reset() {
-            bottomBarContent.searchText = "";
+            searchBar.searchText = "";
             leftColumnState = 0;
             // Nothing highlighted until hovered or picked with the arrow keys,
             // as on Windows (a ListView makes its first item current as soon
@@ -124,7 +122,7 @@ Item {
             // Reset the search filter pills to "All".
             searchPage.resultsView.singleRunner = "";
             // Defer focus until the dialog has finished laying out.
-            Qt.callLater(bottomBarContent.focusSearch);
+            Qt.callLater(searchBar.focusSearch);
         }
 
         function closeMenu() {
@@ -181,15 +179,10 @@ Item {
         FocusScope {
             id: rootItem
 
-            readonly property int leftColumnWidth: Kirigami.Units.gridUnit * 14
-            readonly property int rightColumnWidth: Kirigami.Units.gridUnit * 10
-            // Height derived from ~10 list rows + header + padding rather
-            // than a fixed grid-unit count.
-            readonly property int rowHeight: Kirigami.Units.gridUnit * 2
-            readonly property int mainContentHeight: rowHeight * 12 + Kirigami.Units.gridUnit * 2
-
-            width: leftColumnWidth + rightColumnWidth + Kirigami.Units.gridUnit * 3
-            height: mainContentHeight + bottomBar.height + Kirigami.Units.gridUnit * 3
+            // Windows 11 proportions: about 640 x 720 px at the default
+            // font; six pinned columns, five rows before scrolling.
+            width: Kirigami.Units.gridUnit * 36
+            height: Kirigami.Units.gridUnit * 40
             focus: true
 
             // Note: do NOT auto-redirect to the search field here.
@@ -211,7 +204,6 @@ Item {
                 }
             }
 
-            KCoreAddons.KUser { id: kuser }
 
             KItemModels.KSortFilterProxyModel {
                 id: sortedAppsModel
@@ -236,161 +228,108 @@ Item {
                 property var favoritesModel: sourceModel ? sourceModel.favoritesModel : null
             }
 
-            // ── Two-column main content area ──────────────────────────────
-            RowLayout {
-                id: mainColumns
+            // ── Windows 11 layout: search on top, one page, footer band ───
+            SearchBar {
+                id: searchBar
                 anchors.top: parent.top
                 anchors.left: parent.left
                 anchors.right: parent.right
-                anchors.bottom: bottomBar.top
-                anchors.topMargin: Kirigami.Units.gridUnit
+                anchors.topMargin: Kirigami.Units.gridUnit * 1.5
+                anchors.leftMargin: Kirigami.Units.gridUnit * 2
+                anchors.rightMargin: Kirigami.Units.gridUnit * 2
+
+                onSearchTextChanged: {
+                    // Explicitly push the query to Milou ResultsView.
+                    searchPage.resultsView.queryString = searchBar.searchText;
+                    // Reset scroll to top on new query — only when
+                    // the search page is active to avoid warnings
+                    // from setting properties on a non-visible view.
+                    if (root.leftColumnState === 2) {
+                        searchPage.resultsView.contentY = 0;
+                        searchPage.resultsView.currentIndex = 0;
+                    }
+                }
+                onSearchFocusResults: rootItem.focusActivePageResults()
+                onSearchNavUp: {
+                    if (root.leftColumnState === 0) pinnedPage.navigateUp();
+                    else if (root.leftColumnState === 1) allAppsPage.navigateUp();
+                    else if (root.leftColumnState === 2) searchPage.navigateUp();
+                }
+                onSearchNavDown: {
+                    if (root.leftColumnState === 0) pinnedPage.navigateDown();
+                    else if (root.leftColumnState === 1) allAppsPage.navigateDown();
+                    else if (root.leftColumnState === 2) searchPage.navigateDown();
+                }
+                onSearchActivateFirstResult: {
+                    rootItem.activateCurrentItem();
+                }
+                onSearchEscapePressed: {
+                    if (searchBar.searchText !== "") {
+                        searchBar.searchText = "";
+                    } else {
+                        root.closeMenu();
+                    }
+                }
+                onTabOut: rootItem.focusActivePageResults()
+            }
+
+            // ── Page: pinned / all apps / search results ──────────────────
+            ColumnLayout {
+                id: pageArea
+                anchors.top: searchBar.bottom
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.bottom: footerBand.top
+                anchors.topMargin: Kirigami.Units.gridUnit * 1.5
                 anchors.bottomMargin: Kirigami.Units.gridUnit
-                anchors.leftMargin: Kirigami.Units.gridUnit
-                anchors.rightMargin: Kirigami.Units.gridUnit
-                spacing: 0
+                anchors.leftMargin: Kirigami.Units.gridUnit * 2
+                anchors.rightMargin: Kirigami.Units.gridUnit * 2
+                spacing: Kirigami.Units.smallSpacing
 
-                // ── Left column: pinned / all-apps / search ─────────────────
-                ColumnLayout {
-                    id: leftColumn
+                PinnedPage {
+                    id: pinnedPage
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    Layout.preferredWidth: rootItem.leftColumnWidth
-                    Layout.rightMargin: Kirigami.Units.mediumSpacing
-                    spacing: Kirigami.Units.smallSpacing
-
-                    PinnedPage {
-                        id: pinnedPage
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
-                        visible: root.leftColumnState === 0
-                        onShowAllAppsRequested: {
-                            allAppsPage.allAppsList.currentIndex = -1;
-                            root.leftColumnState = 1;
-                        }
-                        onKeyNavUpFromList: bottomBarContent.focusSearch()
+                    visible: root.leftColumnState === 0
+                    onShowAllAppsRequested: {
+                        allAppsPage.allAppsList.currentIndex = -1;
+                        root.leftColumnState = 1;
                     }
-
-                    AllAppsPage {
-                        id: allAppsPage
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
-                        visible: root.leftColumnState === 1
-                        onBackRequested: {
-                            root.leftColumnState = 0;
-                        }
-                        onKeyNavUpFromList: bottomBarContent.focusSearch()
-                    }
-
-                    SearchPage {
-                        id: searchPage
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
-                        visible: root.leftColumnState === 2
-                        onContextMenuRequested: function(actions, x, y, context) {
-                            var pos = searchPage.mapToItem(sharedContextMenu, x, y)
-                            sharedContextMenu.open(actions, pos.x, pos.y, context)
-                        }
-                    }
+                    onKeyNavUpFromList: searchBar.focusSearch()
                 }
 
-                // ── Vertical separator ───────────────────────────────────────
-                Rectangle {
-                    id: columnSeparator
-                    Layout.preferredWidth: 1
-                    Layout.fillHeight: true
-                    color: Kirigami.Theme.textColor
-                    opacity: Theme.separatorOpacity
-                }
-
-                // ── Right column: avatar + system locations ────────────────
-                ColumnLayout {
-                    id: rightColumn
+                AllAppsPage {
+                    id: allAppsPage
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    Layout.preferredWidth: rootItem.rightColumnWidth
-                    Layout.rightMargin: Kirigami.Units.mediumSpacing
-                    spacing: Kirigami.Units.smallSpacing
-                    visible: Plasmoid.configuration.showRightColumn
-
-                    // ── User avatar (circular) ──────────────────────────────
-                    Item {
-                        id: avatarArea
-                        Layout.alignment: Qt.AlignHCenter
-                        Layout.topMargin: Kirigami.Units.smallSpacing
-                        Layout.bottomMargin: Kirigami.Units.smallSpacing
-                        width: Kirigami.Units.iconSizes.medium
-                        height: width
-
-                        Image {
-                            id: userAvatar
-                            anchors.fill: parent
-                            source: {
-                                var faceUrl = kuser.faceIconUrl.toString()
-                                if (faceUrl !== "") return faceUrl
-                                return "file:///usr/share/icons/breeze/apps/48/kuser.svg"
-                            }
-                            cache: false
-                            fillMode: Image.PreserveAspectCrop
-                            visible: source !== ""
-                            layer.enabled: true
-                            layer.effect: OpacityMask {
-                                maskSource: Rectangle {
-                                    width: avatarArea.width
-                                    height: avatarArea.height
-                                    radius: avatarArea.width / 2
-                                }
-                            }
-                        }
-
-                        Rectangle {
-                            anchors.fill: parent
-                            radius: width / 2
-                            color: "transparent"
-                            border.width: 1
-                            border.color: Qt.rgba(Kirigami.Theme.textColor.r,
-                                                   Kirigami.Theme.textColor.g,
-                                                   Kirigami.Theme.textColor.b, Theme.buttonBorderOpacity)
-                        }
-
-                        MouseArea {
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: executable.exec("systemsettings kcm_users")
-                        }
+                    visible: root.leftColumnState === 1
+                    onBackRequested: {
+                        root.leftColumnState = 0;
                     }
+                    onKeyNavUpFromList: searchBar.focusSearch()
+                }
 
-                    PlasmaComponents3.Label {
-                        text: i18n("Places")
-                        color: Kirigami.Theme.textColor
-                        font.pointSize: Kirigami.Theme.defaultFont.pointSize * 0.95
-                        font.weight: Font.DemiBold
-                        Layout.leftMargin: Kirigami.Units.largeSpacing
-                    }
-
-                    SystemLocationsColumn {
-                        id: systemLocations
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
-                        executable: executable
+                SearchPage {
+                    id: searchPage
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    visible: root.leftColumnState === 2
+                    onContextMenuRequested: function(actions, x, y, context) {
+                        var pos = searchPage.mapToItem(sharedContextMenu, x, y)
+                        sharedContextMenu.open(actions, pos.x, pos.y, context)
                     }
                 }
             }
 
-            // ── Compound bottom bar: [Search field] + [Shut down >] ────────
+            // ── Footer band: user · folders · power ──────────────────────
             Rectangle {
-                id: bottomBar
-                width: parent.width
-                height: bottomBarContent.implicitHeight + Kirigami.Units.gridUnit
-                anchors.bottom: parent.bottom
-                anchors.bottomMargin: Kirigami.Units.gridUnit
+                id: footerBand
                 anchors.left: parent.left
-                anchors.leftMargin: Kirigami.Units.gridUnit
                 anchors.right: parent.right
-                anchors.rightMargin: Kirigami.Units.gridUnit
-                Kirigami.Theme.colorSet: Kirigami.Theme.Header
-                Kirigami.Theme.inherit: false
-                color: "transparent"
+                anchors.bottom: parent.bottom
+                height: startFooter.implicitHeight + Kirigami.Units.gridUnit * 1.5
+                color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g,
+                               Kirigami.Theme.textColor.b, Theme.buttonFlatBackgroundOpacity / 2)
 
                 Rectangle {
                     anchors.top: parent.top
@@ -400,50 +339,19 @@ Item {
                     opacity: Theme.separatorOpacity
                 }
 
-                BottomBar {
-                    id: bottomBarContent
+                StartFooter {
+                    id: startFooter
                     anchors.left: parent.left
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
-
-                    onSearchTextChanged: {
-                        // Explicitly push the query to Milou ResultsView.
-                        searchPage.resultsView.queryString = bottomBarContent.searchText;
-                        // Reset scroll to top on new query — only when
-                        // the search page is active to avoid warnings
-                        // from setting properties on a non-visible view.
-                        if (root.leftColumnState === 2) {
-                            searchPage.resultsView.contentY = 0;
-                            searchPage.resultsView.currentIndex = 0;
-                        }
-                    }
-                    onSearchFocusResults: rootItem.focusActivePageResults()
-                    onSearchNavUp: {
-                        if (root.leftColumnState === 0) pinnedPage.navigateUp();
-                        else if (root.leftColumnState === 1) allAppsPage.navigateUp();
-                        else if (root.leftColumnState === 2) searchPage.navigateUp();
-                    }
-                    onSearchNavDown: {
-                        if (root.leftColumnState === 0) pinnedPage.navigateDown();
-                        else if (root.leftColumnState === 1) allAppsPage.navigateDown();
-                        else if (root.leftColumnState === 2) searchPage.navigateDown();
-                    }
-                    onSearchActivateFirstResult: {
-                        rootItem.activateCurrentItem();
-                    }
-                    onSearchEscapePressed: {
-                        if (bottomBarContent.searchText !== "") {
-                            bottomBarContent.searchText = "";
-                        } else {
-                            root.closeMenu();
-                        }
-                    }
-                    onTabOut: rootItem.focusActivePageResults()
+                    anchors.leftMargin: Kirigami.Units.gridUnit * 2
+                    anchors.rightMargin: Kirigami.Units.gridUnit * 2
+                    executable: executable
+                    onLaunched: root.closeMenu()
                     onPowerMenuRequested: {
-                        powerMenu.visualParent = bottomBarContent.splitButton;
+                        powerMenu.visualParent = startFooter.powerButton;
                         powerMenu.open();
                     }
-                    onPowerShutdownRequested: powerMenu.triggerShutdown()
                 }
             }
 
@@ -452,7 +360,7 @@ Item {
                 id: powerMenu
                 anchors.fill: parent
                 onClosed: {
-                    bottomBarContent.focusSearch();
+                    searchBar.focusSearch();
                 }
             }
 
@@ -599,7 +507,7 @@ Item {
                         reset();
                     } else if (root.leftColumnState === 1) {
                         root.leftColumnState = 0;
-                        bottomBarContent.focusSearch();
+                        searchBar.focusSearch();
                     } else {
                         root.closeMenu();
                     }
@@ -609,7 +517,7 @@ Item {
                 // Backspace from a list: delete last search char.
                 if (event.key === Qt.Key_Backspace) {
                     event.accepted = true;
-                    bottomBarContent.searchText = bottomBarContent.searchText.slice(0, -1);
+                    searchBar.searchText = searchBar.searchText.slice(0, -1);
                     return;
                 }
 
@@ -633,7 +541,7 @@ Item {
                 if (event.text !== "" && event.text !== "\t"
                         && !(event.modifiers & Qt.ControlModifier)) {
                     event.accepted = true;
-                    bottomBarContent.searchText = bottomBarContent.searchText + event.text;
+                    searchBar.searchText = searchBar.searchText + event.text;
                 }
             }
         }

@@ -180,7 +180,7 @@ Item {
                     onClicked: {
                         resultsView.singleRunner = modelData.runner;
                         // Force re-query: reset and re-apply the query
-                        var q = bottomBarContent.searchText;
+                        var q = searchBar.searchText;
                         resultsView.queryString = "";
                         resultsView.queryString = q;
                     }
@@ -437,7 +437,7 @@ Item {
         Keys.onUpPressed: event => {
             if (currentIndex <= 0) {
                 event.accepted = true;
-                bottomBarContent.focusSearch();
+                searchBar.focusSearch();
             }
         }
     }

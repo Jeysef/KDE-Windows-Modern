@@ -145,7 +145,7 @@ KCM.SimpleKCM {
         // ── Show places column ─────────────────────────────────────────
         CheckBox {
             id: showRightColumn
-            Kirigami.FormData.label: i18n("Show places column")
+            Kirigami.FormData.label: i18n("Show folders next to the power button")
         }
 
         // ── All apps sort ──────────────────────────────────────────────
