@@ -17,6 +17,12 @@ the `Version` field shared by every component's metadata.
 
 ### Changed
 
+- Start menu: Windows 11 layout. Search box on top, pinned apps as a
+  six-column icon grid, and a footer with the user, the Places shortcuts
+  (they were a right-hand column, now icons next to the power button, as
+  Windows 11's Start folders) and a power button that opens the power
+  menu instead of shutting down from its left half. A Settings shortcut
+  joins them.
 - Quick Settings: its texts go through KDE's i18n (they used `qsTr`,
   which Plasma never translates).
 - Start menu: "Run..." opens the terminal; the separate Terminal entry is
