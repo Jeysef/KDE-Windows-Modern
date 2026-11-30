@@ -1,0 +1,770 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-17 16:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/backend.cpp:338
+msgctxt "Show all user Places"
+msgid "%1 more Place…"
+msgid_plural "%1 more Places…"
+msgstr[0] ""
+msgstr[1] ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/backend.cpp:422
+msgid "Recent Downloads"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/backend.cpp:424
+msgid "Recent Connections"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/backend.cpp:426
+msgid "Recent Places"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/backend.cpp:435
+msgctxt "@action:inmenu"
+msgid "Forget Recent Downloads"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/backend.cpp:437
+msgctxt "@action:inmenu"
+msgid "Forget Recent Connections"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/backend.cpp:439
+msgctxt "@action:inmenu"
+msgid "Forget Recent Places"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/backend.cpp:441
+msgctxt "@action:inmenu"
+msgid "Forget Recent Files"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/backend.cpp:581
+msgid "Activate Previous Task Manager Entry"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/backend.cpp:588
+msgid "Activate Next Task Manager Entry"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/backend.cpp:595
+msgid "Move Active Task Manager Entry Backward"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/backend.cpp:603
+msgid "Move Active Task Manager Entry Forward"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/backend.cpp:612
+msgid "Activate Task Manager Entry %1"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/AudioStream.qml:94
+msgctxt "@action:button"
+msgid "Unmute"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/AudioStream.qml:94
+msgctxt "@action:button"
+msgid "Mute"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/AudioStream.qml:95
+msgctxt "@info:tooltip %1 is the window title"
+msgid "Unmute %1"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/AudioStream.qml:95
+msgctxt "@info:tooltip %1 is the window title"
+msgid "Mute %1"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml:49
+msgctxt "@label for several checkboxes"
+msgid "General:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml:50
+msgctxt "@option:check section General"
+msgid "Show small window previews when hovering over tasks"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml:55
+msgctxt "@option:check section General"
+msgid "Hide other windows when hovering over previews"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml:55
+msgctxt "@option:check section General"
+msgid "Hide other windows when hovering over tooltips"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml:60
+msgctxt "@option:check section General"
+msgid "Show an indicator when a task is playing audio"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml:70
+msgctxt "@option:check section General"
+msgid "Mute task when clicking indicator"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml:78
+msgctxt "@option:check section General"
+msgid "Show media and volume controls in tooltip"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml:86
+msgctxt "@option:check section General"
+msgid "Fill free space on panel"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml:98
+msgctxt "@label:listbox"
+msgid "Maximum task width:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml:101
+msgctxt "@item:inlistbox how wide a task item should be"
+msgid "Narrow"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml:102
+msgctxt "@item:inlistbox how wide a task item should be"
+msgid "Medium"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml:103
+msgctxt "@item:inlistbox how wide a task item should be"
+msgid "Wide"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml:114
+msgctxt ""
+"@label for radio button group, completes sentence: … when panel is low on "
+"space etc."
+msgid "Use multi-column view:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml:115
+msgctxt ""
+"@label for radio button group, completes sentence: … when panel is low on "
+"space etc."
+msgid "Use multi-row view:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml:121
+msgctxt "@option:radio Never use multi-column view for Task Manager"
+msgid "Never"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml:131
+msgctxt "@option:radio completes sentence: Use multi-column/row view"
+msgid "When panel is low on space and thick enough"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml:141
+msgctxt "@option:radio completes sentence: Use multi-column/row view"
+msgid "Always when panel is thick enough"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml:148
+msgctxt "@label:spinbox maximum number of columns for tasks"
+msgid "Maximum columns:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml:149
+msgctxt "@label:spinbox maximum number of rows for tasks"
+msgid "Maximum rows:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml:159
+msgctxt "@label:listbox"
+msgid "Spacing between icons:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml:163
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Small"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml:167
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Normal"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigAppearance.qml:171
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Large"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:50
+msgctxt "@info"
+msgid ""
+"If you're using this setting to work around an application that demands "
+"attention too often, first look for a setting in the app to disable that "
+"behavior. If you don't find one, consider reporting this as a bug to the "
+"app's developer."
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:66
+msgctxt "@label:listbox how to group tasks"
+msgid "Group:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:70
+msgctxt "@item:inlistbox how to group tasks"
+msgid "Do not group"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:71
+msgctxt "@item:inlistbox how to group tasks"
+msgid "By program name"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:77
+msgctxt "@label:listbox completes sentence like: … cycles through tasks"
+msgid "Clicking grouped task:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:84
+msgctxt ""
+"@item:inlistbox Completes the sentence 'Clicking grouped task cycles through "
+"tasks' "
+msgid "Cycles through tasks"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:85
+msgctxt ""
+"@item:inlistbox Completes the sentence 'Clicking grouped task shows small "
+"window previews' "
+msgid "Shows small window previews"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:86
+msgctxt ""
+"@item:inlistbox Completes the sentence 'Clicking grouped task shows large "
+"window previews' "
+msgid "Shows large window previews"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:87
+msgctxt ""
+"@item:inlistbox Completes the sentence 'Clicking grouped task shows textual "
+"list' "
+msgid "Shows textual list"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:98
+msgctxt "@info displayed as InlineMessage"
+msgid ""
+"The compositor does not support displaying windows side by side, so a "
+"textual list will be displayed instead."
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:108
+msgctxt "@option:check grouped task"
+msgid "Combine into single button"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:115
+msgctxt "@option:check grouped task"
+msgid "Group only when the Task Manager is full"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:127
+msgctxt "@label:listbox sort tasks in grouped task"
+msgid "Sort:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:134
+msgctxt "@item:inlistbox sort tasks in grouped task"
+msgid "Do not sort"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:138
+msgctxt "@item:inlistbox sort tasks in grouped task"
+msgid "Manually"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:142
+msgctxt "@item:inlistbox sort tasks in grouped task"
+msgid "Alphabetically"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:146
+msgctxt "@item:inlistbox sort tasks in grouped task"
+msgid "By desktop"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:150
+msgctxt "@item:inlistbox sort tasks in grouped task"
+msgid "By activity"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:154
+msgctxt "@item:inlistbox sort tasks in grouped task"
+msgid "By horizontal window position"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:165
+msgctxt "@option:check configure task sorting"
+msgid "Keep launchers separate"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:172
+msgctxt "@option:check for icons-and-text task manager"
+msgid "Hide launchers after application startup"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:182
+msgctxt ""
+"@label for checkbox Part of a sentence: 'Clicking active task minimizes the "
+"task'"
+msgid "Clicking active task:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:183
+msgctxt ""
+"@option:check Part of a sentence: 'Clicking active task minimizes the task'"
+msgid "Minimizes the task"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:188
+msgctxt "@label:listbox completes sentence like: … does nothing"
+msgid "Middle-clicking any task:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:192
+msgctxt ""
+"@item:inlistbox Part of a sentence: 'Middle-clicking any task does nothing'"
+msgid "Does nothing"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:193
+msgctxt ""
+"@item:inlistbox Part of a sentence: 'Middle-clicking any task closes window "
+"or group'"
+msgid "Closes window or group"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:194
+msgctxt ""
+"@item:inlistbox Part of a sentence: 'Middle-clicking any task opens a new "
+"window'"
+msgid "Opens a new window"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:195
+msgctxt ""
+"@item:inlistbox Part of a sentence: 'Middle-clicking any task minimizes/"
+"restores window or group'"
+msgid "Minimizes/Restores window or group"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:196
+msgctxt ""
+"@item:inlistbox Part of a sentence: 'Middle-clicking any task toggles "
+"grouping'"
+msgid "Toggles grouping"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:197
+msgctxt ""
+"@item:inlistbox Part of a sentence: 'Middle-clicking any task brings it to "
+"the current virtual desktop'"
+msgid "Brings it to the current virtual desktop"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:207
+msgctxt ""
+"@label:listbox Part of a sentence: 'Scrolling behavior does nothing/cycles "
+"through tasks/cycles through the selected task's windows/adjusts the hovered "
+"task’s volume''"
+msgid "Scrolling behavior:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:211
+msgctxt "@item:inlistbox Part of a sentence: 'Scrolling behavior does nothing'"
+msgid "Does nothing"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:212
+msgctxt ""
+"@item:inlistbox Part of a sentence: 'Scrolling behavior cycles through all "
+"tasks'"
+msgid "Cycles through all tasks"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:213
+msgctxt ""
+"@item:inlistbox Part of a sentence: 'Scrolling behavior cycles through the "
+"hovered task's windows'"
+msgid "Cycles through the hovered task’s windows"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:214
+msgctxt ""
+"@item:inlistbox Part of a sentence: 'Scrolling behavior adjusts the hovered "
+"task’s volume'"
+msgid "Adjusts the hovered task’s volume"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:222
+msgctxt "@option:check mouse wheel task cycling"
+msgid "Skip minimized tasks"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:232
+msgctxt ""
+"@label for checkbox group, completes sentence like: … from current screen"
+msgid "Show only tasks:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:233
+msgctxt "@option:check completes sentence: show only tasks"
+msgid "From the current desktop"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:238
+msgctxt "@option:check completes sentence: show only tasks"
+msgid "From the current activity"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:243
+msgctxt "@option:check completes sentence: show only tasks"
+msgid "From the current screen"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:248
+msgctxt "@option:check completes sentence: show only tasks"
+msgid "That are minimized"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:257
+msgctxt ""
+"@label for checkbox, completes sentence: … unhide if window wants attention"
+msgid "When panel is hidden:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:258
+msgctxt "@option:check completes sentence: When panel is hidden"
+msgid "Unhide when a window wants attention"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:273
+msgctxt "@label for radiobutton group completes sentence like: … on the bottom"
+msgid "New tasks appear:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:277
+msgctxt "@option:check completes sentence: New tasks appear"
+msgid "On the bottom"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:281
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:300
+msgctxt "@option:check completes sentence: New tasks appear"
+msgid "To the right"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:283
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:298
+msgctxt "@option:check completes sentence: New tasks appear"
+msgid "To the left"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ConfigBehavior.qml:294
+msgctxt "@option:check completes sentence: New tasks appear"
+msgid "On the top"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/config.qml:13
+msgctxt "@title:group for configuration dialog page"
+msgid "Appearance"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/config.qml:18
+msgctxt "@title:group for configuration dialog page"
+msgid "Behavior"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:100
+msgctxt "@title:group for section of menu items"
+msgid "Places"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:106
+msgctxt "@title:group for section of menu items"
+msgid "Recent Files"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:116
+msgctxt "@title:group for section of menu items"
+msgid "Actions"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:163
+msgctxt "Play previous track"
+msgid "Previous Track"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:177
+msgctxt "Pause playback"
+msgid "Pause"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:177
+msgctxt "Start playback"
+msgid "Play"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:195
+msgctxt "Play next track"
+msgid "Next Track"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:206
+msgctxt "Stop playback"
+msgid "Stop"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:226
+msgctxt "Quit media player app"
+msgid "Quit"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:241
+msgctxt "Open or bring to the front window of media player app"
+msgid "Restore"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:266
+msgctxt "@option:check inmenu, no separate unmute action"
+msgid "Mute"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:277
+msgctxt "action:inmenu"
+msgid "Open New Window"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:293
+msgctxt "action:inmenu"
+msgid "Move to &Desktop"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:323
+msgctxt "action:inmenu"
+msgid "Move &To Current Desktop"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:345
+msgctxt "action:inmenu"
+msgid "&All Desktops"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:373
+msgctxt "action:inmenu"
+msgid "&New Desktop"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:393
+msgctxt "action:inmenu"
+msgid "Show in &Activities"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:417
+msgctxt "action:inmenu"
+msgid "Add To Current Activity"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:427
+msgctxt "action:inmenu"
+msgid "All Activities"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:483
+msgctxt "action:inmenu"
+msgid "Move to %1"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:509
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:525
+msgctxt "action:inmenu"
+msgid "&Pin to Task Manager"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:577
+msgctxt "action:inmenu"
+msgid "On All Activities"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:583
+msgctxt "action:inmenu"
+msgid "On The Current Activity"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:607
+msgctxt "action:inmenu"
+msgid "Unpin from Task Manager"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:622
+msgctxt "item:inmenu opens submenu"
+msgid "More"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:631
+msgctxt "action:inmenu"
+msgid "&Move"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:640
+msgctxt "action:inmenu"
+msgid "Re&size"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:654
+msgctxt "action:inmenu"
+msgid "Ma&ximize"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:668
+msgctxt "action:inmenu"
+msgid "Mi&nimize"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:678
+msgctxt "action:inmenu"
+msgid "Keep &Above Others"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:688
+msgctxt "action:inmenu"
+msgid "Keep &Below Others"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:700
+msgctxt "action:inmenu"
+msgid "&Fullscreen"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:712
+msgctxt "@action:inmenu"
+msgid "&No Titlebar and Frame"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:725
+msgctxt "@action:inmenu"
+msgid "&Hide from Screencast"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:741
+msgctxt "@option:check inmenu"
+msgid "Allow this program to be grouped"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:787
+msgctxt "@action:inmenu"
+msgid "&Close All"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ContextMenu.qml:787
+msgctxt "@action:inmenu"
+msgid "&Close"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/TaskBadgeOverlay.qml:101
+msgctxt ""
+"'k' is a suffix for 'thousand'; keep to one character or else the badge "
+"could overflow!"
+msgid "9k+"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/TaskBadgeOverlay.qml:104
+msgctxt ""
+"'k' is a suffix for 'thousand'; keep to one character or else the badge "
+"could overflow!"
+msgid "%1k"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/Task.qml:158
+msgctxt "@info:usagetip %1 application name"
+msgid "Launch %1"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/Task.qml:163
+msgctxt "@info:tooltip"
+msgid "There is %1 new message."
+msgid_plural "There are %1 new messages."
+msgstr[0] ""
+msgstr[1] ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/Task.qml:171
+msgctxt "@info:usagetip %1 task name"
+msgid "Show Task tooltip for %1"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/Task.qml:175
+msgctxt "@info:usagetip %1 task name"
+msgid "Show windows side by side for %1"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/Task.qml:180
+msgctxt "@info:usagetip %1 task name"
+msgid "Open textual list of windows for %1"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/Task.qml:184
+msgctxt "@info:usagetip %1 task name"
+msgid "Activate %1"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ToolTipInstance.qml:305
+msgctxt "@info:tooltip Close this window"
+msgid "Close window"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ToolTipInstance.qml:444
+msgctxt "Comma-separated list of desktops"
+msgid "On %1"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ToolTipInstance.qml:447
+msgctxt "Comma-separated list of desktops"
+msgid "Pinned to all desktops"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ToolTipInstance.qml:453
+msgctxt "Which virtual desktop a window is currently on"
+msgid "Available on all activities"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ToolTipInstance.qml:463
+msgctxt "Activities a window is currently on (apart from the current one)"
+msgid "Also available on %1"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ToolTipInstance.qml:467
+msgctxt "Which activities a window is currently on"
+msgid "Available on %1"
+msgstr ""

@@ -1,0 +1,68 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-16 12:46+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: plasma/applets/org.kde.windowsmodern.search/contents/config/config.qml:14
+msgid "General"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.search/contents/ui/ConfigGeneral.qml:27
+msgctxt "@label:group"
+msgid "Show search as:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.search/contents/ui/ConfigGeneral.qml:28
+msgctxt "@option:radio"
+msgid "Search box"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.search/contents/ui/ConfigGeneral.qml:35
+msgctxt "@option:radio"
+msgid "Search icon only"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.search/contents/ui/ConfigGeneral.qml:43
+msgctxt "@info"
+msgid "Vertical panels always show the icon."
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.search/contents/ui/main.qml:77
+msgctxt "@action:button taskbar search box"
+msgid "Search"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.search/contents/ui/main.qml:78
+msgctxt "@info:placeholder taskbar search box"
+msgid "Search"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.search/contents/ui/main.qml:79
+#: plasma/applets/org.kde.windowsmodern.search/contents/ui/main.qml:88
+msgctxt "@info:tooltip"
+msgid "Open Start and search"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.search/contents/ui/main.qml:87
+msgctxt "@action:button taskbar button"
+msgid "Search"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.search/contents/ui/main.qml:93
+msgctxt "@info:tooltip"
+msgid "Search"
+msgstr ""

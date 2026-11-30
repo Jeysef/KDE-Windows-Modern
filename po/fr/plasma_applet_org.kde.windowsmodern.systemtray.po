@@ -1,0 +1,956 @@
+# French translations for PACKAGE package
+# Traductions françaises du paquet PACKAGE.
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: windows-modern\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 15:37+0100\n"
+"PO-Revision-Date: 2026-11-30 15:34+0100\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/BackgroundAppItem.qml:76
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/BackgroundAppItem.qml:76
+msgctxt "@action:inmenu"
+msgid "Quit %1"
+msgstr "Quitter %1"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/AirplaneToggle.qml:12
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/AirplaneToggle.qml:12
+msgid "Airplane"
+msgstr "Mode Avion"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/AirplaneToggle.qml:22
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/AirplaneToggle.qml:22
+msgid "Airplane Mode — On"
+msgstr "Mode Avion — Activé"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/AirplaneToggle.qml:22
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/AirplaneToggle.qml:22
+msgid "Airplane Mode — Off"
+msgstr "Mode Avion — Désactivé"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BatteryPage.qml:14
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BatteryPage.qml:14
+msgid "Battery"
+msgstr "Batterie"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BatteryPage.qml:109
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BatteryPage.qml:109
+msgid "Fully charged"
+msgstr "Complètement chargée"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BatteryPage.qml:109
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BatteryPage.qml:109
+msgid "Charging"
+msgstr "En charge"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BatteryPage.qml:109
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BatteryPage.qml:109
+msgid "Discharging"
+msgstr "En décharge"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BatteryPage.qml:157
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BatteryPage.qml:157
+msgid "Battery health"
+msgstr "État de la batterie"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BatteryPage.qml:195
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/PowerProfilePage.qml:27
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BatteryPage.qml:195
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/PowerProfilePage.qml:27
+msgid "Power Profiles"
+msgstr "Profils d'alimentation"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BatteryPage.qml:206
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/PowerProfilePage.qml:38
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BatteryPage.qml:206
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/PowerProfilePage.qml:38
+msgid "Performance"
+msgstr "Performance"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BatteryPage.qml:208
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/PowerProfilePage.qml:40
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BatteryPage.qml:208
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/PowerProfilePage.qml:40
+msgid "Balanced"
+msgstr "Équilibré"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BatteryPage.qml:210
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/PowerProfilePage.qml:42
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BatteryPage.qml:210
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/PowerProfilePage.qml:42
+msgid "Power Saver"
+msgstr "Économie d'énergie"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BatteryPage.qml:251
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BatteryPage.qml:251
+msgid "Block sleep & screen lock"
+msgstr "Bloquer la veille et le verrouillage de l'écran"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BatteryPage.qml:268
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/Footer.qml:86
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BatteryPage.qml:268
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/Footer.qml:86
+msgid "Power settings"
+msgstr "Paramètres d'alimentation"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BatterySaverToggle.qml:16
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BatterySaverToggle.qml:16
+msgid "Battery Saver"
+msgstr "Économiseur de batterie"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BatterySaverToggle.qml:31
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BatterySaverToggle.qml:31
+msgid "Power Mode — Performance"
+msgstr "Mode d'alimentation — Performances"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BatterySaverToggle.qml:33
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BatterySaverToggle.qml:33
+msgid "Power Mode — Power Saver"
+msgstr "Mode d'alimentation — Économie d'énergie"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BatterySaverToggle.qml:35
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BatterySaverToggle.qml:35
+msgid "Power Mode — Balanced"
+msgstr "Mode d'alimentation — Équilibré"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BluetoothPage.qml:13
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BluetoothToggle.qml:13
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BluetoothPage.qml:13
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BluetoothToggle.qml:13
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BluetoothPage.qml:15
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BluetoothPage.qml:15
+msgid "No devices paired"
+msgstr "Aucun périphérique associé"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BluetoothPage.qml:15
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BluetoothPage.qml:15
+msgid "Bluetooth is off"
+msgstr "Le Bluetooth est désactivé"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BluetoothPage.qml:18
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BluetoothPage.qml:18
+msgid "More Bluetooth settings"
+msgstr "Plus de paramètres Bluetooth"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BluetoothPage.qml:38
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BluetoothPage.qml:38
+msgid "Add new device"
+msgstr "Ajouter un appareil"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BluetoothPage.qml:109
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BluetoothPage.qml:109
+msgid "Connected"
+msgstr "Connecté"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BluetoothPage.qml:109
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BluetoothPage.qml:109
+msgid "Disconnected"
+msgstr "Déconnecté"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BluetoothToggle.qml:30
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BluetoothToggle.qml:30
+msgid "Bluetooth — Off"
+msgstr "Bluetooth — Désactivé"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BluetoothToggle.qml:32
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BluetoothToggle.qml:32
+msgid "Bluetooth — %1 connected"
+msgstr "Bluetooth — %1 connecté(s)"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BluetoothToggle.qml:33
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BluetoothToggle.qml:33
+msgid "Bluetooth — On, not connected"
+msgstr "Bluetooth — Activé, non connecté"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BluetoothToggle.qml:44
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BluetoothToggle.qml:44
+msgid "Add new device…"
+msgstr "Ajouter un appareil…"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BluetoothToggle.qml:49
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BluetoothToggle.qml:49
+msgid "Send file…"
+msgstr "Envoyer un fichier…"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BluetoothToggle.qml:54
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BluetoothToggle.qml:54
+msgid "Bluetooth settings"
+msgstr "Paramètres Bluetooth"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BrightnessPage.qml:13
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BrightnessPage.qml:13
+msgid "Brightness"
+msgstr "Luminosité"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BrightnessPage.qml:80
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BrightnessPage.qml:80
+msgid "Display %1"
+msgstr "Écran %1"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BrightnessPage.qml:130
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BrightnessPage.qml:130
+msgid "Night color settings"
+msgstr "Paramètres de l'éclairage nocturne"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/BrightnessPage.qml:134
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/Footer.qml:71
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/BrightnessPage.qml:134
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/Footer.qml:71
+msgid "Display settings"
+msgstr "Paramètres d'affichage"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/CastInvertToggle.qml:8
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/CastInvertToggle.qml:8
+msgid "Invert Colors"
+msgstr "Inverser les couleurs"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/CastInvertToggle.qml:22
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/CastInvertToggle.qml:22
+msgid "Invert Colors — Toggle"
+msgstr "Inverser les couleurs — Basculer"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/ClipboardPage.qml:18
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/ClipboardPage.qml:18
+msgid "Clipboard"
+msgstr "Presse-papiers"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/ClipboardPage.qml:22
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/ClipboardPage.qml:22
+msgid "More clipboard settings"
+msgstr "Plus de paramètres du presse-papiers"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/ClipboardPage.qml:88
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/ClipboardPage.qml:88
+msgid "(empty)"
+msgstr "(vide)"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/ClipboardPage.qml:109
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/ClipboardPage.qml:109
+msgid "Clipboard is empty"
+msgstr "Le presse-papiers est vide"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/ColorSchemeToggle.qml:13
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/ColorSchemeToggle.qml:13
+msgid "Dark Mode"
+msgstr "Mode sombre"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/ColorSchemeToggle.qml:13
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/ColorSchemeToggle.qml:13
+msgid "Light Mode"
+msgstr "Mode clair"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/ColorSchemeToggle.qml:29
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/ColorSchemeToggle.qml:29
+msgid "Switch to light mode"
+msgstr "Passer en mode clair"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/ColorSchemeToggle.qml:29
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/ColorSchemeToggle.qml:29
+msgid "Switch to dark mode"
+msgstr "Passer en mode sombre"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/DeviceNotifierPage.qml:19
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/DeviceNotifierPage.qml:19
+msgid "Devices"
+msgstr "Périphériques"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/DeviceNotifierPage.qml:23
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/DeviceNotifierPage.qml:23
+msgid "More device settings"
+msgstr "Plus de paramètres des périphériques"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/DeviceNotifierPage.qml:62
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/DeviceNotifierPage.qml:62
+msgid "Removable device"
+msgstr "Périphérique amovible"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/DeviceNotifierPage.qml:147
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/DeviceNotifierPage.qml:147
+msgid "Mounted"
+msgstr "Monté"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/DeviceNotifierPage.qml:147
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/DeviceNotifierPage.qml:147
+msgid "Not mounted"
+msgstr "Non monté"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/DeviceNotifierPage.qml:190
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/DeviceNotifierPage.qml:190
+msgid "No devices connected"
+msgstr "Aucun périphérique connecté"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/DndToggle.qml:13
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/DndToggle.qml:13
+msgid "Do Not Disturb"
+msgstr "Ne pas déranger"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/DndToggle.qml:30
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/DndToggle.qml:30
+msgid "Do Not Disturb — On"
+msgstr "Ne pas déranger — Activé"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/DndToggle.qml:30
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/DndToggle.qml:30
+msgid "Do Not Disturb — Off"
+msgstr "Ne pas déranger — Désactivé"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/Footer.qml:41
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/Footer.qml:41
+#, kde-format
+msgid "Battery %1%"
+msgstr "Batterie %1 %"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/Footer.qml:60
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/Footer.qml:62
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/Footer.qml:60
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/Footer.qml:62
+msgid "All settings"
+msgstr "Tous les paramètres"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/Footer.qml:76
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/Footer.qml:76
+msgid "Sound settings"
+msgstr "Paramètres du son"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/Footer.qml:81
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/Footer.qml:81
+msgid "Network settings"
+msgstr "Paramètres réseau"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/Footer.qml:91
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/Footer.qml:91
+msgid "Notification settings"
+msgstr "Paramètres des notifications"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/HotspotToggle.qml:15
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/HotspotToggle.qml:15
+msgid "Hotspot"
+msgstr "Point d'accès"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/HotspotToggle.qml:30
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/HotspotToggle.qml:30
+msgid "Hotspot — On"
+msgstr "Point d'accès mobile — Activé"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/HotspotToggle.qml:30
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/HotspotToggle.qml:30
+msgid "Hotspot — Off"
+msgstr "Point d'accès mobile — Désactivé"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/InhibitSleepToggle.qml:8
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/InhibitSleepToggle.qml:8
+msgid "Sleep Blocked"
+msgstr "Veille bloquée"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/InhibitSleepToggle.qml:8
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/InhibitSleepToggle.qml:8
+msgid "No Sleep"
+msgstr "Pas de veille"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/InhibitSleepToggle.qml:58
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/InhibitSleepToggle.qml:58
+msgid "Sleep Inhibited"
+msgstr "Veille empêchée"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/InhibitSleepToggle.qml:58
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/InhibitSleepToggle.qml:58
+msgid "Sleep Allowed"
+msgstr "Veille autorisée"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/MediaControllerPage.qml:18
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/MediaControllerPage.qml:18
+msgid "Media"
+msgstr "Multimédia"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/MediaControllerPage.qml:22
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/MediaControllerPage.qml:22
+msgid "More media settings"
+msgstr "Plus de paramètres multimédia"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/MediaControllerPage.qml:107
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/MediaControllerPage.qml:107
+msgid "Unknown track"
+msgstr "Piste inconnue"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/MediaControllerPage.qml:116
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/MediaControllerPage.qml:116
+msgid "Unknown artist"
+msgstr "Artiste inconnu"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/MediaControllerPage.qml:233
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/MediaControllerPage.qml:233
+msgid "No media playing"
+msgstr "Aucun média en lecture"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/MicMuteToggle.qml:19
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/MicMuteToggle.qml:19
+msgid "Mic Muted"
+msgstr "Micro coupé"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/MicMuteToggle.qml:19
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/MicMuteToggle.qml:19
+msgid "Mic On"
+msgstr "Micro activé"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/MicMuteToggle.qml:29
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/MicMuteToggle.qml:29
+msgid "Microphone — Muted"
+msgstr "Microphone — Coupé"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/MicMuteToggle.qml:29
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/MicMuteToggle.qml:29
+msgid "Microphone — Active"
+msgstr "Microphone — Actif"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NetworkPage.qml:13
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NetworkToggle.qml:28
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NetworkPage.qml:13
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NetworkToggle.qml:28
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NetworkPage.qml:15
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NetworkPage.qml:15
+msgid "No available networks"
+msgstr "Aucun réseau disponible"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NetworkPage.qml:15
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NetworkPage.qml:15
+msgid "Wi-Fi is off"
+msgstr "Le Wi-Fi est désactivé"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NetworkPage.qml:18
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NetworkPage.qml:18
+msgid "More Wi-Fi settings"
+msgstr "Plus de paramètres Wi-Fi"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NetworkPage.qml:77
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NetworkPage.qml:77
+msgid "Connected, open"
+msgstr "Connecté, ouvert"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NetworkPage.qml:77
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NetworkPage.qml:77
+msgid "Connected, secured"
+msgstr "Connecté, sécurisé"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NetworkPage.qml:80
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NetworkPage.qml:397
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NetworkPage.qml:80
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NetworkPage.qml:397
+msgid "Verifying and connecting"
+msgstr "Vérification et connexion"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NetworkPage.qml:83
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NetworkPage.qml:275
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NetworkPage.qml:83
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NetworkPage.qml:275
+msgid "Enter the network security key"
+msgstr "Entrez la clé de sécurité réseau"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NetworkPage.qml:252
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NetworkPage.qml:252
+msgid "Connect"
+msgstr "Connecter"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NetworkPage.qml:288
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NetworkPage.qml:288
+msgid "Password"
+msgstr "Mot de passe"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NetworkPage.qml:343
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NetworkPage.qml:343
+msgid "Cancel"
+msgstr "Annuler"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NetworkPage.qml:373
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NetworkPage.qml:373
+msgid "Next"
+msgstr "Suivant"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NetworkPage.qml:432
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NetworkPage.qml:432
+msgid "Disconnect"
+msgstr "Déconnecter"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NetworkToggle.qml:47
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NetworkToggle.qml:47
+msgid "Wi-Fi — On"
+msgstr "Wi-Fi — Activé"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NetworkToggle.qml:47
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NetworkToggle.qml:47
+msgid "Wi-Fi — Off"
+msgstr "Wi-Fi — Désactivé"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NetworkToggle.qml:57
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NetworkToggle.qml:57
+msgid "Open Wi-Fi settings"
+msgstr "Ouvrir les paramètres Wi-Fi"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NetworkToggle.qml:62
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NetworkToggle.qml:62
+msgid "Create hotspot…"
+msgstr "Créer un point d'accès…"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NetworkToggle.qml:67
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NetworkToggle.qml:67
+msgid "Connect to hidden network…"
+msgstr "Se connecter à un réseau masqué…"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NetworkToggle.qml:72
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NetworkToggle.qml:72
+msgid "Known networks…"
+msgstr "Réseaux connus…"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NightLightToggle.qml:9
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NightLightToggle.qml:9
+msgid "Night Light"
+msgstr "Lumière de nuit"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NightLightToggle.qml:23
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NightLightToggle.qml:23
+msgid "Night Light — Unavailable"
+msgstr "Éclairage nocturne — Indisponible"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NightLightToggle.qml:25
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NightLightToggle.qml:25
+msgid "Night Light — On"
+msgstr "Éclairage nocturne — Activé"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NightLightToggle.qml:26
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NightLightToggle.qml:26
+msgid "Night Light — Off"
+msgstr "Éclairage nocturne — Désactivé"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NotificationsPage.qml:18
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NotificationsPage.qml:18
+msgid "Notifications"
+msgstr "Notifications"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NotificationsPage.qml:22
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NotificationsPage.qml:22
+msgid "More notification settings"
+msgstr "Plus de paramètres de notification"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NotificationsPage.qml:80
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NotificationsPage.qml:80
+msgid "Notification"
+msgstr "Notification"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NotificationsPage.qml:104
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NotificationsPage.qml:104
+msgid "Just now"
+msgstr "À l'instant"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NotificationsPage.qml:105
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NotificationsPage.qml:105
+msgid "%1m ago"
+msgstr "Il y a %1 min"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NotificationsPage.qml:106
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NotificationsPage.qml:106
+msgid "%1h ago"
+msgstr "Il y a %1 h"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NotificationsPage.qml:107
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NotificationsPage.qml:107
+#, kde-format
+msgid "%1d ago"
+msgstr "Il y a %1 j"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/NotificationsPage.qml:123
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/NotificationsPage.qml:123
+msgid "No notifications"
+msgstr "Aucune notification"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/PowerProfilePage.qml:10
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/PowerProfilePage.qml:10
+msgid "Power Mode"
+msgstr "Mode d'alimentation"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/PowerProfilePage.qml:18
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/PowerProfilePage.qml:18
+msgid "More power settings"
+msgstr "Plus de paramètres d'alimentation"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/TouchpadToggle.qml:10
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/TouchpadToggle.qml:10
+msgid "Touchpad On"
+msgstr "Pavé tactile activé"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/TouchpadToggle.qml:10
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/TouchpadToggle.qml:10
+msgid "Touchpad Off"
+msgstr "Pavé tactile désactivé"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/TouchpadToggle.qml:34
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/TouchpadToggle.qml:34
+msgid "Touchpad — Enabled"
+msgstr "Pavé tactile — Activé"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/TouchpadToggle.qml:34
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/TouchpadToggle.qml:34
+msgid "Touchpad — Disabled"
+msgstr "Pavé tactile — Désactivé"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/volume/InputDeviceSection.qml:19
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/volume/InputDeviceSection.qml:19
+msgid "Input Device"
+msgstr "Périphérique d'entrée"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/volume/InputDeviceSection.qml:26
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/volume/InputDeviceSection.qml:26
+msgid "No input device"
+msgstr "Aucun périphérique d'entrée"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/volume/InputDeviceSection.qml:77
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/volume/OutputDeviceSection.qml:69
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/volume/InputDeviceSection.qml:77
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/volume/OutputDeviceSection.qml:69
+msgid "Unknown device"
+msgstr "Périphérique inconnu"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/volume/OutputDeviceSection.qml:18
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/volume/OutputDeviceSection.qml:18
+msgid "Output Device"
+msgstr "Périphérique de sortie"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/volume/OutputDeviceSection.qml:28
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/volume/OutputDeviceSection.qml:28
+msgid "No output device"
+msgstr "Aucun périphérique de sortie"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/VolumePage.qml:12
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/VolumePage.qml:12
+msgid "Volume"
+msgstr "Volume"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/VolumePage.qml:16
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/VolumePage.qml:16
+msgid "More volume settings"
+msgstr "Plus de paramètres de volume"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/VolumePage.qml:64
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/VolumePage.qml:64
+msgid "No applications playing audio"
+msgstr "Aucune application ne lit de son"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/VolumeSlider.qml:56
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/VolumeSlider.qml:56
+msgid "Unmute"
+msgstr "Rétablir le son"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/VolumeSlider.qml:56
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/VolumeSlider.qml:56
+msgid "Mute"
+msgstr "Couper le son"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/VolumeSlider.qml:64
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/VolumeSlider.qml:64
+msgid "Test sound"
+msgstr "Tester le son"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/VolumeSlider.qml:69
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/VolumeSlider.qml:69
+msgid "Audio settings"
+msgstr "Paramètres audio"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/volume/VolumeMixerSection.qml:17
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/volume/VolumeMixerSection.qml:17
+msgid "Volume Mixer"
+msgstr "Mélangeur de volume"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/components/volume/VolumeMixerSection.qml:52
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/components/volume/VolumeMixerSection.qml:52
+msgid "Unknown application"
+msgstr "Application inconnue"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:45
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:45
+msgctxt "@item:inlistbox Show this System Tray item when relevant"
+msgid "Show when relevant"
+msgstr "Afficher si pertinent"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:49
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:49
+msgctxt "@item:inlistbox Always show this System Tray item"
+msgid "Always show"
+msgstr "Toujours afficher"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:53
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:53
+msgctxt "@item:inlistbox Show this System Tray item only in the expanded popup"
+msgid "Show only in popup"
+msgstr "Afficher uniquement dans une fenêtre contextuelle"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:57
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:57
+msgctxt "@item:inlistbox Never show this System Tray item; disable it"
+msgid "Never show (disabled)"
+msgstr "Ne jamais afficher (Désactivé)"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:128
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:128
+msgid "Application Status"
+msgstr "État des applications"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:130
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:130
+msgid "Communications"
+msgstr "Communications"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:132
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:132
+msgid "System Services"
+msgstr "Services du système"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:134
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:134
+msgid "Hardware Control"
+msgstr "Contrôle du matériel"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:137
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:137
+msgid "Miscellaneous"
+msgstr "Divers"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:174
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:174
+msgctxt "@info:usagetip"
+msgid ""
+"Look for a setting in <application>%1</application> to disable its tray icon "
+"before doing it here. Some apps’ tray icons were not designed to be "
+"disabled, and using this setting may cause them to behave unexpectedly.<nl/"
+"><nl/>Use this setting at your own risk, and do not report issues to KDE or "
+"the app’s author."
+msgstr ""
+"Rechercher un paramètre dans <application>%1</application> pour désactiver "
+"son icône de boite à miniatures avant de le faire ici. Certaines icônes "
+"d'applications dans la boite à miniatures n'ont pas été conçues pour être "
+"désactivées. Ainsi, l'utilisation de ce paramètre peut entraîner un "
+"comportement inattendu. <nl/><nl/>Veuillez utiliser ce paramètre à vos "
+"risques et périls et ne pas signaler de problèmes à KDE ou à l'auteur de "
+"l'application."
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:177
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:177
+msgctxt "@action:button"
+msgid "I understand the risks"
+msgstr "Je comprends les risques"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:189
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:189
+msgctxt "@info:usagetip"
+msgid ""
+"Disabling the clipboard is not recommended, as it will cause copied data to "
+"be lost when the application it was copied from is closed.<nl/><nl/>Only do "
+"this if you’ve manually added a standalone Clipboard widget somewhere else, "
+"or are using a 3rd-party clipboard manager. Also, instead consider "
+"configuring the clipboard to not save history, or to only remember one item "
+"at a time."
+msgstr ""
+"La désactivation du presse-papier est déconseillé. En effet, cela entraînera "
+"la perte des copies des données lors de la fermeture de l'application source "
+"de la copie. <nl/><nl/> Ne faites cela que si vous avez ajouté manuellement "
+"un composant graphique de presse-papier autonome quelque part ailleurs ou si "
+"vous utilisez un gestionnaire de presse-papier tiers. Veuillez aussi prendre "
+"en compte la configuration du presse-papier pour qu'il n'enregistre pas son "
+"historique ou pour ne se souvenir que d'un seul élément à la fois."
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:198
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:198
+msgctxt "@info:usagetip"
+msgid ""
+"Disabling the Notifications widget is not recommended, as notifications sent "
+"by apps will no longer be shown.<nl/><nl/>Only do this if you’ve manually "
+"added a standalone Notifications widget somewhere else, or are intentionally "
+"using a 3rd-party notification manager to handle notifications."
+msgstr ""
+"La désactivation des composants graphiques de notifications n'est pas "
+"recommandée. En effet, dans ce cas, les notifications envoyées par les "
+"applications ne seront plus affichées.<nl/><nl/>Ne faites cela que si vous "
+"avez ajouté manuellement un composant graphique de notifications autonome "
+"quelque part ailleurs ou si vous utilisez intentionnellement un gestionnaire "
+"de notifications tiers pour gérer les notifications."
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:210
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:210
+msgctxt "@item:inlistbox Icon size"
+msgid "Scale with Panel height"
+msgstr "Ajuster à la hauteur du panneau"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:211
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:211
+msgctxt "@item:inlistbox Icon size"
+msgid "Scale with Panel width"
+msgstr "Ajuster à la largeur du panneau"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:213
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:213
+msgctxt ""
+"@label:listbox Whether the system tray icons in the Panel always stay small "
+"or scale with the Panel's size"
+msgid "Panel icon size:"
+msgstr "Taille des icônes du panneau :"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:217
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:217
+msgctxt "@item:inlistbox Icon size"
+msgid "Small"
+msgstr "Petit"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:237
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:237
+msgctxt "@label:listbox The spacing between system tray icons in the Panel"
+msgid "Spacing:"
+msgstr "Espacement :"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:241
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:241
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Small"
+msgstr "Petit"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:245
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:245
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Normal"
+msgstr "Normal"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:249
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:249
+msgctxt "@item:inlistbox Icon spacing"
+msgid "Large"
+msgstr "Grand"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:269
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:269
+msgctxt ""
+"@label:listbox Which direction system tray icons in the Panel emerge from "
+"the expander arrow"
+msgid "Direction:"
+msgstr "Direction : "
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:283
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:283
+msgid "Bottom-to-top"
+msgstr "De bas en haut"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:284
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:284
+msgid "Top-to-bottom"
+msgstr "De haut en bas"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:289
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:296
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:289
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:296
+msgid "Left-to-right"
+msgstr "De gauche à droite"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:290
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:295
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:290
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:295
+msgid "Right-to-left"
+msgstr "De droite à gauche"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:307
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:307
+msgctxt "@info:usagetip under a combobox when Touch Mode is on"
+msgid "Automatically set to Large when in Touch Mode"
+msgstr "Automatiquement défini à « Grand » lorsqu'en mode « Tablette »"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:332
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:332
+msgctxt "@title:column"
+msgid "Entries"
+msgstr "Entrées"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ConfigGeneral.qml:336
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ConfigGeneral.qml:336
+msgctxt "@option:check, This is referring to system tray entries"
+msgid "Always show all"
+msgstr "Toujours tout afficher"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/config.qml:13
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/config.qml:13
+msgid "General"
+msgstr "Général"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ExpandedRepresentation.qml:96
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ExpandedRepresentation.qml:96
+msgctxt "@action:button"
+msgid "Go Back"
+msgstr "Revenir en arrière"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ExpandedRepresentation.qml:109
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ExpandedRepresentation.qml:109
+msgid "Status and Notifications"
+msgstr "État et notifications"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ExpandedRepresentation.qml:162
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ExpandedRepresentation.qml:162
+msgid "More actions"
+msgstr "Plus d'actions"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ExpandedRepresentation.qml:210
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ExpandedRepresentation.qml:210
+msgid "Keep Open"
+msgstr "Laisser ouvert"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ExpanderArrow.qml:25
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ExpanderArrow.qml:25
+msgid "Show all the items in the system tray in a popup"
+msgstr ""
+"Afficher tous les éléments dans la boite à miniatures dans un menu contextuel"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ExpanderArrow.qml:39
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ExpanderArrow.qml:39
+msgid "Close popup"
+msgstr "Fermer la fenêtre contextuelle"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/ExpanderArrow.qml:39
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/ExpanderArrow.qml:39
+msgid "Show hidden icons"
+msgstr "Afficher les icônes masquées"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/js/funcs.js:13
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/js/funcs.js:13
+msgid "Disabled"
+msgstr "Désactivé"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/js/funcs.js:16
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/js/funcs.js:16
+msgid "Unavailable"
+msgstr "Indisponible"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/js/funcs.js:18
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/js/funcs.js:18
+msgid "Offline"
+msgstr "Hors ligne"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/js/funcs.js:22
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/js/funcs.js:22
+msgid "Not Connected"
+msgstr "Non connecté"
+
+#: plasma/applets/org.kde.windowsmodern.systemtray/build/bin/plasma/applet/org/kde/windowsmodern/systemtray/lib/PageHeader.qml:28
+#: plasma/applets/org.kde.windowsmodern.systemtray/contents/ui/lib/PageHeader.qml:28
+msgid "Back"
+msgstr "Retour"
