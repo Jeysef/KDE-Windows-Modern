@@ -6,6 +6,14 @@ the `Version` field shared by every component's metadata.
 
 ## [Unreleased]
 
+### Fixed
+
+- Logout screen: in light mode its text and icons were dark grey on the
+  dark backdrop, unreadable. The lock screen overlay's copy of it now has
+  white text in both modes, like our lock screen
+  (`scripts/theme/logout-colors.py`, applied by `install.sh sessionlock`;
+  `verify-all.sh --installed` accounts for it).
+
 ## [1.2.4] - 2026-11-26
 
 ### Fixed
