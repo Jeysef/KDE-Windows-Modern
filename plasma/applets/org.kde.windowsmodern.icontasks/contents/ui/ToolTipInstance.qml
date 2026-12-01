@@ -43,8 +43,24 @@ Item {
 
     // Thumbnail mode, as on Windows 11: every preview has the same height and
     // the window's own shape, so a card is as wide as its thumbnail (up to
-    // 16:9), and the hover highlight has the same padding on all four sides.
+    // 16:9), and its content has the same padding on all four sides of the
+    // hover highlight.
     readonly property int cardPadding: root.thumbnailMode ? toolTipDelegate.cardPadding : 0
+    // Sides that touch the popup's edge: all four for a single card; in a
+    // group, the first and last card's outer ends and every card's long sides.
+    readonly property var groupView: root.ListView.view
+    readonly property bool groupVertical: groupView ? groupView.orientation === ListView.Vertical : false
+    readonly property bool groupMirrored: groupView ? groupView.effectiveLayoutDirection === Qt.RightToLeft : false
+    readonly property bool isFirst: !groupView || root.index === 0
+    readonly property bool isLast: !groupView || root.index === groupView.count - 1
+    readonly property bool touchesLeft: !groupView || groupVertical || (groupMirrored ? isLast : isFirst)
+    readonly property bool touchesRight: !groupView || groupVertical || (groupMirrored ? isFirst : isLast)
+    readonly property bool touchesTop: !groupView || !groupVertical || isFirst
+    readonly property bool touchesBottom: !groupView || !groupVertical || isLast
+    readonly property int padLeft: cardPadding - (root.thumbnailMode && touchesLeft ? toolTipDelegate.frameInset : 0)
+    readonly property int padRight: cardPadding - (root.thumbnailMode && touchesRight ? toolTipDelegate.frameInset : 0)
+    readonly property int padTop: cardPadding - (root.thumbnailMode && touchesTop ? toolTipDelegate.frameInset : 0)
+    readonly property int padBottom: cardPadding - (root.thumbnailMode && touchesBottom ? toolTipDelegate.frameInset : 0)
     readonly property real thumbnailAspect: {
         const stream = (pipeWireLoader.item as Item)?.streamSize;   // the real picture, once it plays
         if (stream && stream.width > 0 && stream.height > 0) {
@@ -59,9 +75,9 @@ Item {
         Math.min(toolTipDelegate.thumbnailMaximumWidth, toolTipDelegate.thumbnailHeight * thumbnailAspect)))
 
     implicitWidth: root.thumbnailMode
-        ? thumbnailWidth + 2 * cardPadding
+        ? thumbnailWidth + padLeft + padRight
         : contentColumn.implicitWidth
-    implicitHeight: contentColumn.implicitHeight + 2 * cardPadding
+    implicitHeight: contentColumn.implicitHeight + padTop + padBottom
 
     ListView.onPooled: width = height = 0
     ListView.onReused: width = height = undefined
@@ -105,13 +121,62 @@ Item {
     HoverHandler { id: tileHover }
 
     // The preview under the pointer is lit as a whole card, title included,
-    // as on Windows 11 (it used to be a box around the thumbnail only, cut
-    // off below the title). Declared before contentColumn: stays behind it.
-    PlasmaExtras.Highlight {
-        anchors.fill: parent
-        visible: root.thumbnailMode && tileHover.hovered
-        pressed: (hoverHandler.item as MouseArea)?.containsPress ?? false
-        hovered: true
+    // and, as on Windows 11, right up to the popup's edge: where the card
+    // meets the popup's frame, the frame's margin is lit too, with the
+    // popup's own rounded corners (no ring of popup background around it).
+    // Cards side by side meet edge to edge. It lives in the popup's
+    // contentItem, above the frame and below the cards (the tooltip delegate
+    // has z: 1), so the group's scroll view does not clip it.
+    Rectangle {
+        id: cardHighlight
+
+        readonly property var popup: root.Window.window
+        // widgets/tooltip.svg: 8 px corners and a 1 px border, kept visible.
+        readonly property int frameBorder: 1
+        readonly property int cornerRadius: 8 - frameBorder
+        readonly property bool pressed: (hoverHandler.item as MouseArea)?.containsPress ?? false
+        readonly property rect area: {
+            // Recomputed whenever the card moves, scrolls or is hovered.
+            const view = root.ListView.view;
+            const deps = [root.x, root.y, root.width, root.height, tileHover.hovered,
+                          view?.contentX, view?.contentY, popup?.width, popup?.height];
+            if (!popup || !popup.contentItem) {
+                return Qt.rect(0, 0, root.width, root.height);
+            }
+            const p = root.mapToItem(popup.contentItem, 0, 0);
+            const w = popup.width, h = popup.height;
+            let l = p.x, t = p.y, r = p.x + root.width, b = p.y + root.height;
+            if (l <= popup.leftPadding + 1) l = frameBorder;
+            if (t <= popup.topPadding + 1) t = frameBorder;
+            if (r >= w - popup.rightPadding - 1) r = w - frameBorder;
+            if (b >= h - popup.bottomPadding - 1) b = h - frameBorder;
+            l = Math.max(l, frameBorder); t = Math.max(t, frameBorder);
+            r = Math.min(r, w - frameBorder); b = Math.min(b, h - frameBorder);
+            return Qt.rect(l, t, Math.max(0, r - l), Math.max(0, b - t));
+        }
+
+        parent: popup?.contentItem ?? root
+        z: 0.5
+        x: area.x
+        y: area.y
+        width: area.width
+        height: area.height
+        visible: root.thumbnailMode && root.visible && root.width > 0
+        opacity: tileHover.hovered || edgeHover.hovered ? 1 : 0
+        // Windows 11's hovered card is only slightly lighter than the popup.
+        color: Qt.alpha(Kirigami.Theme.textColor, pressed ? 0.03 : 0.04)
+
+        readonly property bool atLeft: popup ? area.x <= frameBorder : false
+        readonly property bool atTop: popup ? area.y <= frameBorder : false
+        readonly property bool atRight: popup ? area.x + area.width >= popup.width - frameBorder : false
+        readonly property bool atBottom: popup ? area.y + area.height >= popup.height - frameBorder : false
+        topLeftRadius: atLeft && atTop ? cornerRadius : 0
+        topRightRadius: atRight && atTop ? cornerRadius : 0
+        bottomLeftRadius: atLeft && atBottom ? cornerRadius : 0
+        bottomRightRadius: atRight && atBottom ? cornerRadius : 0
+
+        // The lit frame margin counts as the card, as on Windows 11.
+        HoverHandler { id: edgeHover }
     }
 
     // Make the header clickable if image tooltips are disabled. These overlay
@@ -146,7 +211,10 @@ Item {
     ColumnLayout {
         id: contentColumn
         anchors.fill: parent
-        anchors.margins: root.cardPadding
+        anchors.leftMargin: root.padLeft
+        anchors.rightMargin: root.padRight
+        anchors.topMargin: root.padTop
+        anchors.bottomMargin: root.padBottom
         spacing: Kirigami.Units.smallSpacing
 
         // ── Header: title spans full width, icon/close buttons positioned inside it ──
@@ -156,6 +224,8 @@ Item {
             Layout.maximumWidth: toolTipDelegate.tooltipInstanceMaximumWidth
             Layout.alignment: Qt.AlignVCenter
             Layout.margins: root.thumbnailMode ? 0 : Kirigami.Units.gridUnit / 2
+            // Windows 11 at 100%: the thumbnail starts 38 px below the popup's edge.
+            Layout.bottomMargin: root.thumbnailMode ? 2 : Kirigami.Units.gridUnit / 2
             Layout.minimumHeight: root.thumbnailMode ? Kirigami.Units.iconSizes.smallMedium : 0
             spacing: root.thumbnailMode ? Kirigami.Units.smallSpacing : 0
 
