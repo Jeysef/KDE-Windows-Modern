@@ -65,6 +65,13 @@ for item in "$SYSTEM_SHELL/contents/"*; do
     esac
 done
 
+# The logout screen's text is dark grey on its dark backdrop in light mode:
+# give it white text, like our lock screen (scripts/theme/logout-colors.py).
+if [ -d "$STAGING_SHELL/contents/logout" ]; then
+    python3 -I "$SRC_DIR/scripts/theme/logout-colors.py" "$STAGING_SHELL/contents/logout" \
+        || warn "Could not recolour the logout screen (Plasma changed it?) — it keeps Plasma's colours."
+fi
+
 # ── 3. Copy our custom lockscreen files into the overlay ──
 step "Copying custom lockscreen files..."
 cp -r "${SHELL_SRC}/contents/lockscreen" "$STAGING_SHELL/contents/"
