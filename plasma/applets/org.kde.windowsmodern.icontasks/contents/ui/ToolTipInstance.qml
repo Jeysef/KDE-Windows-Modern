@@ -43,8 +43,24 @@ Item {
 
     // Thumbnail mode, as on Windows 11: every preview has the same height and
     // the window's own shape, so a card is as wide as its thumbnail (up to
-    // 16:9), and the hover highlight has the same padding on all four sides.
+    // 16:9), and its content has the same padding on all four sides of the
+    // hover highlight.
     readonly property int cardPadding: root.thumbnailMode ? toolTipDelegate.cardPadding : 0
+    // Sides that touch the popup's edge: all four for a single card; in a
+    // group, the first and last card's outer ends and every card's long sides.
+    readonly property var groupView: root.ListView.view
+    readonly property bool groupVertical: groupView ? groupView.orientation === ListView.Vertical : false
+    readonly property bool groupMirrored: groupView ? groupView.effectiveLayoutDirection === Qt.RightToLeft : false
+    readonly property bool isFirst: !groupView || root.index === 0
+    readonly property bool isLast: !groupView || root.index === groupView.count - 1
+    readonly property bool touchesLeft: !groupView || groupVertical || (groupMirrored ? isLast : isFirst)
+    readonly property bool touchesRight: !groupView || groupVertical || (groupMirrored ? isFirst : isLast)
+    readonly property bool touchesTop: !groupView || !groupVertical || isFirst
+    readonly property bool touchesBottom: !groupView || !groupVertical || isLast
+    readonly property int padLeft: cardPadding - (root.thumbnailMode && touchesLeft ? toolTipDelegate.frameInset : 0)
+    readonly property int padRight: cardPadding - (root.thumbnailMode && touchesRight ? toolTipDelegate.frameInset : 0)
+    readonly property int padTop: cardPadding - (root.thumbnailMode && touchesTop ? toolTipDelegate.frameInset : 0)
+    readonly property int padBottom: cardPadding - (root.thumbnailMode && touchesBottom ? toolTipDelegate.frameInset : 0)
     readonly property real thumbnailAspect: {
         const stream = (pipeWireLoader.item as Item)?.streamSize;   // the real picture, once it plays
         if (stream && stream.width > 0 && stream.height > 0) {
@@ -59,9 +75,9 @@ Item {
         Math.min(toolTipDelegate.thumbnailMaximumWidth, toolTipDelegate.thumbnailHeight * thumbnailAspect)))
 
     implicitWidth: root.thumbnailMode
-        ? thumbnailWidth + 2 * cardPadding
+        ? thumbnailWidth + padLeft + padRight
         : contentColumn.implicitWidth
-    implicitHeight: contentColumn.implicitHeight + 2 * cardPadding
+    implicitHeight: contentColumn.implicitHeight + padTop + padBottom
 
     ListView.onPooled: width = height = 0
     ListView.onReused: width = height = undefined
@@ -147,7 +163,8 @@ Item {
         height: area.height
         visible: root.thumbnailMode && root.visible && root.width > 0
         opacity: tileHover.hovered || edgeHover.hovered ? 1 : 0
-        color: Qt.alpha(Kirigami.Theme.textColor, pressed ? 0.06 : 0.10)
+        // Windows 11's hovered card is only slightly lighter than the popup.
+        color: Qt.alpha(Kirigami.Theme.textColor, pressed ? 0.03 : 0.04)
 
         readonly property bool atLeft: popup ? area.x <= frameBorder : false
         readonly property bool atTop: popup ? area.y <= frameBorder : false
@@ -194,7 +211,10 @@ Item {
     ColumnLayout {
         id: contentColumn
         anchors.fill: parent
-        anchors.margins: root.cardPadding
+        anchors.leftMargin: root.padLeft
+        anchors.rightMargin: root.padRight
+        anchors.topMargin: root.padTop
+        anchors.bottomMargin: root.padBottom
         spacing: Kirigami.Units.smallSpacing
 
         // ── Header: title spans full width, icon/close buttons positioned inside it ──
@@ -204,6 +224,8 @@ Item {
             Layout.maximumWidth: toolTipDelegate.tooltipInstanceMaximumWidth
             Layout.alignment: Qt.AlignVCenter
             Layout.margins: root.thumbnailMode ? 0 : Kirigami.Units.gridUnit / 2
+            // Windows 11 at 100%: the thumbnail starts 38 px below the popup's edge.
+            Layout.bottomMargin: root.thumbnailMode ? 2 : Kirigami.Units.gridUnit / 2
             Layout.minimumHeight: root.thumbnailMode ? Kirigami.Units.iconSizes.smallMedium : 0
             spacing: root.thumbnailMode ? Kirigami.Units.smallSpacing : 0
 

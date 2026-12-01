@@ -12,6 +12,7 @@ Usage: tests/panel/preview_hover.py OUT_DIR
 import pathlib
 import sys
 import time
+from types import SimpleNamespace
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
@@ -31,7 +32,7 @@ POPUP_BG = (44, 44, 44)
 def popup_box(img, button, bg):
     """The preview popup above the button, found by its frame colour bg:
     the frame margin around the cards is a uniform band of it."""
-    x = button.rect[0] + button.rect[2] - button.rect[3] // 2
+    x = button.rect[0] + button.rect[2] // 2
     y = button.rect[1] - 1
     while y > 0 and img.getpixel((x, y)) != bg:
         y -= 1
@@ -49,6 +50,33 @@ def popup_box(img, button, bg):
     return left, top, right + 1, bottom
 
 
+def card_gaps(img, x, y, lit):
+    """Gaps between the thumbnail under (x, y) and the lit card around it:
+    left, right, bottom. None when (x, y) is not on a test window's blue."""
+    blue = img.getpixel((x, y))
+    if not blue[2] > blue[0] + 40:
+        return None
+    near = lambda p, q, tol: max(abs(a - b) for a, b in zip(p, q)) <= tol  # noqa: E731
+
+    def edge(x, y, dx, dy):
+        """First pixel past the thumbnail (its picture and 1-2 px rim)."""
+        while near(img.getpixel((x, y)), blue, 12):
+            x, y = x + dx, y + dy
+        for _ in range(3):
+            if near(img.getpixel((x, y)), lit, 2):
+                break
+            x, y = x + dx, y + dy
+        return x, y
+
+    def lit_run(x, y, dx, dy):
+        n = 0
+        while near(img.getpixel((x, y)), lit, 2):
+            x, y, n = x + dx, y + dy, n + 1
+        return n
+    return (lit_run(*edge(x, y, -1, 0), -1, 0), lit_run(*edge(x, y, 1, 0), 1, 0),
+            lit_run(*edge(x, y, 0, 1), 0, 1))
+
+
 def main():
     out = pathlib.Path(sys.argv[1]).resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -60,22 +88,26 @@ def main():
         vi = VirtualInput()
         try:
             # The taskbar animates new buttons in: wait until positions settle.
+            # A new window's button is added at the right end of the tasks.
             last = None
             for _ in range(20):
-                new = [b for b in task_buttons() if b.name not in before]
-                rects = [b.rect for b in new]
-                if new and rects == last:
+                buttons = task_buttons()
+                rects = [b.rect for b in buttons]
+                if rects == last:
                     break
                 last = rects
                 time.sleep(0.5)
+            new = [b for b in buttons if b.name not in before]
             if not new:
                 raise SystemExit("the test windows' taskbar button was not found")
-            button = new[-1]
-            print(f"hovering the {button.name!r} button")
+            # Its own AT-SPI rect is unreliable (it can span several tasks),
+            # but the other buttons' are right: it is the next square after them.
+            name, h = new[-1].name, new[-1].rect[3]
+            end = max(b.rect[0] + b.rect[2] for b in buttons if b.name in before) + h
+            button = SimpleNamespace(rect=(end - h, new[-1].rect[1], h, h))
+            print(f"hovering the {name!r} button")
             vi.announce()
-            # A new button's AT-SPI rect can span from the first task to its
-            # own right edge; its square right end is the button itself.
-            bx = button.rect[0] + button.rect[2] - button.rect[3] // 2
+            bx = button.rect[0] + button.rect[2] // 2
             by = button.rect[1] + button.rect[3] // 2
             vi.push_bottom_edge(bx, button.rect[1] + button.rect[3])
             vi.move_to(bx, by)
@@ -100,6 +132,14 @@ def main():
             print(f"popup {left},{top}-{right},{bottom}; frame {frame}, hovered edge {edge}, top {top_edge}")
             ok = lit(edge) and lit(top_edge)
             print(("PASS" if ok else "FAIL") + "  the hovered card is lit up to the popup's edge")
+            # The test window is solid blue: its thumbnail's gap to the lit
+            # area's left, right and bottom edges must be the same.
+            row = (top + bottom) // 2 + 15
+            bx0 = next((x for x in range(left + 3, right) if (lambda p: p[2] > p[0] + 40)(hover.getpixel((x, row)))), left)
+            gaps = card_gaps(hover, bx0 + 20, row, hover.getpixel((left + 3, (top + bottom) // 2)))
+            even = gaps is not None and max(gaps) - min(gaps) <= 2
+            print(("PASS" if even else "FAIL") + f"  the card's padding is even (left, right, bottom: {gaps})")
+            ok = ok and even
         finally:
             vi.move_to(960, 400)
             vi.close()

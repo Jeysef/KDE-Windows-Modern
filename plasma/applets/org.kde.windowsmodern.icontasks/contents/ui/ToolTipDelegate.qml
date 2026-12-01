@@ -61,14 +61,19 @@ Loader {
     readonly property int thumbnailHeight: Kirigami.Units.gridUnit * 7
     readonly property int thumbnailMaximumWidth: Math.round(thumbnailHeight * 16 / 9)
     readonly property int thumbnailMinimumWidth: Kirigami.Units.gridUnit * 6   // room for a short title
-    readonly property int cardPadding: Kirigami.Units.smallSpacing * 2
+    // Padding around a card's content inside its hover highlight, the same
+    // on all four sides: 9 px, measured on Windows 11 at 100% scale.
+    readonly property int cardPadding: Kirigami.Units.smallSpacing * 2 + 1
+    // A card's side that touches the popup's edge is lit across the popup
+    // frame's margin too (widgets/tooltip.svg: 8 px, of which the 1 px
+    // border stays unlit), so that side needs this much less padding.
+    readonly property int frameInset: 7
     // Widest card; also the width of text-only tooltips (no thumbnails)
     readonly property int tooltipInstanceMaximumWidth: Plasmoid.configuration.showToolTips
         ? thumbnailMaximumWidth + 2 * cardPadding
         : Kirigami.Units.gridUnit * 13
-    // No gap between thumbnail cards: each card has cardPadding inside, so
-    // two thumbnails are 2 × cardPadding apart, the same as a thumbnail and
-    // the popup's edge (the popup's own margin is about cardPadding too).
+    // No gap between thumbnail cards: their highlights meet edge to edge,
+    // as on Windows 11, and two thumbnails are 2 × cardPadding apart.
     readonly property int tileSpacing: 0
 
     // These properties are required to make tooltip interactive when there is a player but no window is present.
