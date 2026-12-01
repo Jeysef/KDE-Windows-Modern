@@ -746,32 +746,32 @@ msgctxt "@info:usagetip %1 task name"
 msgid "Activate %1"
 msgstr "Activer %1"
 
-#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ToolTipInstance.qml:305
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ToolTipInstance.qml:375
 msgctxt "@info:tooltip Close this window"
 msgid "Close window"
 msgstr "Fermer la fenêtre"
 
-#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ToolTipInstance.qml:444
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ToolTipInstance.qml:514
 msgctxt "Comma-separated list of desktops"
 msgid "On %1"
 msgstr "Sur %1"
 
-#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ToolTipInstance.qml:447
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ToolTipInstance.qml:517
 msgctxt "Comma-separated list of desktops"
 msgid "Pinned to all desktops"
 msgstr "Épinglé sur tous les bureaux"
 
-#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ToolTipInstance.qml:453
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ToolTipInstance.qml:523
 msgctxt "Which virtual desktop a window is currently on"
 msgid "Available on all activities"
 msgstr "Disponible sur toutes les activités"
 
-#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ToolTipInstance.qml:463
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ToolTipInstance.qml:533
 msgctxt "Activities a window is currently on (apart from the current one)"
 msgid "Also available on %1"
 msgstr "Également disponible sur %1"
 
-#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ToolTipInstance.qml:467
+#: plasma/applets/org.kde.windowsmodern.icontasks/contents/ui/ToolTipInstance.qml:537
 msgctxt "Which activities a window is currently on"
 msgid "Available on %1"
 msgstr "Disponible sur %1"

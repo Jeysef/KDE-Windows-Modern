@@ -209,6 +209,10 @@ plugin_platform_key() {
 # The release tag this checkout is exactly (vX.Y.Z), or empty.
 release_tag() {
     if [ -d "$SRC_DIR/.git" ]; then
+        # Local changes to the plugins' source: not the release's build.
+        if [ -n "$(git -C "$SRC_DIR" status --porcelain --untracked-files=no -- plasma/applets 2>/dev/null)" ]; then
+            return 0
+        fi
         git -C "$SRC_DIR" describe --exact-match --tags HEAD 2>/dev/null || true
     elif command -v python3 &>/dev/null; then
         # A release tarball (no git): its version is the applets' Version.

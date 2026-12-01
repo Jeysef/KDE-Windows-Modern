@@ -352,6 +352,12 @@ upstream with minimal Win11 refinements:
   `#9E1B1B`.
 - **Rounded thumbnail corners** — PipeWire thumbnail clipped to 8px
   rounded corners via `OpacityMask` (Win11 thumbnails are rounded).
+- **Preview cards** — measured against Windows 11 at 100%: 9 px between
+  a thumbnail and its card's edges on every side; the hovered card is lit
+  with 4% of the text colour right up to the popup's edge (only its 1 px
+  border stays), with the popup's 7px inner corners where the card meets
+  them; cards side by side meet edge to edge. Checked live by
+  `tests/panel/preview_hover.py`.
 
 No font is forced — the global `Kirigami.Theme.defaultFont` is used
 throughout, matching the rest of the desktop.
