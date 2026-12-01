@@ -23,6 +23,10 @@ import org.kde.plasma.plasmoid
 Loader {
     id: toolTipDelegate
 
+    // Above the thumbnail cards' hover highlight, which sits in the popup's
+    // contentItem next to this item (see ToolTipInstance.qml).
+    z: 1
+
     property Task parentTask
     property /*QModelIndex*/var rootIndex
 

@@ -105,13 +105,61 @@ Item {
     HoverHandler { id: tileHover }
 
     // The preview under the pointer is lit as a whole card, title included,
-    // as on Windows 11 (it used to be a box around the thumbnail only, cut
-    // off below the title). Declared before contentColumn: stays behind it.
-    PlasmaExtras.Highlight {
-        anchors.fill: parent
-        visible: root.thumbnailMode && tileHover.hovered
-        pressed: (hoverHandler.item as MouseArea)?.containsPress ?? false
-        hovered: true
+    // and, as on Windows 11, right up to the popup's edge: where the card
+    // meets the popup's frame, the frame's margin is lit too, with the
+    // popup's own rounded corners (no ring of popup background around it).
+    // Cards side by side meet edge to edge. It lives in the popup's
+    // contentItem, above the frame and below the cards (the tooltip delegate
+    // has z: 1), so the group's scroll view does not clip it.
+    Rectangle {
+        id: cardHighlight
+
+        readonly property var popup: root.Window.window
+        // widgets/tooltip.svg: 8 px corners and a 1 px border, kept visible.
+        readonly property int frameBorder: 1
+        readonly property int cornerRadius: 8 - frameBorder
+        readonly property bool pressed: (hoverHandler.item as MouseArea)?.containsPress ?? false
+        readonly property rect area: {
+            // Recomputed whenever the card moves, scrolls or is hovered.
+            const view = root.ListView.view;
+            const deps = [root.x, root.y, root.width, root.height, tileHover.hovered,
+                          view?.contentX, view?.contentY, popup?.width, popup?.height];
+            if (!popup || !popup.contentItem) {
+                return Qt.rect(0, 0, root.width, root.height);
+            }
+            const p = root.mapToItem(popup.contentItem, 0, 0);
+            const w = popup.width, h = popup.height;
+            let l = p.x, t = p.y, r = p.x + root.width, b = p.y + root.height;
+            if (l <= popup.leftPadding + 1) l = frameBorder;
+            if (t <= popup.topPadding + 1) t = frameBorder;
+            if (r >= w - popup.rightPadding - 1) r = w - frameBorder;
+            if (b >= h - popup.bottomPadding - 1) b = h - frameBorder;
+            l = Math.max(l, frameBorder); t = Math.max(t, frameBorder);
+            r = Math.min(r, w - frameBorder); b = Math.min(b, h - frameBorder);
+            return Qt.rect(l, t, Math.max(0, r - l), Math.max(0, b - t));
+        }
+
+        parent: popup?.contentItem ?? root
+        z: 0.5
+        x: area.x
+        y: area.y
+        width: area.width
+        height: area.height
+        visible: root.thumbnailMode && root.visible && root.width > 0
+        opacity: tileHover.hovered || edgeHover.hovered ? 1 : 0
+        color: Qt.alpha(Kirigami.Theme.textColor, pressed ? 0.06 : 0.10)
+
+        readonly property bool atLeft: popup ? area.x <= frameBorder : false
+        readonly property bool atTop: popup ? area.y <= frameBorder : false
+        readonly property bool atRight: popup ? area.x + area.width >= popup.width - frameBorder : false
+        readonly property bool atBottom: popup ? area.y + area.height >= popup.height - frameBorder : false
+        topLeftRadius: atLeft && atTop ? cornerRadius : 0
+        topRightRadius: atRight && atTop ? cornerRadius : 0
+        bottomLeftRadius: atLeft && atBottom ? cornerRadius : 0
+        bottomRightRadius: atRight && atBottom ? cornerRadius : 0
+
+        // The lit frame margin counts as the card, as on Windows 11.
+        HoverHandler { id: edgeHover }
     }
 
     // Make the header clickable if image tooltips are disabled. These overlay
