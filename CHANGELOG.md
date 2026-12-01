@@ -14,6 +14,20 @@ the `Version` field shared by every component's metadata.
   (`scripts/theme/logout-colors.py`, applied by `install.sh sessionlock`;
   `verify-all.sh --installed` accounts for it).
 
+## [1.2.5] - 2026-12-01
+
+### Fixed
+
+- Taskbar window previews, measured against Windows 11 at 100%: the
+  hovered card is lit right up to the popup's edge and rounded corners
+  instead of a box inside the popup with a ring of popup background
+  around it; the highlight is subtler (4% instead of 10%); every
+  thumbnail has 9 px around it on all sides; the thumbnail starts 38 px
+  below the popup's edge.
+- Installer: a git checkout sitting on a release tag but with local
+  changes to the applets installed the release's prebuilt plugins
+  instead of building the changes.
+
 ## [1.2.4] - 2026-11-26
 
 ### Fixed
