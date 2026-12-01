@@ -71,6 +71,7 @@ install_everything() {
     install_component taskbarbuttons   # Add Widgets only, not on the panel
     install_component sessionlock
     install_component alttab
+    install_component translations
 
     # ── Phase B: compose (layout references applets; lookfeel references everything) ──
     info "[2/3] Composing layout and global themes..."
@@ -116,6 +117,7 @@ install_all_applets() {
     install_component icontasks
     install_component digitalclock
     install_component taskbarbuttons
+    install_component translations
     unset WM_BATCH
     restart_plasmashell
 }
@@ -237,6 +239,7 @@ case "${1:-menu}" in
         echo "    applets        All applets (the taskbar buttons are installed, not placed)"
         echo "    sessionlock    Session lock screen (Meta+L)"
         echo "    alttab         Windows 11-style Alt+Tab window switcher"
+        echo "    translations   Applet translations (po/<lang>/)"
         echo "    shortcuts      Windows keyboard shortcuts (backs up and replaces some KDE keys)"
         echo "    apps           Haruna, KWrite, Mission Center; video default; Snipping Tool behaviour"
         echo "    deps           Kvantum, Flatpak and the C++ applets' build dependencies"

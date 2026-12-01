@@ -184,6 +184,12 @@ uninstall_component() {
             rm_path "$HOME/.local/share/plasma/plasmoids/org.kde.windowsmodern.digitalclock"
             info "Digital Clock uninstalled. Restart plasmashell to complete."
             ;;
+        translations)
+            # rm_path skips paths that do not exist (an unmatched glob).
+            rm_path "$HOME"/.local/share/locale/*/LC_MESSAGES/plasma_applet_org.kde.windowsmodern.*.mo \
+                    "$HOME"/.local/share/locale/*/LC_MESSAGES/plasma_applet_org.kde.plasma.icontasks.mo
+            info "Translations uninstalled. Restart plasmashell to complete."
+            ;;
         taskbarbuttons)
             rm_path "/usr/share/plasma/plasmoids/org.kde.windowsmodern.search"
             rm_path "/usr/share/plasma/plasmoids/org.kde.windowsmodern.taskview"
@@ -313,7 +319,7 @@ uninstall_component() {
             info "remove them with your package manager / flatpak if you want."
             ;;
         all)
-            for c in shortcuts apps fonts themes icons lookfeel layout showdesk startmenu systray icontasks digitalclock taskbarbuttons sessionlock alttab greeter; do
+            for c in shortcuts apps fonts themes icons lookfeel layout showdesk startmenu systray icontasks digitalclock taskbarbuttons translations sessionlock alttab greeter; do
                 uninstall_component "$c"
             done
             reset_kwin_borders
@@ -321,7 +327,7 @@ uninstall_component() {
             ;;
         *)
             err "Unknown component: $name"
-            echo "Available: themes, icons, lookfeel, layout, showdesk, startmenu, systray, icontasks, digitalclock, taskbarbuttons, sessionlock, alttab, shortcuts, apps, fonts, greeter, greetersystem, all"
+            echo "Available: themes, icons, lookfeel, layout, showdesk, startmenu, systray, icontasks, digitalclock, taskbarbuttons, translations, sessionlock, alttab, shortcuts, apps, fonts, greeter, greetersystem, all"
             exit 1
             ;;
     esac

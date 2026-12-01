@@ -216,16 +216,11 @@ Item {
             KItemModels.KSortFilterProxyModel {
                 id: sortedAppsModel
 
-                sortRoleName: {
-                    var m = Plasmoid.configuration.allAppsSortMode;
-                    if (m === 4) return "description";
-                    if (m === 2 || m === 3) return "url";
-                    return "display";
-                }
-                sortOrder: {
-                    var m = Plasmoid.configuration.allAppsSortMode;
-                    return (m === 1 || m === 3) ? Qt.DescendingOrder : Qt.AscendingOrder;
-                }
+                // allAppsSortMode: 0 name A-Z, 1 name Z-A, 4 by category
+                // (AllAppsPage shows its own grouped view). 2 and 3 were
+                // "newest/oldest first", which Kicker has no date for: A-Z.
+                sortRoleName: "display"
+                sortOrder: Plasmoid.configuration.allAppsSortMode === 1 ? Qt.DescendingOrder : Qt.AscendingOrder
 
                 // Map a proxy row through to the source model so delegates
                 // can call view.model.trigger(index, ...) uniformly whether
