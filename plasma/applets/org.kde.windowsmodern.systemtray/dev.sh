@@ -27,8 +27,8 @@ detect_paths() {
         err "Cannot find the Qt 6 plugin directory (is Plasma 6 installed?)."
         exit 1
     fi
-    PLUGIN_DST="$QT_PLUGIN_DIR/plasma/applets"
-    KPACKAGE_DIR="/usr/share/plasma/plasmoids/${APP_ID}"
+    PLUGIN_DST="$HOME/.local/lib64/qt6/plugins/plasma/applets"
+    KPACKAGE_DIR="$HOME/.local/share/plasma/plasmoids/${APP_ID}"
 }
 
 # ── Build ─────────────────────────────────────────────────────────
@@ -51,7 +51,7 @@ detect_paths
 
 # Paths go in as arguments to a quoted heredoc, so quotes, $ or backticks
 # in them (e.g. in the checkout path) cannot change what root runs.
-pkexec bash -s -- "$PLUGIN_DST" "$PLUGIN_SRC" "$KPACKAGE_DIR" <<'INSTALLEOF'
+bash -s -- "$PLUGIN_DST" "$PLUGIN_SRC" "$KPACKAGE_DIR" <<'INSTALLEOF'
 set -e
 PLUGIN_DST="$1" PLUGIN_SRC="$2" KPACKAGE_DIR="$3"
 mkdir -p "$PLUGIN_DST"
