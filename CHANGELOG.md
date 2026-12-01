@@ -6,6 +6,8 @@ the `Version` field shared by every component's metadata.
 
 ## [Unreleased]
 
+## [1.2.5] - 2026-12-01
+
 ### Fixed
 
 - Taskbar window previews, measured against Windows 11 at 100%: the
