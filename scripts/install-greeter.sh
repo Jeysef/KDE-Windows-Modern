@@ -121,7 +121,17 @@ else
             patch -d "${PLM_DIR}" -p1 < "${patch_path}"
             echo "    Patch applied."
         else
-            echo "    Patch already applied or not needed — skipping."
+            # Fail closed. "dry-run failed" means either the patch is already in
+            # (a reverse dry-run succeeds) or it does not match this PLM
+            # revision. Carrying on would build and install an unpatched greeter
+            # over the distro's, silently.
+            if patch -d "${PLM_DIR}" -p1 -R --dry-run -s -f < "${patch_path}" 2>/dev/null; then
+                echo "    Patch already applied."
+            else
+                echo "    ERROR: ${patch_name} applies neither forward nor in reverse." >&2
+                echo "    The PLM revision at ${PLM_DIR} is not the one this patch targets." >&2
+                exit 1
+            fi
         fi
     done
 
