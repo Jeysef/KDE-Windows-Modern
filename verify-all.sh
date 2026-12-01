@@ -232,17 +232,22 @@ esac
 # ── Installed C++ applets (opt-in) ──────────────────────────────────
 if [ "$CHECK_INSTALLED" -eq 1 ]; then
     # The lock screen overlay's copy of the logout screen (see
-    # install-sessionlock.sh) must match the system's after Plasma updates.
+    # install-sessionlock.sh) must match the system's after Plasma updates,
+    # recoloured by scripts/theme/logout-colors.py.
     overlay="$HOME/.local/share/plasma/shells/org.kde.plasma.desktop/contents/logout"
+    expected="$(mktemp -d)"
+    cp -r /usr/share/plasma/shells/org.kde.plasma.desktop/contents/logout "$expected/" 2>/dev/null || true
+    python3 -I scripts/theme/logout-colors.py "$expected/logout" 2>/dev/null || true
     if [ -e "$overlay" ]; then
         if [ -L "$overlay" ]; then
             fail "lock screen overlay symlinks logout/ (Log out does nothing) — run: ./install.sh sessionlock"
-        elif diff -rq "$overlay" /usr/share/plasma/shells/org.kde.plasma.desktop/contents/logout >/dev/null 2>&1; then
+        elif diff -rq "$overlay" "$expected/logout" >/dev/null 2>&1; then
             pass "lock screen overlay: logout screen matches Plasma's"
         else
             fail "lock screen overlay: logout screen is out of date — run: ./install.sh sessionlock"
         fi
     fi
+    rm -rf "$expected"
     # Our Alt+Tab switcher installed but not the one KWin uses (e.g. an
     # interrupted tests/windowswitcher/e2e.py left a test copy selected).
     if [ -d "$HOME/.local/share/kwin/tabbox/org.kde.windowsmodern.alttab" ]; then
