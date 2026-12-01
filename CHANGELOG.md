@@ -6,6 +6,15 @@ the `Version` field shared by every component's metadata.
 
 ## [Unreleased]
 
+### Fixed
+
+- Taskbar window previews: the hovered card is lit right up to the
+  popup's edge and rounded corners, as on Windows 11, instead of a box
+  inside the popup with a ring of popup background around it.
+- Installer: a git checkout sitting on a release tag but with local
+  changes to the applets installed the release's prebuilt plugins
+  instead of building the changes.
+
 ## [1.2.4] - 2026-11-26
 
 ### Fixed
