@@ -27,8 +27,8 @@ detect_paths() {
         err "Cannot find the Qt 6 plugin directory (is Plasma 6 installed?)."
         exit 1
     fi
-    PLUGIN_DST="$QT_PLUGIN_DIR/plasma/applets"
-    KPACKAGE_DIR="/usr/share/plasma/plasmoids/${APP_ID}"
+    PLUGIN_DST="$HOME/.local/lib64/qt6/plugins/plasma/applets"
+    KPACKAGE_DIR="$HOME/.local/share/plasma/plasmoids/${APP_ID}"
     # The stock KPackage at KPACKAGE_DIR is owned by the distro's
     # plasma-desktop package. It must be moved aside (it would shadow our
     # .so), but kept somewhere restorable. The backup lives OUTSIDE the
@@ -59,7 +59,7 @@ detect_paths
 
 # Paths go in as arguments to a quoted heredoc, so quotes, $ or backticks
 # in them (e.g. in the checkout path) cannot change what root runs.
-pkexec bash -s -- "$PLUGIN_DST" "$PLUGIN_SRC" "$KPACKAGE_DIR" "$KPACKAGE_BACKUP" <<'INSTALLEOF'
+bash -s -- "$PLUGIN_DST" "$PLUGIN_SRC" "$KPACKAGE_DIR" "$KPACKAGE_BACKUP" <<'INSTALLEOF'
 set -e
 PLUGIN_DST="$1" PLUGIN_SRC="$2" KPACKAGE_DIR="$3" KPACKAGE_BACKUP="$4"
 mkdir -p "$PLUGIN_DST"
@@ -124,7 +124,7 @@ rm -f "$HOME/.local/lib/qt6/plugins/plasma/applets/org.kde.windowsmodern.icontas
 rm -rf "$HOME/.local/share/plasma/plasmoids/org.kde.windowsmodern.icontasks" 2>/dev/null || true
 # Legacy system copies (only prompt for privileges if one actually exists)
 if [ -e "$PLUGIN_DST/org.kde.windowsmodern.icontasks.so" ] || [ -e /usr/share/plasma/plasmoids/org.kde.windowsmodern.icontasks ]; then
-    pkexec rm -rf "$PLUGIN_DST/org.kde.windowsmodern.icontasks.so" /usr/share/plasma/plasmoids/org.kde.windowsmodern.icontasks 2>/dev/null || true
+    rm -rf "$PLUGIN_DST/org.kde.windowsmodern.icontasks.so" /usr/share/plasma/plasmoids/org.kde.windowsmodern.icontasks 2>/dev/null || true
 fi
 info "Installed."
 

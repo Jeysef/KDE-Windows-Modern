@@ -131,3 +131,24 @@ echo ""
 echo "PLM boot greeter reverted to distro default."
 echo "Reboot to finish reverting:"
 echo "  sudo reboot"
+
+# ── Also remove the system-wide theme pieces the greeter installer created ──
+# install-greeter-live.sh copies the lock screen theme and the wallpaper into
+# /usr/share; restoring only the binary leaves them behind, so an uninstall
+# never returns the system to its packaged state.
+GREETER_THEME_DIR="/usr/share/plasma/look-and-feel/org.kde.windowsmodern.dark"
+GREETER_WALLPAPER_DIR="/usr/share/wallpapers/Windows-modern"
+if [ "$(id -u)" -eq 0 ]; then
+    for dir in "$GREETER_THEME_DIR" "$GREETER_WALLPAPER_DIR"; do
+        if [ -d "$dir" ]; then
+            rm -rf "$dir"
+            echo "  Removed $dir"
+        fi
+    done
+else
+    if [ -d "$GREETER_THEME_DIR" ] || [ -d "$GREETER_WALLPAPER_DIR" ]; then
+        echo "  Note: run this script as root to also remove:"
+        echo "    $GREETER_THEME_DIR"
+        echo "    $GREETER_WALLPAPER_DIR"
+    fi
+fi
