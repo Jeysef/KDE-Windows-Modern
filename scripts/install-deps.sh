@@ -22,7 +22,7 @@ elif command -v pacman &>/dev/null; then
     pkgs=(kvantum flatpak gcc cmake extra-cmake-modules qt6-base qt6-declarative
           kpackage kconfig ki18n kwindowsystem kio kiconthemes kitemmodels kservice kxmlgui kglobalaccel
           kjobwidgets kcmutils knotifications plasma-activities plasma-activities-stats
-          libplasma plasma-workspace libksysguard dbusmenu-qt6)
+          libplasma plasma-workspace libksysguard)
 elif command -v apt-get &>/dev/null; then
     pkgs=(qt6-style-kvantum flatpak g++ cmake extra-cmake-modules qt6-base-dev qt6-declarative-dev
           libkf6package-dev libkf6config-dev libkf6i18n-dev libkf6windowsystem-dev libkf6kio-dev
