@@ -72,8 +72,15 @@
     <entry name="showRightColumn" type="Bool">
       <default>true</default>
     </entry>
+    <!-- The footer's Update shortcut. Empty: detect the updater / default icon. -->
+    <entry name="updateCommand" type="String">
+      <default></default>
+    </entry>
+    <entry name="updateIcon" type="String">
+      <default></default>
+    </entry>
     <entry name="rightColumnItems" type="StringList">
-      <default>home,documents,pictures,music,downloads,recent,thispc,update,terminal,run</default>
+      <default>home,documents,pictures,music,downloads,recent,thispc,update,run,settings</default>
     </entry>
 
     <entry name="menuTranslucency" type="Int">

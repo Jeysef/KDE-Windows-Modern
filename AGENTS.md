@@ -52,9 +52,8 @@ loads. Verify in the live session:
   visibility**: a view whose height tracks its content, with a scrollbar
   shown "when needed", loops (scrollbar → width → cell size → height).
   Decide such things from counts.
-- **The Start button's "Shut down" is a split button**: its left part
-  shuts down immediately; only the right-hand chevron opens the menu. Never
-  click the left part in a test.
+- **The Start menu's power button opens a menu** whose "Shut down" acts
+  at once. Never press that entry in a test.
 - **Native Qt menus close instantly under uinput input** (e.g. the
   taskbar's right-click menu); a real mouse works. Check those by hand.
 - **`spectacle --output` rewrites the user's settings**: Spectacle stores

@@ -254,7 +254,12 @@ A thin 6-pixel sliver at the far right of the panel. Click it to minimize or res
 
 ### Start Menu
 
-A Win11-style start menu with Pinned apps, All Apps, and Search pages.
+A Windows 11 start menu: the search box on top, pinned apps as a
+six-column icon grid, and a footer with your account, folder shortcuts
+and the power button (which opens Lock / Log out / Sleep / Restart /
+Shut down). "All apps" lists every app A-Z or Z-A under letter headers,
+or grouped by category (right-click Start → Configure). There is no
+"Recommended" section: see `PRODUCT.md`.
 
 - Install: `./install.sh startmenu`
 - Add it to the panel and remove the default Plasma menu.

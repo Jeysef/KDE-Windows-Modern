@@ -1,0 +1,345 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-18 03:02+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/config/config.qml:17
+msgid "Appearance"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/config/config.qml:22
+msgid "Calendar"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/config/config.qml:27
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/TimeZoneView.qml:27
+msgid "Time Zones"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/CalendarDayDelegate.qml:38
+msgid ", today"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/CalendarDayDelegate.qml:39
+msgid ", selected"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/CalendarView.qml:296
+msgid "Previous"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/CalendarView.qml:305
+msgid "Next"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/CalendarView.qml:340
+msgctxt "@label week number column header"
+msgid "Wk"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:57
+msgid "Information:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:62
+msgid "Show date"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:71
+msgid "Adaptive location"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:72
+msgid "Always beside time"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:73
+msgid "Always below time"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:86
+msgid "Show seconds:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:88
+msgctxt "@option:check"
+msgid "Never"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:89
+msgctxt "@option:check"
+msgid "Only in the tooltip"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:90
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:111
+msgid "Always"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:100
+msgid "Show time zone:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:106
+msgid "Only when different from local time zone"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:120
+msgid "Display time zone as:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:129
+msgid "Code"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:130
+msgid "City"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:131
+msgid "Offset from UTC time"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:139
+msgctxt "@action:button opens kcm"
+msgid "Switch Time Zone…"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:151
+msgctxt "@label:listbox"
+msgid "Time display:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:158
+msgctxt "@item:inlistbox time display option"
+msgid "12-Hour"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:159
+msgctxt "@item:inlistbox time display option"
+msgid "Use region defaults"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:160
+msgctxt "@item:inlistbox time display option"
+msgid "24-Hour"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:169
+msgctxt "@action:button opens kcm"
+msgid "Change Regional Settings…"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:180
+msgctxt "@label:listbox"
+msgid "Date format:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:190
+msgctxt ""
+"@item:inlistbox date display option, includes e.g. day of week and month as "
+"word"
+msgid "Long date"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:195
+msgctxt "@item:inlistbox date display option, e.g. all numeric"
+msgid "Short date"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:200
+msgctxt "@item:inlistbox date display option, yyyy-mm-dd"
+msgid "ISO date"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:205
+msgctxt "@item:inlistbox custom date format"
+msgid "Custom"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:242
+msgid ""
+"<a href=\"https://doc.qt.io/qt-6/qml-qtqml-qt.html#formatDateTime-"
+"method\">Time Format Documentation</a>"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:263
+msgctxt "@label:spinbox"
+msgid "Popup width:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:290
+msgctxt "@label:group"
+msgid "Text display:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:295
+msgctxt "@option:radio"
+msgid "Automatic"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:299
+msgctxt "@label"
+msgid ""
+"Text will follow the system font and expand to fill the available space."
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:313
+msgctxt "@option:radio setting for manually configuring the font settings"
+msgid "Manual"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:323
+msgctxt "@action:button"
+msgid "Choose Style…"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:339
+msgctxt "@info %1 is the font size, %2 is the font family"
+msgid "%1pt %2"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:346
+msgctxt "@info"
+msgid "Note: size may be reduced if the panel is not thick enough."
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configAppearance.qml:355
+msgctxt "@title:window"
+msgid "Choose a Font"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configCalendar.qml:52
+msgctxt "@option:check formdata label"
+msgid "General:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configCalendar.qml:53
+msgctxt "@option:check"
+msgid "Show week numbers"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configCalendar.qml:59
+msgctxt "@label:listbox"
+msgid "First day of week:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configCalendar.qml:65
+msgctxt "@item:inlistbox first day of week option"
+msgid "Use region defaults"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configCalendar.qml:83
+msgctxt "@title:column"
+msgid "Available Add-Ons"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configTimeZones.qml:64
+msgid "Cancel"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configTimeZones.qml:71
+msgid "Add Selected Time Zone"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configTimeZones.qml:87
+msgid "Add Time Zone…"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configTimeZones.qml:142
+msgid "Clock is currently using this time zone"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configTimeZones.qml:144
+msgctxt ""
+"@label This list item shows a time zone city name that is identical to the "
+"local time zone's city, and will be hidden in the time zone display in the "
+"plasmoid's popup"
+msgid "Hidden while this is the local time zone's city"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configTimeZones.qml:174
+msgid "Switch Systemwide Time Zone…"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configTimeZones.qml:186
+msgid "Remove this time zone"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configTimeZones.qml:198
+msgid "Systemwide Time Zone"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configTimeZones.qml:198
+msgid "Additional Time Zones"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configTimeZones.qml:211
+msgid ""
+"Add more time zones to display all of them in the applet's pop-up, or use "
+"one of them for the clock itself"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/configTimeZones.qml:220
+msgid "Choose Time Zone"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/DayAgenda.qml:55
+msgctxt "@info:status the picked day has no events"
+msgid "No events"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/DayAgenda.qml:98
+msgctxt "@info an event lasting the whole day"
+msgid "All day"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/DayAgenda.qml:116
+msgctxt "@info more events on the picked day than are listed"
+msgid "+%1 more"
+msgid_plural "+%1 more"
+msgstr[0] ""
+msgstr[1] ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/main.qml:26
+msgid "Clock"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/main.qml:93
+msgctxt "@info offset from current time"
+msgid " • %1 hour later"
+msgid_plural " • %1 hours later"
+msgstr[0] ""
+msgstr[1] ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/main.qml:95
+msgctxt "@info offset from current time in hours and minutes"
+msgid " • %1:%2 later"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/main.qml:99
+msgctxt "@info offset from current time"
+msgid " • %1 hour earlier"
+msgid_plural " • %1 hours earlier"
+msgstr[0] ""
+msgstr[1] ""
+
+#: plasma/applets/org.kde.windowsmodern.digitalclock/contents/ui/main.qml:101
+msgctxt "@info offset from current time in hours and minutes"
+msgid " • %1:%2 earlier"
+msgstr ""

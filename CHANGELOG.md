@@ -6,6 +6,44 @@ the `Version` field shared by every component's metadata.
 
 ## [Unreleased]
 
+### Added
+
+- Translations: the applets now have French catalogues (`po/fr/`),
+  installed with `./install.sh translations` (also part of `all`) and
+  removed by `./uninstall.sh translations`. `po/extract.sh` refreshes the
+  templates and catalogues from the sources.
+- Start menu: the Update shortcut's app (or command) and icon can be set in
+  the Start menu settings.
+
+### Changed
+
+- Start menu: Windows 11 layout. Search box on top, pinned apps as a
+  six-column icon grid, and a footer with the user, the Places shortcuts
+  (they were a right-hand column, now icons next to the power button, as
+  Windows 11's Start folders) and a power button that opens the power
+  menu instead of shutting down from its left half. A Settings shortcut
+  joins them.
+- Quick Settings: its texts go through KDE's i18n (they used `qsTr`,
+  which Plasma never translates).
+- Start menu: "Run..." opens the terminal; the separate Terminal entry is
+  gone.
+- Start menu: the Update shortcut opens whichever software updater the
+  distribution has (Discover, Pamac, GNOME Software, Mint Update, Update
+  Manager, Octopi, dnfdragora) instead of always Discover, which most
+  non-KDE-flavoured distributions do not ship.
+
+### Fixed
+
+- Icons: `document-open-recent` was blank in Qt (the SVGs used an
+  undeclared `sodipodi:` prefix). `verify-all.sh` now checks that every
+  icon SVG is well-formed XML.
+- Start menu: "Recent Items" opened Documents; it opens recent files.
+- Start menu: All apps sorting. A-Z and Z-A have letter headers;
+  "Category" groups apps under their menu categories (it sorted by generic
+  name). "Newest/Oldest first" are gone: they sorted by file path, and
+  Plasma has no install date to sort by.
+- Start menu settings: the sort list showed A-Z whatever was saved.
+
 ## [1.2.5] - 2026-12-01
 
 ### Fixed
