@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 16:38+0100\n"
+"POT-Creation-Date: 2026-12-05 22:29+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -116,15 +116,20 @@ msgstr ""
 msgid "Shut down"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/StartFooter.qml:70
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/StartFooter.qml:92
 msgid "Manage account"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/StartFooter.qml:137
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/StartFooter.qml:93
+msgctxt "@info:tooltip %1 is the user's name"
+msgid "%1 — Manage account"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/StartFooter.qml:166
 msgid "No software updater found. Choose one in the Start menu settings."
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/StartFooter.qml:154
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/StartFooter.qml:183
 msgid "Power"
 msgstr ""
 
