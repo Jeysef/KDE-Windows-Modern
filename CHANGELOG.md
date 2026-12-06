@@ -6,6 +6,8 @@ the `Version` field shared by every component's metadata.
 
 ## [Unreleased]
 
+## [1.2.6] - 2026-12-06
+
 ### Fixed
 
 - `scripts/fix-dolphin-statusbar.sh` works on Dolphin 26.08.3: it stopped
