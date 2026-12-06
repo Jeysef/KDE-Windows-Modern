@@ -82,7 +82,7 @@ Windows Modern includes matching window decorations, widget styles, color scheme
 
 ```bash
 git clone https://github.com/Jeysef/KDE-Windows-Modern && cd KDE-Windows-Modern
-sudo ./install.sh
+./install.sh
 ```
 
 Opens a menu (default choice = **Everything**). Pick **1** and you'll be
@@ -90,21 +90,17 @@ asked only one question: **Light or Dark?** Everything else is set up
 for you, in this order:
 
 1. **Dependencies:** Kvantum, Flatpak, and the build tools for the two
-   C++ applets (only what's missing).
+   C++ applets (only what's missing; one password prompt).
 2. **Look:** themes, icons, applets, layout, KWin borders, per-monitor
    Alt+Tab, Application Style, wallpaper, panel layout reset.
 3. **Behaviour:** Windows keyboard shortcuts, Snap Layouts, the everyday
    apps (Haruna, KWrite, Mission Center) with Snipping Tool–style
    screenshots, and Windows fonts (Segoe UI or Selawik, Cascadia Mono).
 
-On a fresh Plasma install this one run is all you need. Start it with
-`sudo` from your normal account, inside a Plasma session: you type your
-password once, at the start. Only the system steps (packages, the C++
-plugins in `/usr`, the login screen) run as root; everything else,
-including the builds and your settings, runs as you, and shortcuts are
-applied to the running session. Without a terminal, `pkexec ./install.sh
-…` does the same. Started without either, the parts that need root stop
-with a message saying so.
+On a fresh Plasma install this one run is all you need. Run it from
+your normal account (it asks for the password itself when needed) and
+inside a Plasma session, since shortcuts are applied to the running
+session.
 
 ### What it changes, and how to undo it
 
@@ -125,9 +121,9 @@ answer *yes* to restoring your settings.
 ### Install everything non-interactively
 
 ```bash
-sudo ./install.sh all         # asks Light/Dark if run in a terminal
-sudo ./install.sh all --dark  # no prompts, Dark
-sudo ./install.sh all --light # no prompts, Light
+./install.sh all              # asks Light/Dark if run in a terminal
+./install.sh all --dark       # no prompts, Dark
+./install.sh all --light      # no prompts, Light
 ```
 
 `all` installs in four phases: **atomic pieces** (dependencies, themes,
@@ -141,10 +137,6 @@ reset, Kvantum engine, single Plasma Shell restart) → **behaviour**
 > `./install.sh greeter`.
 
 ### Install individual components
-
-Components that change the system need `sudo` at the start (`deps`,
-`systray`, `icontasks`, `apps`, `fonts`, and the greeter from the
-menu); the others run as you, without it.
 
 Each component installs **and applies immediately** — no extra steps
 needed (Plasma Shell restarts automatically where required).

@@ -19,19 +19,6 @@ source "$SCRIPT_DIR/scripts/install-lib.sh"
 # shellcheck source=scripts/config-backup.sh
 source "$SCRIPT_DIR/scripts/config-backup.sh"
 
-# ── Root check (see scripts/as-root.sh) ─────────────────────────────
-# Components that change system files need the run to be started with
-# sudo (or pkexec). Say so before installing anything, rather than
-# failing halfway through.
-require_root() {
-    [ "$EUID" -eq 0 ] && return 0
-    [ -n "${WM_ROOT_CHANNEL:-}" ] && return 0
-    err "'$1' changes system files (packages, plugins in /usr), so it needs"
-    err "administrator rights. Start it with sudo — you type the password once:"
-    echo "      sudo $WM_ENTRY"
-    exit 1
-}
-
 # ── Install component by name (non-fatal on failure) ────────────────
 # Components that failed, reported at the end instead of a plain "Done.".
 FAILED_COMPONENTS=()
@@ -172,7 +159,6 @@ menu() {
     read -r -p "  Choice [1]: " choice
     choice="${choice:-1}"
     echo ""
-    case "$choice" in 1|6|9|10|14|17|18|19) require_root "menu choice $choice" ;; esac
 
     case "$choice" in
         1)  install_everything ;;
@@ -192,10 +178,8 @@ menu() {
             echo "Building patched PLM first (user)..."
             install_component greeter
             echo ""
-            echo "Now installing system-wide..."
-            # install-greeter-live.sh builds as SUDO_USER and copies as root.
-            as_root env SUDO_USER="$USER" bash "$SCRIPT_DIR/scripts/install-greeter-live.sh" \
-                || err "System greeter install failed or was cancelled." ;;
+            echo "Now installing system-wide (needs sudo)..."
+            sudo bash "$SCRIPT_DIR/scripts/install-greeter-live.sh" || err "System greeter install failed or was cancelled." ;;
         15) install_component alttab ;;
         16) install_component shortcuts ;;
         17) install_component apps ;;
@@ -218,11 +202,6 @@ for arg in "$@"; do
     esac
 done
 set -- "${args[@]}"
-
-# Components with system steps: refuse before anything happens.
-case "${1:-menu}" in
-    all|applets|systray|icontasks|deps|apps|fonts) require_root "$1" ;;
-esac
 
 # Save the settings we may change before anything happens (issue #7):
 # ./uninstall.sh --list-backups / --restore puts them back.

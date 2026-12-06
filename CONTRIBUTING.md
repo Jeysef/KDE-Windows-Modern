@@ -81,10 +81,7 @@ on the files you touched and don't add new warnings.
 - Quote every expansion. Guard `rm -rf` targets with `${var:?}` when a
   variable could ever be empty. Use `$HOME`, never a literal `~` in paths.
 - **Never build as root.** Root is only for copying finished artifacts into
-  `/usr`, through `as_root` / `as_root_script <<'EOF'` from
-  `scripts/as-root.sh`. Scripts never call `pkexec` or `sudo` themselves:
-  the user starts them once with `sudo` (or `pkexec`), and the script
-  carries on as that user with one root process for these steps.
+  `/usr`; use `pkexec bash -s <<EOF` (no temp files in `/tmp`).
 - **Never delete files owned by a distro package.** Move them aside to
   `/var/lib/windows-modern/backup/` and restore them on uninstall — see the
   Icon Tasks fork, which reuses the stock `org.kde.plasma.icontasks` ID.

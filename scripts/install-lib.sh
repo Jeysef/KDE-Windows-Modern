@@ -23,15 +23,6 @@ warn()  { echo -e "${YELLOW}==>${RESET} $*"; }
 err()   { echo -e "${RED}==>${RESET} $*"; }
 step()  { echo -e "${CYAN}  >>${RESET} $*"; }
 
-# ── Root: one password per run (see as-root.sh) ────────────────────
-# shellcheck source=scripts/as-root.sh
-source "$SRC_DIR/scripts/as-root.sh"
-# Started with sudo/pkexec by a user: keep a root process for the steps
-# that need it and carry on as that user (this call does not return then).
-wm_elevate_once "$0" "$@"
-# The command to suggest re-running with sudo: the outermost script's.
-export WM_ENTRY="${WM_ENTRY:-$0${*:+ $*}}"
-
 # ── Detect install target ──────────────────────────────────────────
 
 if [ "$UID" -eq 0 ]; then
@@ -307,9 +298,9 @@ install_packages() {
         warn "No supported package manager; install yourself: ${missing[*]}"
         return 1
     fi
-    step "Installing ${missing[*]}..."
+    step "Installing ${missing[*]} (password prompt)..."
     # shellcheck disable=SC2086  # $cmd is a command line on purpose
-    as_root $cmd "${missing[@]}"
+    pkexec $cmd "${missing[@]}"
 }
 
 # Apply a global theme. Usage: apply_lookandfeel <theme-id> [reset]

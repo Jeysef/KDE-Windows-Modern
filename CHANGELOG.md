@@ -6,19 +6,14 @@ the `Version` field shared by every component's metadata.
 
 ## [Unreleased]
 
-### Changed
-
-- Installer: one password per run. The scripts no longer ask for the
-  password themselves at each system step; start them once with
-  `sudo ./install.sh …` (or `pkexec`). Only the system steps run as root;
-  builds, settings and Plasma restarts still run as you. Started without
-  `sudo`, the parts that need root stop with a message saying so.
-
 ### Fixed
 
 - `scripts/fix-dolphin-statusbar.sh` works on Dolphin 26.08.3: it stopped
   silently after making its patch, and could not add the patch to a spec
-  file that has none of its own.
+  file that has none of its own. Its work folder no longer depends on
+  `/tmp/opencode` existing, and a failed `dnf` step shows its output.
+- Login screen: the patched greeter is built from Plasma Login Manager
+  6.8.4 (was 6.8.3).
 
 ## [1.2.5] - 2026-12-01
 

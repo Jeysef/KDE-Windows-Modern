@@ -18,12 +18,6 @@
 set -euo pipefail
 shopt -s lastpipe
 
-# Root steps go through as_root: one password per run, given at the start
-# (sudo/pkexec); see scripts/as-root.sh. Builds still run as the user.
-# shellcheck source=scripts/as-root.sh
-source "$(cd "$(dirname "$0")" && pwd)/as-root.sh"
-wm_elevate_once "$0" "$@"
-
 WORK="$(mktemp -d -t windows-modern-dolphin-fix.XXXXXX)"
 BACKUP="$HOME/.local/share/windows-modern/backup/dolphin-rpm"
 mkdir -p "$BACKUP"
@@ -97,8 +91,8 @@ EOF
 grep -q '^Patch1:' dolphin.spec || die "Could not add the patch to the spec."
 
 # 5. Build dependencies, build
-step "Installing build dependencies"
-as_root dnf builddep -y dolphin.spec > builddep.log 2>&1 \
+step "Installing build dependencies (pkexec)"
+pkexec sh -c "cd '$PWD' && dnf builddep -y dolphin.spec" > builddep.log 2>&1 \
     || { tail -15 builddep.log; die "dnf builddep failed."; }
 
 step "Building dolphin (a few minutes)"
@@ -114,9 +108,8 @@ RPMS="$(ls rpms/x86_64/dolphin-*.wm1*.rpm rpms/x86_64/dolphin-libs-*.wm1*.rpm 2>
 cp rpms/x86_64/dolphin-*.wm1*.rpm "$BACKUP/"
 
 # 6. Install
-step "Installing the patched rpm"
-# shellcheck disable=SC2086  # $RPMS is a list of file names
-as_root dnf install -y $RPMS > install.log 2>&1 \
+step "Installing the patched rpm (pkexec)"
+pkexec sh -c "cd '$PWD' && dnf install -y $RPMS" > install.log 2>&1 \
     || { tail -15 install.log; die "Install failed."; }
 rpm -q dolphin
 
