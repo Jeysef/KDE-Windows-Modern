@@ -18,7 +18,13 @@
 set -euo pipefail
 shopt -s lastpipe
 
-WORK="$(mktemp -d /tmp/opencode/dolphin-fix.XXXXXX)"
+# Root steps go through as_root: one password per run, given at the start
+# (sudo/pkexec); see scripts/as-root.sh. Builds still run as the user.
+# shellcheck source=scripts/as-root.sh
+source "$(cd "$(dirname "$0")" && pwd)/as-root.sh"
+wm_elevate_once "$0" "$@"
+
+WORK="$(mktemp -d -t windows-modern-dolphin-fix.XXXXXX)"
 BACKUP="$HOME/.local/share/windows-modern/backup/dolphin-rpm"
 mkdir -p "$BACKUP"
 
@@ -69,20 +75,31 @@ open(p, 'w').write(s.replace(old, new, 1))
 EOF
 diff -u --label a/src/statusbar/statusbarspaceinfo.cpp --label b/src/statusbar/statusbarspaceinfo.cpp \
     <(tar -xOf "$TARBALL" "$(tar -tf "$TARBALL" | grep 'statusbar/statusbarspaceinfo.cpp$' | head -1)") \
-    "$CPP" > statusbar-margins.patch
+    "$CPP" > statusbar-margins.patch || [ $? -eq 1 ]   # diff: 1 = files differ, the expected case
 [ -s statusbar-margins.patch ] || die "Patch generation failed."
 cp statusbar-margins.patch dolphin-wm-statusbar-margins.patch
 
 sed -i 's/^Release:[[:space:]]*\([0-9.]*\)%{?dist}/Release:        \1.wm1%{?dist}/' dolphin.spec
 grep -q '^\* .*wm1$' dolphin.spec || sed -i 's/^%changelog/%changelog/' dolphin.spec
-grep -q 'Patch1:' dolphin.spec || sed -i 's/^\(Patch:.*\)$/\1\nPatch1:         dolphin-wm-statusbar-margins.patch/' dolphin.spec
+# After the last Patch line, or the last Source line when the spec has no
+# patches (%autosetup -p1 applies every PatchN listed).
+grep -q 'Patch1:' dolphin.spec || python3 - dolphin.spec <<'EOF'
+import re, sys
+p = sys.argv[1]
+lines = open(p).read().split("\n")
+anchor = [i for i, l in enumerate(lines) if re.match(r"Patch\d*:", l)] or \
+         [i for i, l in enumerate(lines) if re.match(r"Source\d*:", l)]
+if anchor:
+    lines.insert(anchor[-1] + 1, "Patch1:         dolphin-wm-statusbar-margins.patch")
+    open(p, "w").write("\n".join(lines))
+EOF
 # an existing Patch1/Patch2 line would collide; fail loudly instead
 grep -q '^Patch1:' dolphin.spec || die "Could not add the patch to the spec."
 
 # 5. Build dependencies, build
-step "Installing build dependencies (pkexec)"
-pkexec sh -c "cd '$PWD' && dnf builddep -y dolphin.spec" &>/dev/null \
-    || die "dnf builddep failed."
+step "Installing build dependencies"
+as_root dnf builddep -y dolphin.spec > builddep.log 2>&1 \
+    || { tail -15 builddep.log; die "dnf builddep failed."; }
 
 step "Building dolphin (a few minutes)"
 mkdir -p build rpms
@@ -97,9 +114,10 @@ RPMS="$(ls rpms/x86_64/dolphin-*.wm1*.rpm rpms/x86_64/dolphin-libs-*.wm1*.rpm 2>
 cp rpms/x86_64/dolphin-*.wm1*.rpm "$BACKUP/"
 
 # 6. Install
-step "Installing the patched rpm (pkexec)"
-pkexec sh -c "cd '$PWD' && dnf install -y $RPMS" &>/dev/null \
-    || die "Install failed."
+step "Installing the patched rpm"
+# shellcheck disable=SC2086  # $RPMS is a list of file names
+as_root dnf install -y $RPMS > install.log 2>&1 \
+    || { tail -15 install.log; die "Install failed."; }
 rpm -q dolphin
 
 cat <<EOF
