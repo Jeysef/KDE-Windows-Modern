@@ -10,6 +10,12 @@
 # ───────────────────────────────────────────────────────────────────
 set -euo pipefail
 
+# Steps needing root go through as_root: one password per run, given at
+# the start (sudo/pkexec); see scripts/as-root.sh.
+# shellcheck source=../../../scripts/as-root.sh
+source "$(cd "$(dirname "$0")/../../.." && pwd)/scripts/as-root.sh"
+wm_elevate_once "$0" "$@"
+
 SRC_DIR="$(cd "$(dirname "$0")" && pwd)"
 BUILD_DIR="$SRC_DIR/build"
 APP_ID="org.kde.windowsmodern.systemtray"
@@ -43,15 +49,15 @@ else
 fi
 
 # ── Install .so only (no KPackage) ───────────────────────────────
-# Installed while plasmashell still runs, so a cancelled password prompt
-# leaves the session untouched.
+# Installed while plasmashell still runs, so a refused root step leaves
+# the session untouched.
 info "Installing..."
 PLUGIN_SRC="${WM_PREBUILT_SO:-$BUILD_DIR/lib/plasma/applets/${APP_ID}.so}"
 detect_paths
 
 # Paths go in as arguments to a quoted heredoc, so quotes, $ or backticks
 # in them (e.g. in the checkout path) cannot change what root runs.
-pkexec bash -s -- "$PLUGIN_DST" "$PLUGIN_SRC" "$KPACKAGE_DIR" <<'INSTALLEOF'
+as_root_script "$PLUGIN_DST" "$PLUGIN_SRC" "$KPACKAGE_DIR" <<'INSTALLEOF'
 set -e
 PLUGIN_DST="$1" PLUGIN_SRC="$2" KPACKAGE_DIR="$3"
 mkdir -p "$PLUGIN_DST"

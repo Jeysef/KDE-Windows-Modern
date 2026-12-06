@@ -10,6 +10,12 @@
 # ───────────────────────────────────────────────────────────────────
 set -euo pipefail
 
+# Steps needing root go through as_root: one password per run, given at
+# the start (sudo/pkexec); see scripts/as-root.sh.
+# shellcheck source=../../../scripts/as-root.sh
+source "$(cd "$(dirname "$0")/../../.." && pwd)/scripts/as-root.sh"
+wm_elevate_once "$0" "$@"
+
 SRC_DIR="$(cd "$(dirname "$0")" && pwd)"
 BUILD_DIR="$SRC_DIR/build"
 APP_ID="org.kde.plasma.icontasks"
@@ -49,8 +55,8 @@ else
 fi
 
 # ── Install .so only (no KPackage) ───────────────────────────────
-# Installed while plasmashell still runs, so a cancelled password prompt
-# leaves the session untouched.
+# Installed while plasmashell still runs, so a refused root step leaves
+# the session untouched.
 info "Installing..."
 PLUGIN_SRC="${WM_PREBUILT_SO:-$BUILD_DIR/lib/plasma/applets/${APP_ID}.so}"
 detect_paths
@@ -59,7 +65,7 @@ detect_paths
 
 # Paths go in as arguments to a quoted heredoc, so quotes, $ or backticks
 # in them (e.g. in the checkout path) cannot change what root runs.
-pkexec bash -s -- "$PLUGIN_DST" "$PLUGIN_SRC" "$KPACKAGE_DIR" "$KPACKAGE_BACKUP" <<'INSTALLEOF'
+as_root_script "$PLUGIN_DST" "$PLUGIN_SRC" "$KPACKAGE_DIR" "$KPACKAGE_BACKUP" <<'INSTALLEOF'
 set -e
 PLUGIN_DST="$1" PLUGIN_SRC="$2" KPACKAGE_DIR="$3" KPACKAGE_BACKUP="$4"
 mkdir -p "$PLUGIN_DST"
@@ -122,9 +128,9 @@ rm -f "$HOME/.local/lib/qt6/plugins/plasma/applets/${APP_ID}.so" 2>/dev/null || 
 rm -f "$HOME/.local/lib64/qt6/plugins/plasma/applets/org.kde.windowsmodern.icontasks.so" 2>/dev/null || true
 rm -f "$HOME/.local/lib/qt6/plugins/plasma/applets/org.kde.windowsmodern.icontasks.so" 2>/dev/null || true
 rm -rf "$HOME/.local/share/plasma/plasmoids/org.kde.windowsmodern.icontasks" 2>/dev/null || true
-# Legacy system copies (only prompt for privileges if one actually exists)
+# Legacy system copies (root is only needed if one actually exists)
 if [ -e "$PLUGIN_DST/org.kde.windowsmodern.icontasks.so" ] || [ -e /usr/share/plasma/plasmoids/org.kde.windowsmodern.icontasks ]; then
-    pkexec rm -rf "$PLUGIN_DST/org.kde.windowsmodern.icontasks.so" /usr/share/plasma/plasmoids/org.kde.windowsmodern.icontasks 2>/dev/null || true
+    as_root rm -rf "$PLUGIN_DST/org.kde.windowsmodern.icontasks.so" /usr/share/plasma/plasmoids/org.kde.windowsmodern.icontasks 2>/dev/null || true
 fi
 info "Installed."
 

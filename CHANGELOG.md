@@ -6,6 +6,20 @@ the `Version` field shared by every component's metadata.
 
 ## [Unreleased]
 
+### Changed
+
+- Installer: one password per run. The scripts no longer ask for the
+  password themselves at each system step; start them once with
+  `sudo ./install.sh …` (or `pkexec`). Only the system steps run as root;
+  builds, settings and Plasma restarts still run as you. Started without
+  `sudo`, the parts that need root stop with a message saying so.
+
+### Fixed
+
+- `scripts/fix-dolphin-statusbar.sh` works on Dolphin 26.08.3: it stopped
+  silently after making its patch, and could not add the patch to a spec
+  file that has none of its own.
+
 ## [1.2.5] - 2026-12-01
 
 ### Fixed

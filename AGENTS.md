@@ -26,7 +26,9 @@ loads. Verify in the live session:
   the person at the machine keeps off the mouse; retry once on failure.
 - Read `journalctl --user -b --since …` for QML errors from `kwin_wayland`
   and `plasmashell`.
-- Use `pkexec` for anything that needs root. Never build as root.
+- Root: start the whole command once with `pkexec` (e.g. `pkexec ./install.sh all`,
+  `pkexec bash scripts/fix-dolphin-statusbar.sh`): one password for the run;
+  the scripts never prompt themselves (`scripts/as-root.sh`). Never build as root.
 
 ## Traps
 

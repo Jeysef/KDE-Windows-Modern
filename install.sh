@@ -178,8 +178,10 @@ menu() {
             echo "Building patched PLM first (user)..."
             install_component greeter
             echo ""
-            echo "Now installing system-wide (needs sudo)..."
-            sudo bash "$SCRIPT_DIR/scripts/install-greeter-live.sh" || err "System greeter install failed or was cancelled." ;;
+            echo "Now installing system-wide..."
+            # install-greeter-live.sh builds as SUDO_USER and copies as root.
+            as_root env SUDO_USER="$USER" bash "$SCRIPT_DIR/scripts/install-greeter-live.sh" \
+                || err "System greeter install failed or was cancelled." ;;
         15) install_component alttab ;;
         16) install_component shortcuts ;;
         17) install_component apps ;;

@@ -28,8 +28,9 @@ uninstalled_msg() {
 }
 
 # Remove one or more paths. User-local paths are deleted directly; system
-# paths (/usr/*) require pkexec or sudo because regular users cannot write
-# them. Globs must be unquoted on the caller side so the shell expands them.
+# paths (/usr/*) go through as_root (one password per run, given at the
+# start with sudo/pkexec; see scripts/as-root.sh). Globs must be unquoted
+# on the caller side so the shell expands them.
 rm_path() {
     local path
     for path in "$@"; do
@@ -37,16 +38,8 @@ rm_path() {
         if [[ "$path" == "$HOME"/* ]]; then
             rm -rf "$path" 2>/dev/null || true
         else
-            if command -v pkexec &>/dev/null; then
-                pkexec rm -rf "$path" 2>/dev/null \
-                    || { warn "Could not remove system path (pkexec failed): $path"; UNINSTALL_FAILURES=$((UNINSTALL_FAILURES + 1)); }
-            elif command -v sudo &>/dev/null; then
-                sudo rm -rf "$path" 2>/dev/null \
-                    || { warn "Could not remove system path (sudo failed): $path"; UNINSTALL_FAILURES=$((UNINSTALL_FAILURES + 1)); }
-            else
-                rm -rf "$path" 2>/dev/null \
-                    || { warn "Could not remove path: $path"; UNINSTALL_FAILURES=$((UNINSTALL_FAILURES + 1)); }
-            fi
+            as_root rm -rf "$path" 2>/dev/null \
+                || { warn "Could not remove system path: $path"; UNINSTALL_FAILURES=$((UNINSTALL_FAILURES + 1)); }
         fi
     done
 }
@@ -62,11 +55,7 @@ restore_backup() {
         rm_path "$backup"
         return 0
     fi
-    local mover=""
-    if command -v pkexec &>/dev/null; then mover="pkexec"
-    elif command -v sudo &>/dev/null; then mover="sudo"
-    fi
-    if [ -n "$mover" ] && $mover mv -T "$backup" "$target" 2>/dev/null; then
+    if as_root mv -T "$backup" "$target" 2>/dev/null; then
         step "Restored $target"
     else
         warn "Could not restore $target from $backup."
