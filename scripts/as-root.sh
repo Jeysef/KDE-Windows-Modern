@@ -39,7 +39,9 @@ _wm_root_server() {
         [ "$req" = quit ] && break
         # Only request directories the user made inside this channel.
         case "$req" in "$chan"/req.*) ;; *) continue ;; esac
-        [ -d "$req" ] && [ ! -L "$req" ] && [ "$(stat -c %u "$req")" = "$uid" ] || continue
+        if [ ! -d "$req" ] || [ -L "$req" ] || [ "$(stat -c %u "$req")" != "$uid" ]; then
+            continue
+        fi
         (
             cd "$(cat "$req/cwd")" 2>/dev/null || cd /
             if [ -p "$req/out" ]; then

@@ -12,7 +12,7 @@ set -euo pipefail
 
 # Steps needing root go through as_root: one password per run, given at
 # the start (sudo/pkexec); see scripts/as-root.sh.
-# shellcheck source=../../../scripts/as-root.sh
+# shellcheck source=scripts/as-root.sh
 source "$(cd "$(dirname "$0")/../../.." && pwd)/scripts/as-root.sh"
 wm_elevate_once "$0" "$@"
 
