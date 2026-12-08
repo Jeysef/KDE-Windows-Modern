@@ -386,13 +386,13 @@ post_kwin_borders() {
     kwin_reconfigure
 }
 
-# KWin per-monitor Alt+Tab: only list windows on the active monitor.
+# KWin Alt+Tab lists windows from every monitor, like Windows 11.
 # [TabBox] MultiScreenMode: 0 = all monitors (default), 1 = current only,
 # 2 = exclude current.
-post_kwin_per_monitor_alt_tab() {
+post_kwin_alt_tab_all_monitors() {
     command -v kwriteconfig6 &>/dev/null || return 0
-    step "KWin Alt+Tab → per-monitor"
-    kwriteconfig6 --file kwinrc --group "TabBox" --key "MultiScreenMode" "1"
+    step "KWin Alt+Tab → all monitors"
+    kwriteconfig6 --file kwinrc --group "TabBox" --key "MultiScreenMode" "0"
     kwin_reconfigure
 }
 

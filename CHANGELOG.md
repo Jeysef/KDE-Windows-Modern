@@ -20,6 +20,9 @@ the `Version` field shared by every component's metadata.
   module it links against (#27).
 - Alt+Tab switcher: always opens on the primary monitor, as on Windows 11.
   It followed the mouse between monitors. Applies after the next login.
+- Installer: Alt+Tab lists windows from every monitor, as on Windows 11.
+  It was limited to the current monitor. Re-run `./install.sh` or set
+  `kwinrc [TabBox] MultiScreenMode=0`.
 
 ## [1.2.6] - 2026-12-06
 

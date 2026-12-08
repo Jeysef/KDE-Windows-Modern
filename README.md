@@ -93,7 +93,7 @@ for you, in this order:
 
 1. **Dependencies:** Kvantum, Flatpak, and the build tools for the two
    C++ applets (only what's missing; one password prompt).
-2. **Look:** themes, icons, applets, layout, KWin borders, per-monitor
+2. **Look:** themes, icons, applets, layout, KWin borders, all-monitor
    Alt+Tab, Application Style, wallpaper, panel layout reset.
 3. **Behaviour:** Windows keyboard shortcuts, Snap Layouts, the everyday
    apps (Haruna, KWrite, Mission Center) with Snipping Tool–style
@@ -658,13 +658,14 @@ kwriteconfig6 --file kwinrc --group "org.kde.kdecoration2" --key "BorderSizeAuto
 dbus-send --session --type=method_call --dest=org.kde.KWin /KWin org.kde.KWin.reconfigure
 ```
 
-### Alt+Tab not limited to the current monitor
+### Alt+Tab shows windows from only one monitor
 
-The installer sets KWin Alt+Tab to per-monitor scope. If you changed it
+The installer sets KWin Alt+Tab to list windows from every monitor, like
+Windows 11; the switcher opens on the primary monitor. If you changed it
 manually, re-run:
 
 ```bash
-kwriteconfig6 --file kwinrc --group "TabBox" --key "MultiScreenMode" "1"
+kwriteconfig6 --file kwinrc --group "TabBox" --key "MultiScreenMode" "0"
 dbus-send --session --type=method_call --dest=org.kde.KWin /KWin org.kde.KWin.reconfigure
 ```
 
