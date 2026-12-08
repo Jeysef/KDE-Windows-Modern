@@ -49,7 +49,21 @@ Item {
             compare(view.tabBox, switcher, "view.tabBox must be KWin's switcher object");
             tryCompare(view, "count", 3);
             compare(view.currentIndex, 1);
-            compare(view.screenGeometry, switcher.screenGeometry);
+            switcher.visible = false;
+        }
+
+        function test_popupStaysOnPrimaryScreen() {
+            tryVerify(() => loader.status === Loader.Ready, 5000);
+            const switcher = loader.item;
+            switcher.model = windowModel;
+            switcher.visible = true;
+            let view = null;
+            tryVerify(() => (view = findView(switcher)) !== null, 5000);
+            const primary = Qt.rect(1920, 0, 2560, 1440);
+            compare(view.screenGeometry, primary, "sized for the primary screen, not the active one");
+            const dialog = view.Window.window;
+            verify(dialog.x >= primary.x && dialog.x + view.width <= primary.x + primary.width,
+                   "popup x " + dialog.x + " should lie on the primary screen");
             switcher.visible = false;
         }
     }

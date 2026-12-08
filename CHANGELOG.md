@@ -6,6 +6,11 @@ the `Version` field shared by every component's metadata.
 
 ## [Unreleased]
 
+### Fixed
+
+- Alt+Tab switcher: always opens on the primary monitor, as on Windows 11.
+  It followed the mouse between monitors. Applies after the next login.
+
 ## [1.2.6] - 2026-12-06
 
 ### Fixed
