@@ -18,6 +18,8 @@ the `Version` field shared by every component's metadata.
   which Arch does not have (the tray bundles its own DBusMenu code);
   thanks @gemeguardian (#30). The tray's CMake declares the Qt Widgets
   module it links against (#27).
+- Alt+Tab switcher: always opens on the primary monitor, as on Windows 11.
+  It followed the mouse between monitors. Applies after the next login.
 
 ## [1.2.6] - 2026-12-06
 
