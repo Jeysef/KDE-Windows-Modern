@@ -24,6 +24,9 @@ loads. Verify in the live session:
   *showing* state for popups — closed popups keep their old extents.
 - Wiggle the pointer before driving input (`VirtualInput.announce()`) so
   the person at the machine keeps off the mouse; retry once on failure.
+- README screenshots come from the demo session in `scripts/demo/`
+  (`docs/RELEASE.md`, 1a), never from the real desktop. Keep helper
+  scripts that produce committed artefacts in the repo, not in /tmp.
 - Read `journalctl --user -b --since …` for QML errors from `kwin_wayland`
   and `plasmashell`.
 - Use `pkexec` for anything that needs root. Never build as root.

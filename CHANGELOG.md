@@ -6,6 +6,12 @@ the `Version` field shared by every component's metadata.
 
 ## [Unreleased]
 
+### Changed
+
+- README: the Start menu screenshots show the Windows 11 layout. They come
+  from `scripts/demo/` (a throwaway nested session with demo files; see
+  `docs/RELEASE.md`, 1a), now kept in the repository.
+
 ## [1.3.0] - 2026-12-10
 
 ### Added

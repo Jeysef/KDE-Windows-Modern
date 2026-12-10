@@ -11,6 +11,9 @@
 #    ./scripts/capture-screenshots.sh 3 5         # capture only shots 3 and 5
 #
 #  Requirements: KDE Plasma 6 on Wayland, spectacle, ImageMagick.
+#
+#  Prefer scripts/demo/ (docs/RELEASE.md, 1a): it takes the same shots
+#  automatically in a throwaway session, with nothing personal in them.
 # ───────────────────────────────────────────────────────────────────
 set -euo pipefail
 

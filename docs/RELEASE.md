@@ -9,7 +9,8 @@ The automated parts are handled by three scripts:
 |--------|---------|
 | `scripts/package.sh` | Builds per-component ZIPs (for KDE Store) and a full bundle (for GitHub) into `dist/`. |
 | `scripts/release.sh` | Runs health checks, tags, pushes, and creates the GitHub release with artifacts attached. |
-| `scripts/capture-screenshots.sh` | Guided capture of README screenshots (dark/light, start menu, system tray, windows). |
+| `scripts/demo/` | README screenshots, taken automatically in a throwaway demo session (see 1a). |
+| `scripts/capture-screenshots.sh` | The shot plan, and a guided manual capture if the demo session cannot be used. |
 
 Everything below marked **[manual]** must be done by a human.
 
@@ -23,10 +24,32 @@ Before tagging, confirm:
 - All `metadata.json` / `metadata.desktop` share the same `Version`
   (`package.sh` refuses to build if any component disagrees).
 - `Website` / `BugReportUrl` point at `https://github.com/Jeysef/KDE-Windows-Modern`.
-- Screenshots are up to date (run `./scripts/capture-screenshots.sh` if not).
+- Screenshots are up to date (section 1a).
 - Working tree is clean on `main`.
 
 These were set up for the initial release; keep them consistent on future ones.
+
+### 1a. README screenshots
+
+Never on the real desktop: it shows your name, apps and files. The demo
+session is a nested KWin window, fullscreen, with its own home (demo
+files only), D-Bus and accessibility bus; the installer runs there with
+shims, so it cannot install packages or restart your real Plasma.
+
+```bash
+D=scripts/demo/demo-session.sh
+$D up                                  # start it (installs need it running)
+$D install all --dark && $D up         # install into the demo home, restart it
+$D run python3 scripts/demo/readme-shots.py /tmp/shots dark --readme start allapps startwindows
+$D install all --light && $D up
+$D run python3 scripts/demo/readme-shots.py /tmp/shots light --readme start allapps startwindows
+$D down
+```
+
+Leave the mouse alone while it runs (the real pointer drives the demo).
+Without shot names it takes all sixteen README pictures; look at every
+one before committing. The C++ applets (tray, taskbar) are the ones
+installed on the real system: install the current ones there first.
 
 ---
 
