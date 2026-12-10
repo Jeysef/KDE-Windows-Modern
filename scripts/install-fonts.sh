@@ -99,6 +99,7 @@ fi
 if command -v dnf &>/dev/null; then cascadia="cascadia-mono-fonts"
 elif command -v apt-get &>/dev/null; then cascadia="fonts-cascadia-code"
 elif command -v pacman &>/dev/null; then cascadia="ttf-cascadia-code"
+elif command -v zypper &>/dev/null; then cascadia="saja-cascadia-code-fonts"
 else cascadia=""; fi
 [ -n "$cascadia" ] && { install_packages "$cascadia" || warn "Cascadia Mono not installed."; }
 fc-cache &>/dev/null || true # a font installed a moment ago may not be listed yet

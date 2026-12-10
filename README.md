@@ -102,6 +102,12 @@ your normal account (it asks for the password itself when needed) and
 inside a Plasma session, since shortcuts are applied to the running
 session.
 
+On openSUSE Tumbleweed, the installer uses `zypper` to install the Qt 6
+Kvantum engine (`kvantum-qt6`), `kvantum-manager`, Flatpak and the applet
+build dependencies. Both C++ applets build from source. To install only
+the dependencies, run `./install.sh deps`.
+
+
 ### What it changes, and how to undo it
 
 | What | Where | Undo |
@@ -328,6 +334,19 @@ sudo apt install cmake extra-cmake-modules \
   libplasma-dev plasma-workspace-dev
 ```
 
+**openSUSE Tumbleweed:**
+
+```bash
+sudo zypper install gcc gcc-c++ make cmake ninja kf6-extra-cmake-modules \
+  qt6-base-devel qt6-declarative-devel qt6-quickcontrols2-devel \
+  kf6-kpackage-devel kf6-kconfig-devel kf6-ki18n-devel kf6-kcoreaddons-devel \
+  kf6-kwindowsystem-devel kf6-kio-devel kf6-kiconthemes-devel kf6-kitemmodels-devel \
+  kf6-kservice-devel kf6-kxmlgui-devel kf6-kglobalaccel-devel kf6-kjobwidgets-devel \
+  kf6-kcmutils-devel kf6-knotifications-devel \
+  libplasma6-devel plasma6-workspace-devel plasma6-activities-devel \
+  plasma6-activities-stats-devel libksysguard6-devel
+```
+
 #### Build and install
 
 ```bash
@@ -394,6 +413,19 @@ sudo apt install cmake extra-cmake-modules \
   libplasma-dev plasma-workspace-dev \
   libplasmaactivities-dev libplasmaactivitiesstats-dev \
   libksysguard-dev
+```
+
+**openSUSE Tumbleweed:**
+
+```bash
+sudo zypper install gcc gcc-c++ make cmake ninja kf6-extra-cmake-modules \
+  qt6-base-devel qt6-declarative-devel qt6-quickcontrols2-devel \
+  kf6-kpackage-devel kf6-kconfig-devel kf6-ki18n-devel kf6-kcoreaddons-devel \
+  kf6-kwindowsystem-devel kf6-kio-devel kf6-kiconthemes-devel kf6-kitemmodels-devel \
+  kf6-kservice-devel kf6-kxmlgui-devel kf6-kglobalaccel-devel kf6-kjobwidgets-devel \
+  kf6-kcmutils-devel kf6-knotifications-devel \
+  libplasma6-devel plasma6-workspace-devel plasma6-activities-devel \
+  plasma6-activities-stats-devel libksysguard6-devel
 ```
 
 #### Build and install
