@@ -62,7 +62,8 @@ PYEOF
 if [ -z "$bad_svgs" ]; then
     pass "Icon SVGs are well-formed XML"
 else
-    fail "Icon SVGs that Qt cannot draw:"; echo "$bad_svgs" | sed 's/^/      /'
+    fail "Icon SVGs that Qt cannot draw:"
+    while IFS= read -r svg; do echo "      $svg"; done <<< "$bad_svgs"
 fi
 check_file "plasma/windowswitcher/org.kde.windowsmodern.alttab/contents/ui/main.qml" "Alt+Tab switcher"
 # The top/left/right and hover task frames are generated from the bottom

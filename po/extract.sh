@@ -10,9 +10,10 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PO="$ROOT/po"
 
-KW=(-ki18n:1 -ki18nc:1c,2 -ki18np:1,2 -ki18ncp:1c,2,3
-    -kxi18n:1 -kxi18nc:1c,2 -kxi18np:1,2 -kxi18ncp:1c,2,3
-    -kkli18n:1 -kkli18nc:1c,2 -kQT_TR_NOOP:1 -kI18N_NOOP:1)
+# Quoted: the commas belong to xgettext's keyword specs (argument numbers).
+KW=("-ki18n:1" "-ki18nc:1c,2" "-ki18np:1,2" "-ki18ncp:1c,2,3"
+    "-kxi18n:1" "-kxi18nc:1c,2" "-kxi18np:1,2" "-kxi18ncp:1c,2,3"
+    "-kkli18n:1" "-kkli18nc:1c,2" "-kQT_TR_NOOP:1" "-kI18N_NOOP:1")
 
 # applet directory → translation domain
 declare -A DOM=(
