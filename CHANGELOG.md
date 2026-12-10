@@ -61,6 +61,12 @@ the `Version` field shared by every component's metadata.
 - Start menu: typing a search with the pointer resting over the menu could
   select the result under the pointer instead of the top match, when the
   pointer had been somewhere else at an earlier search.
+- Login screen: after installing the greeter it showed the distribution's
+  wallpaper (Fedora's, say) instead of Windows Modern's; the installer
+  copied ours but never set it. It is now the login screen's default
+  (`/usr/lib/plasmalogin/plasmalogin.conf.d/90-windows-modern.conf`, removed
+  on uninstall); a wallpaper picked in System Settings → Login Screen
+  still wins (#27).
 - Tray flyout: a card the pointer crossed on its way out stayed lit; it
   goes back to plain when the pointer leaves it for empty space.
 - Alt+Tab switcher: always opens on the primary monitor, as on Windows 11.

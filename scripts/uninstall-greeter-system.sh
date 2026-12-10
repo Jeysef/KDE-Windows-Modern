@@ -34,6 +34,11 @@ for dir in /usr/share/plasma/look-and-feel/org.kde.windowsmodern.dark /usr/share
         echo "  Removed $dir"
     fi
 done
+# Our default login wallpaper (#27): the distribution's default returns.
+if [ -f /usr/lib/plasmalogin/plasmalogin.conf.d/90-windows-modern.conf ]; then
+    rm -f /usr/lib/plasmalogin/plasmalogin.conf.d/90-windows-modern.conf
+    echo "  Removed the login screen's default wallpaper setting"
+fi
 
 # ── The greeter's icons (install-greeter-live.sh): our system-wide copy of
 #    the icon pack, and the greeter user's icon theme setting ──

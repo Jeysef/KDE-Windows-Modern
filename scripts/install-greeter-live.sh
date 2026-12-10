@@ -187,6 +187,24 @@ else
     echo "           Wallpaper already present at ${SYSTEM_WALLPAPER}"
 fi
 
+# Our wallpaper as the login screen's default (#27): the distribution's own
+# default (Fedora: /usr/lib/plasmalogin/defaults.conf) showed until now.
+# Plasma Login reads /etc/plasmalogin.conf over everything, then the files
+# here, then defaults.conf: a wallpaper picked in System Settings → Login
+# Screen still wins. PreviewImage too, as some defaults.conf set it.
+PLM_DEFAULTS_DIR="/usr/lib/plasmalogin/plasmalogin.conf.d"
+mkdir -p "$PLM_DEFAULTS_DIR"
+cat > "${PLM_DEFAULTS_DIR}/90-windows-modern.conf" <<EOF_PLM
+# Windows Modern: the login screen's default wallpaper (install-greeter-live.sh;
+# removed by uninstall-greeter-system.sh). Pick another in System Settings →
+# Login Screen; that choice goes to /etc/plasmalogin.conf and wins over this.
+[Greeter][Wallpaper][org.kde.image][General]
+Image=file://${SYSTEM_WALLPAPER}
+PreviewImage=file://${SYSTEM_WALLPAPER}
+EOF_PLM
+chmod 644 "${PLM_DEFAULTS_DIR}/90-windows-modern.conf"
+echo "           Login screen wallpaper defaults to ${SYSTEM_WALLPAPER}"
+
 # The greeter runs as the 'plasmalogin' user, who cannot read the icon pack
 # in the user's home, so it fell back to Breeze. Install the pack system-wide
 # (marked as ours, so uninstall removes only our copy) and set it as the
