@@ -46,6 +46,24 @@ done
 check_dir  "Kvantum/Windows-modern"                         "Kvantum theme"
 check_dir  "wallpaper/Windows-modern"                       "Wallpaper"
 check_file "icons/windows-modern/index.theme"               "Icon pack"
+# Qt draws nothing for an SVG that is not well-formed XML (an undeclared
+# sodipodi:/inkscape: prefix is enough), so the icon silently goes blank.
+bad_svgs="$(python3 -I - <<'PYEOF'
+import pathlib, xml.etree.ElementTree as ET
+for p in sorted(pathlib.Path("icons/windows-modern").rglob("*.svg")):
+    if p.is_symlink():
+        continue
+    try:
+        ET.parse(p)
+    except ET.ParseError as e:
+        print(f"{p}: {e}")
+PYEOF
+)"
+if [ -z "$bad_svgs" ]; then
+    pass "Icon SVGs are well-formed XML"
+else
+    fail "Icon SVGs that Qt cannot draw:"; echo "$bad_svgs" | sed 's/^/      /'
+fi
 check_file "plasma/windowswitcher/org.kde.windowsmodern.alttab/contents/ui/main.qml" "Alt+Tab switcher"
 # The top/left/right and hover task frames are generated from the bottom
 # ones; a hand edit would make the panel edges drift apart again.

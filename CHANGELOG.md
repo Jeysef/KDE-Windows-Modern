@@ -32,6 +32,10 @@ the `Version` field shared by every component's metadata.
 - Taskbar previews: the hovered card's highlight can no longer be drawn
   onto the taskbar while the preview popup opens or closes (it is only
   shown inside the popup); from the Karim0x1 fork.
+- Recent Items had no icon (Start menu, Dolphin's Places): the committed
+  `document-open-recent` SVGs used an undeclared `sodipodi:` prefix, which
+  Qt refuses. `verify-all.sh` now parses every icon SVG; thanks
+  @elchaz1970 (#31).
 - Alt+Tab switcher: always opens on the primary monitor, as on Windows 11.
   It followed the mouse between monitors. Applies after the next login.
 - Installer: Alt+Tab lists windows from every monitor, as on Windows 11.
