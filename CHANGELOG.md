@@ -25,6 +25,10 @@ the `Version` field shared by every component's metadata.
   uninstall also removes the theme and wallpaper it copied to `/usr/share`
   (when no package owns them); Quick Settings' dark mode tile accepts only
   a plain theme id from its settings, as the id goes through a shell.
+- Logout screen: in light mode its name, countdown and button labels were
+  dark grey on the dark backdrop; they are white in both modes, like the
+  lock screen (`scripts/theme/logout-colors.py`, applied by
+  `install.sh sessionlock`); thanks @elchaz1970 (#34).
 - Alt+Tab switcher: always opens on the primary monitor, as on Windows 11.
   It followed the mouse between monitors. Applies after the next login.
 - Installer: Alt+Tab lists windows from every monitor, as on Windows 11.
