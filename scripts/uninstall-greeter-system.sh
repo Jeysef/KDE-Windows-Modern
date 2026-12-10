@@ -17,6 +17,24 @@ if [ "$EUID" -ne 0 ]; then
     exit 1
 fi
 
+# ── The greeter's theme and wallpaper (install-greeter-live.sh) ──
+# Copied into /usr/share for the greeter user. Removed only when no package
+# owns them (a distro could one day ship a folder of the same name). Done
+# here, before the binary revert, whose paths end the script early.
+# (PR #33, @RedHatOnTop)
+owned_by_package() {
+    if command -v rpm &>/dev/null && rpm -qf "$1" &>/dev/null; then return 0; fi
+    if command -v dpkg &>/dev/null && dpkg -S "$1" &>/dev/null; then return 0; fi
+    if command -v pacman &>/dev/null && pacman -Qo "$1" &>/dev/null; then return 0; fi
+    return 1
+}
+for dir in /usr/share/plasma/look-and-feel/org.kde.windowsmodern.dark /usr/share/wallpapers/Windows-modern; do
+    if [ -d "$dir" ] && ! owned_by_package "$dir"; then
+        rm -rf "$dir"
+        echo "  Removed $dir"
+    fi
+done
+
 # ── The greeter's icons (install-greeter-live.sh): our system-wide copy of
 #    the icon pack, and the greeter user's icon theme setting ──
 SYSTEM_ICONS="/usr/share/icons/windows-modern"

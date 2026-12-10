@@ -18,6 +18,13 @@ the `Version` field shared by every component's metadata.
   which Arch does not have (the tray bundles its own DBusMenu code);
   thanks @gemeguardian (#30). The tray's CMake declares the Qt Widgets
   module it links against (#27).
+- Installer safety (from @RedHatOnTop's audit, #33): the login screen
+  build stops when its patch fits neither forward nor in reverse, instead
+  of installing an unpatched greeter; the root install refuses a greeter
+  built from another login manager commit than the one pinned; the greeter
+  uninstall also removes the theme and wallpaper it copied to `/usr/share`
+  (when no package owns them); Quick Settings' dark mode tile accepts only
+  a plain theme id from its settings, as the id goes through a shell.
 - Alt+Tab switcher: always opens on the primary monitor, as on Windows 11.
   It followed the mouse between monitors. Applies after the next login.
 - Installer: Alt+Tab lists windows from every monitor, as on Windows 11.

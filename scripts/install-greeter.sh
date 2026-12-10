@@ -121,7 +121,17 @@ else
             patch -d "${PLM_DIR}" -p1 < "${patch_path}"
             echo "    Patch applied."
         else
-            echo "    Patch already applied or not needed — skipping."
+            # Fail closed: a failed dry run means the patch is either already
+            # in (the reverse dry run succeeds) or does not match this login
+            # manager revision. Building on would install an unpatched greeter
+            # over the distro's without a word. (PR #33, @RedHatOnTop)
+            if patch -d "${PLM_DIR}" -p1 -R --dry-run -s -f < "${patch_path}" &>/dev/null; then
+                echo "    Patch already applied."
+            else
+                err "${patch_name} applies neither forward nor in reverse:"
+                err "the login manager source is not the revision this patch targets."
+                exit 1
+            fi
         fi
     done
 

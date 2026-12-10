@@ -16,14 +16,29 @@ Lib.Tile {
 
     onClicked: {
         var target = darkMode ? Plasmoid.configuration.lightTheme : Plasmoid.configuration.darkTheme;
-        darkMode = !darkMode;
-        colorschemeExec.exec("plasma-apply-lookandfeel --apply " + target);
+        if (applyTheme(target)) {
+            darkMode = !darkMode;
+        }
     }
 
     onMiddleClicked: {
-        darkMode = !darkMode;
-        var target = darkMode ? Plasmoid.configuration.darkTheme : Plasmoid.configuration.lightTheme;
-        colorschemeExec.exec("plasma-apply-lookandfeel --apply " + target);
+        var target = !darkMode ? Plasmoid.configuration.darkTheme : Plasmoid.configuration.lightTheme;
+        if (applyTheme(target)) {
+            darkMode = !darkMode;
+        }
+    }
+
+    // The executable data source runs its string through /bin/sh, so a theme
+    // id from the configuration must be a plain package id: anything with a
+    // space, quote, ;, $, backtick or redirection is refused, not executed.
+    // (PR #33, @RedHatOnTop)
+    function applyTheme(id) {
+        if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(id)) {
+            console.warn("ColorSchemeToggle: refusing a theme id that is not a package id:", id);
+            return false;
+        }
+        colorschemeExec.exec("plasma-apply-lookandfeel --apply " + id);
+        return true;
     }
 
     tooltipText: darkMode ? qsTr("Switch to light mode") : qsTr("Switch to dark mode")

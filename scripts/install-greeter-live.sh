@@ -76,6 +76,26 @@ if [ ! -x "$BUILT_BINARY" ]; then
     exit 1
 fi
 
+# Install only a greeter built from the login manager commit this checkout
+# pins (git's gitlink), not from a submodule left at another commit (a
+# `git pull` without `submodule update`, or an uncommitted update-plm.sh run).
+# git runs as the invoking user: the checkout is theirs. Release bundles have
+# no .git, so there is nothing to compare there.
+INVOKER="${SUDO_USER:-}"
+if [ -z "$INVOKER" ] && [ -n "${PKEXEC_UID:-}" ]; then INVOKER="$(id -nu "$PKEXEC_UID" 2>/dev/null || true)"; fi
+if [ -d "${SRC_DIR}/.git" ] && [ -n "$INVOKER" ] && [ "$INVOKER" != "root" ]; then
+    PINNED="$(runuser -u "$INVOKER" -- git -C "$SRC_DIR" rev-parse "HEAD:third_party/plasma-login-manager" 2>/dev/null || true)"
+    BUILT="$(cat "${PLM_BUILD}/.source_commit" 2>/dev/null || true)"
+    if [ -n "$PINNED" ] && [ "$BUILT" != "$PINNED" ]; then
+        echo "ERROR: the greeter at ${BUILT_BINARY} was built from login manager"
+        echo "       commit ${BUILT:-<unknown>}, but this checkout pins ${PINNED}."
+        echo "       Commit the submodule (after scripts/update-plm.sh) or run"
+        echo "       'git submodule update third_party/plasma-login-manager', rebuild with"
+        echo "       './install.sh greeter', then run this again. No system files were changed."
+        exit 1
+    fi
+fi
+
 # ── Typed confirmation ──
 read -r -p "Type YES to proceed with system install: " CONFIRM
 echo ""
