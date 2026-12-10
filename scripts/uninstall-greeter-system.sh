@@ -136,7 +136,9 @@ fi
 
 # ── Full revert via package manager ──
 echo "  No .orig backup found. Reinstalling plasma-login-manager..."
-if command -v dnf &>/dev/null; then
+if command -v zypper &>/dev/null; then
+    zypper --non-interactive install --force plasma-login-manager
+elif command -v dnf &>/dev/null; then
     dnf reinstall -y plasma-login-manager
 elif command -v pacman &>/dev/null; then
     pacman -S --noconfirm plasma-login-manager

@@ -203,6 +203,13 @@ else
     fail "settings backup test failed — run: tests/backup/test.sh"
 fi
 
+# ── Dependency lists per package manager (#37) ──────────────────────
+if tests/deps/test.sh >/dev/null 2>&1; then
+    pass "dependency packages per distribution (tests/deps/test.sh)"
+else
+    fail "dependency selection test failed — run: tests/deps/test.sh"
+fi
+
 # ── Shared code copies ──────────────────────────────────────────────
 # The lock screen is its own package, so it carries a copy of the clock's
 # date formatting; the two must not drift apart. Likewise the Search and

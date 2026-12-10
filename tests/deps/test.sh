@@ -1,6 +1,9 @@
 #!/bin/bash
+# install-deps.sh picks the right packages for each package manager
+# (openSUSE from #37, @Josephcz). Fakes `command -v` and install_packages:
+# nothing is installed. WM_TEST_PM lists the package managers present.
 set -euo pipefail
-repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 cp "$repo/scripts/install-deps.sh" "$tmp/install-deps.sh"
@@ -8,7 +11,7 @@ cat > "$tmp/install-lib.sh" <<'EOF'
 set -euo pipefail
 command() {
     if [[ "$1" == -v ]]; then
-        [[ "$2" == "$WM_TEST_PM" ]]
+        [[ " $WM_TEST_PM " == *" $2 "* ]]
     else
         builtin command "$@"
     fi
@@ -61,4 +64,6 @@ assert_pkg "$(run_deps pacman)" qt6-base
 [[ "$(run_deps dnf 1)" == $'kvantum\nflatpak' ]]
 [[ "$(run_deps apt-get 1)" == $'qt6-style-kvantum\nflatpak' ]]
 [[ "$(run_deps pacman 1)" == $'kvantum\nflatpak' ]]
+# openSUSE with dnf installed too: still openSUSE's package names.
+[[ "$(run_deps "dnf zypper" 1)" == $'kvantum-qt6\nflatpak\nkvantum-manager' ]]
 echo "Dependency selection tests passed."

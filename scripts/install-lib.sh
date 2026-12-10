@@ -290,10 +290,11 @@ install_packages() {
     done
     [ "${#missing[@]}" -eq 0 ] && { step "Already installed: $*"; return 0; }
     local cmd
-    if command -v dnf &>/dev/null; then cmd="dnf install -y --skip-unavailable"
+    # zypper first: openSUSE can have dnf installed too.
+    if command -v zypper &>/dev/null; then cmd="zypper --non-interactive install"
+    elif command -v dnf &>/dev/null; then cmd="dnf install -y --skip-unavailable"
     elif command -v apt-get &>/dev/null; then cmd="apt-get install -y"
     elif command -v pacman &>/dev/null; then cmd="pacman -S --needed --noconfirm"
-    elif command -v zypper &>/dev/null; then cmd="zypper --non-interactive install"
     else
         warn "No supported package manager; install yourself: ${missing[*]}"
         return 1

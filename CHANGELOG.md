@@ -11,6 +11,12 @@ the `Version` field shared by every component's metadata.
 - Installer menu: pick several components in one run, e.g. `2 3 15`,
   `2,3,15` or a range `7-11` (#29). Everything is checked before anything
   installs; dependencies run first.
+- openSUSE Tumbleweed: the installer installs the dependencies with
+  zypper (Kvantum and Kvantum Manager, Flatpak, the C++ applets' build
+  tools) and Cascadia Mono; the README lists the packages for building
+  by hand. When a system has both, zypper is used before dnf.
+  `tests/deps/test.sh` (run by `verify-all.sh`) checks each
+  distribution's package list. Thanks @Josephcz (#37).
 - Translations: the applets have French catalogues (`po/fr/`), installed
   with `./install.sh translations` (also part of `all`) and removed by
   `./uninstall.sh translations`; `po/extract.sh` refreshes them. Quick
