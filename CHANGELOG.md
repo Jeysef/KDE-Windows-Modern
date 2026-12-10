@@ -29,6 +29,9 @@ the `Version` field shared by every component's metadata.
   dark grey on the dark backdrop; they are white in both modes, like the
   lock screen (`scripts/theme/logout-colors.py`, applied by
   `install.sh sessionlock`); thanks @elchaz1970 (#34).
+- Taskbar previews: the hovered card's highlight can no longer be drawn
+  onto the taskbar while the preview popup opens or closes (it is only
+  shown inside the popup); from the Karim0x1 fork.
 - Alt+Tab switcher: always opens on the primary monitor, as on Windows 11.
   It followed the mouse between monitors. Applies after the next login.
 - Installer: Alt+Tab lists windows from every monitor, as on Windows 11.

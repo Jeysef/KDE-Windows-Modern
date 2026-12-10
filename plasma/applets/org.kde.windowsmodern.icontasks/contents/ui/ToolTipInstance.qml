@@ -130,7 +130,13 @@ Item {
     Rectangle {
         id: cardHighlight
 
-        readonly property var popup: root.Window.window
+        // The preview popup's window, or null. The tooltip delegates are
+        // declared in main.qml, inside the panel: until the popup takes this
+        // item (and after it gives it back), Window.window is the panel's
+        // window, and a highlight parented to its contentItem would draw
+        // over the taskbar. (fix from the Karim0x1 fork)
+        readonly property var popup: root.Window.window && root.Window.window !== tasks.Window.window
+            ? root.Window.window : null
         // widgets/tooltip.svg: 8 px corners and a 1 px border, kept visible.
         readonly property int frameBorder: 1
         readonly property int cornerRadius: 8 - frameBorder
@@ -161,7 +167,7 @@ Item {
         y: area.y
         width: area.width
         height: area.height
-        visible: root.thumbnailMode && root.visible && root.width > 0
+        visible: popup !== null && root.thumbnailMode && root.visible && root.width > 0
         opacity: tileHover.hovered || edgeHover.hovered ? 1 : 0
         // Windows 11's hovered card is only slightly lighter than the popup.
         color: Qt.alpha(Kirigami.Theme.textColor, pressed ? 0.03 : 0.04)

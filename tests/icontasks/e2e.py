@@ -112,6 +112,11 @@ def preview_popup(vi, button, out):
     The popup is found in a screenshot: its bottom margin, just above the
     panel, is one flat colour; walk along it to the sides and up its edge.
     """
+    # Reveal an auto-hiding panel the way a user does, from the bottom edge,
+    # then look the button up again: a hidden panel reports stale geometry.
+    vi.push_bottom_edge(button.centre[0], button.rect[1] + button.rect[3])
+    time.sleep(0.5)
+    button = min((b for b in task_buttons() if b.name == button.name), key=lambda b: b.rect[2], default=button)
     x, y = button.centre
     vi.move_to(x, y)
     vi.move_to(x + 2, y + 1, steps=3)
@@ -148,8 +153,10 @@ def preview(vi, out, c):
         place(second.proc.pid, 700, 160, out, size=(500, 600))
         c.check(first.wait(lambda s: not s["active"], 3), "the first window is not active now")
         time.sleep(1.0)
-        button = next((b for b in task_buttons()
-                       if "WM-SHORTCUTS-E2E" in b.name or b.name.lower().startswith("qml")), None)
+        # The narrowest match: AT-SPI can also report a node spanning the row.
+        button = min((b for b in task_buttons()
+                      if "WM-SHORTCUTS-E2E" in b.name or b.name.lower().startswith("qml")),
+                     key=lambda b: b.rect[2], default=None)
         c.check(button is not None, f"the test windows have a taskbar button ({[b.name[:20] for b in task_buttons()]})")
         if button is None:
             return
