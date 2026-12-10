@@ -212,13 +212,19 @@ Item {
 
         onActivated: root.closeMenu()
 
+        // Room for the scrollbar while it shows, so it does not cover the
+        // rows' text and highlight. Row heights do not depend on width, so
+        // this cannot feed back into whether the scrollbar is needed.
+        readonly property real scrollGutter: resultsScrollBar.visible ? resultsScrollBar.width : 0
+
         PlasmaComponents3.ScrollBar.vertical: PlasmaComponents3.ScrollBar {
+            id: resultsScrollBar
             policy: PlasmaComponents3.ScrollBar.AsNeeded
         }
 
         // Custom section header: full-row, collapsible
         section.delegate: Rectangle {
-            width: resultsView.width
+            width: resultsView.width - resultsView.scrollGutter
             height: headerRow.implicitHeight + Kirigami.Units.smallSpacing
             color: "transparent"
 
@@ -265,7 +271,7 @@ Item {
         delegate: Item {
             id: resultDelegate
 
-            width: resultsView.width
+            width: resultsView.width - resultsView.scrollGutter
             implicitHeight: visible ? Math.floor(Kirigami.Units.gridUnit * 1.6) : 0
 
             required property int index

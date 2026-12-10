@@ -195,6 +195,53 @@ def start_hover(p, c):
     p.close_popups()
 
 
+def _overlaps_scrollbar(where):
+    """Rows the visible vertical scrollbar covers, as 'name (px)'."""
+    nodes = [n for n in a11y.nodes(APP) if n.showing and n.visible]
+    bars = [n for n in nodes if n.role == "scroll bar" and n.rect[3] > n.rect[2] and n.rect[2] > 0]
+    if not bars:
+        return None
+    bar = max(bars, key=lambda n: n.rect[3])
+    rows = [n for n in nodes if n.role in ("list item", "menu item") and n.rect[2] > 100
+            and n.rect[1] < bar.rect[1] + bar.rect[3] and n.rect[1] + n.rect[3] > bar.rect[1]]
+    covered = [f"{n.name[:20]!r} ({n.rect[0] + n.rect[2] - bar.rect[0]} px)" for n in rows
+               if n.rect[0] + n.rect[2] > bar.rect[0] + 1]
+    print(f"        {where}: scrollbar x={bar.rect[0]} w={bar.rect[2]}, {len(rows)} rows beside it")
+    return covered
+
+
+def start_scrollbar(p, c):
+    """The scrollbar of All apps and of the search results does not cover
+    the rows (it used to sit over their text and highlight)."""
+    p.vi.tap(e.KEY_LEFTMETA)
+    c.check(wait_for(lambda: visible("Pinned")) is not None, "Start menu opens")
+    time.sleep(0.4)
+    all_apps = wait_for(lambda: visible("All apps"))
+    if all_apps is not None:
+        p.vi.move_to(*all_apps.centre)
+        time.sleep(0.3)
+        p.vi.click()
+        time.sleep(1.2)
+        p.vi.move_to(960, 120)
+        time.sleep(0.4)
+        p.shot("start-allapps")
+        covered = _overlaps_scrollbar("All apps")
+        c.check(covered is not None, "All apps shows a scrollbar")
+        c.check(not covered, f"All apps: no row under the scrollbar ({covered})")
+    p.close_popups()
+    wait_for(lambda: visible("Pinned") is None)
+    p.vi.tap(e.KEY_LEFTMETA)
+    wait_for(lambda: visible("Pinned"))
+    time.sleep(0.4)
+    p.vi.type_text("s")
+    time.sleep(1.5)
+    p.shot("start-results")
+    covered = _overlaps_scrollbar("search results")
+    c.check(covered is not None, "search results show a scrollbar")
+    c.check(not covered, f"search results: no row under the scrollbar ({covered})")
+    p.close_popups()
+
+
 def start_click(p, c):
     c.check(a11y.find(APP, "Start", role="button", visible=False) is not None,
             "Start button is in the accessibility tree")
@@ -443,7 +490,7 @@ def flyout_scroll(p, c):
 
 
 SCENARIOS = {"show-desktop": show_desktop, "start-meta": start_meta, "start-click": start_click,
-             "start-hover": start_hover,
+             "start-hover": start_hover, "start-scrollbar": start_scrollbar,
              "tray-order": tray_order, "tray-pages": tray_pages, "clock": clock,
              "quick-settings": quick_settings, "flyout-scroll": flyout_scroll,
              "flyout-hover": flyout_hover}

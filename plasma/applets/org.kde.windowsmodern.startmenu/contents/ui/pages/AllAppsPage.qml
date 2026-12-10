@@ -99,7 +99,13 @@ ColumnLayout {
         boundsBehavior: Flickable.StopAtBounds
         currentIndex: -1
 
+        // Room for the scrollbar while it shows, so it does not cover the
+        // rows' text and highlight. Row heights do not depend on width, so
+        // this cannot feed back into whether the scrollbar is needed.
+        readonly property real scrollGutter: allAppsScrollBar.visible ? allAppsScrollBar.width : 0
+
         PlasmaComponents3.ScrollBar.vertical: PlasmaComponents3.ScrollBar {
+            id: allAppsScrollBar
             policy: PlasmaComponents3.ScrollBar.AsNeeded
         }
 
@@ -138,7 +144,13 @@ ColumnLayout {
             boundsBehavior: Flickable.StopAtBounds
             currentIndex: -1
 
+            // Room for the scrollbar while it shows, so it does not cover the
+            // rows' text and highlight. Row heights do not depend on width, so
+            // this cannot feed back into whether the scrollbar is needed.
+            readonly property real scrollGutter: categoryScrollBar.visible ? categoryScrollBar.width : 0
+
             PlasmaComponents3.ScrollBar.vertical: PlasmaComponents3.ScrollBar {
+                id: categoryScrollBar
                 policy: PlasmaComponents3.ScrollBar.AsNeeded
             }
 
@@ -167,7 +179,7 @@ ColumnLayout {
                     var m = categoryModel.modelForRow(index);
                     return (m && m.description !== "KICKER_ALL_MODEL" && m.count > 0) ? m : null;
                 }
-                width: ListView.view.width
+                width: ListView.view.width - ListView.view.scrollGutter
                 visible: apps !== null
                 height: visible ? implicitHeight : 0
 

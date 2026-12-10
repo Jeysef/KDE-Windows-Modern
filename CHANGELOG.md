@@ -49,6 +49,9 @@ the `Version` field shared by every component's metadata.
   apps sorting: A-Z and Z-A have letter headers, "Category" groups apps
   under their menu categories, and "Newest/Oldest first" are gone (they
   sorted by file path); the settings showed A-Z whatever was saved (#31).
+- Start menu: the scrollbar of All apps and of the search results covered
+  the right edge of every row (its text and highlight); rows now end where
+  the scrollbar begins.
 - Tray flyout: a card the pointer crossed on its way out stayed lit; it
   goes back to plain when the pointer leaves it for empty space.
 - Alt+Tab switcher: always opens on the primary monitor, as on Windows 11.

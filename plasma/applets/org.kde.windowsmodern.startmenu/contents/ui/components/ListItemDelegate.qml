@@ -23,7 +23,7 @@ import "../code/theme.js" as Theme
 Item {
     id: item
 
-    width: ListView.view ? ListView.view.width : parent.width
+    width: ListView.view ? ListView.view.width - (ListView.view.scrollGutter ?? 0) : parent.width
     height: showDescription ? Kirigami.Units.gridUnit * 2 : Math.floor(Kirigami.Units.gridUnit * 1.5)
 
     clip: true
