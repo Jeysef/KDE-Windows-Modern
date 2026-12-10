@@ -11,6 +11,15 @@ the `Version` field shared by every component's metadata.
 - Installer menu: pick several components in one run, e.g. `2 3 15`,
   `2,3,15` or a range `7-11` (#29). Everything is checked before anything
   installs; dependencies run first.
+- Translations: the applets have French catalogues (`po/fr/`), installed
+  with `./install.sh translations` (also part of `all`) and removed by
+  `./uninstall.sh translations`; `po/extract.sh` refreshes them. Quick
+  Settings' texts go through KDE's i18n (`qsTr` is never translated in
+  Plasma). Thanks @elchaz1970 (#31).
+- Start menu: the Update shortcut opens the distribution's own updater
+  (Discover, Pamac, GNOME Software, Mint Update, Update Manager, Octopi,
+  dnfdragora); its app and icon can be set in the Start menu settings
+  (#31).
 
 ### Fixed
 
@@ -36,6 +45,10 @@ the `Version` field shared by every component's metadata.
   `document-open-recent` SVGs used an undeclared `sodipodi:` prefix, which
   Qt refuses. `verify-all.sh` now parses every icon SVG; thanks
   @elchaz1970 (#31).
+- Start menu: "Recent Items" opened Documents; it opens recent files. All
+  apps sorting: A-Z and Z-A have letter headers, "Category" groups apps
+  under their menu categories, and "Newest/Oldest first" are gone (they
+  sorted by file path); the settings showed A-Z whatever was saved (#31).
 - Tray flyout: a card the pointer crossed on its way out stayed lit; it
   goes back to plain when the pointer leaves it for empty space.
 - Alt+Tab switcher: always opens on the primary monitor, as on Windows 11.
