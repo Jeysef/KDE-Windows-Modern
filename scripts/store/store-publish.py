@@ -170,6 +170,11 @@ def tidy_files(b, pid, zip_name, version, file_desc):
 
 def set_basics(b, pid, version, desc):
     edit_page(b, pid)
+    # Finish refuses ("Please add a product logo or at least one product
+    # gallery picture!") until the page has shown the existing logo or
+    # gallery preview, which it loads after the form.
+    b.wait_for("!!($('#product-picture-preview').attr('src') || "
+               "$('.product-gallery div:first-child .image').attr('style'))", timeout=30)
     b.js(f"""(() => {{
       const set = (el, v) => {{ el.value = v; el.dispatchEvent(new Event('input', {{bubbles: true}})); el.dispatchEvent(new Event('change', {{bubbles: true}})); }};
       set(document.querySelector('input[name=version]'), {js_str(version)});
