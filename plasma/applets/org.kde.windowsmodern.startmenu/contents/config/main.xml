@@ -69,6 +69,12 @@
       <default>true</default>
     </entry>
 
+    <!-- 0: Classic (two columns, search and Shut down at the bottom).
+         1: Windows 11 (search on top, pinned grid, footer with the user,
+         folders and power). -->
+    <entry name="menuLayout" type="Int">
+      <default>0</default>
+    </entry>
     <entry name="showRightColumn" type="Bool">
       <default>true</default>
     </entry>
@@ -78,6 +84,11 @@
     </entry>
     <entry name="updateIcon" type="String">
       <default></default>
+    </entry>
+    <!-- Windows 11 layout: the shortcuts next to the power button (keys of
+         code/locations.js). Empty: none, only the user and power. -->
+    <entry name="footerItems" type="StringList">
+      <default>documents,downloads,thispc,settings</default>
     </entry>
     <entry name="rightColumnItems" type="StringList">
       <default>home,documents,pictures,music,downloads,recent,thispc,update,terminal,run</default>

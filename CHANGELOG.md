@@ -16,6 +16,12 @@ the `Version` field shared by every component's metadata.
   `./uninstall.sh translations`; `po/extract.sh` refreshes them. Quick
   Settings' texts go through KDE's i18n (`qsTr` is never translated in
   Plasma). Thanks @elchaz1970 (#31).
+- Start menu: a "Windows 11" layout, chosen under right-click Start →
+  Configure → Layout: search at the top, pinned apps in a grid, and a
+  footer with the user, shortcuts (Documents, Downloads, This PC and
+  Settings unless others are ticked in the settings) and the power
+  button. Classic stays the default; switching takes effect at once.
+  Thanks @elchaz1970 (#32).
 - Start menu: the Update shortcut opens the distribution's own updater
   (Discover, Pamac, GNOME Software, Mint Update, Update Manager, Octopi,
   dnfdragora); its app and icon can be set in the Start menu settings

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 12:55+0100\n"
+"POT-Creation-Date: 2026-12-10 13:51+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,48 +21,48 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:22
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:23
 msgid "Home"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:23
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:24
 msgid "Documents"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:24
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:25
 msgid "Pictures"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:25
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:26
 msgid "Music"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:26
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:27
 msgid "Downloads"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:27
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:28
 msgid "Recent Items"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:28
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:29
 msgid "This PC"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:29
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:30
 msgid "Update"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:30
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:31
 msgid "Terminal"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:32
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:33
 msgid "Run..."
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:33
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/pages/SearchPage.qml:132
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/code/locations.js:34
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/pages/SearchPage.qml:138
 msgid "Settings"
 msgstr ""
 
@@ -86,12 +86,12 @@ msgstr ""
 msgid "Show in Favorites"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/CompactRepresentation.qml:34
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/CompactRepresentation.qml:35
 msgctxt "@action:button the Start menu button"
 msgid "Start"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/CompactRepresentation.qml:35
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/CompactRepresentation.qml:36
 msgctxt "@info:tooltip"
 msgid "Open the Start menu"
 msgstr ""
@@ -103,6 +103,10 @@ msgstr ""
 #: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/BottomBar.qml:147
 #: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/ShutdownMenu.qml:124
 msgid "Shut down"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/SearchBar.qml:46
+msgid "Search for apps, settings, and documents"
 msgstr ""
 
 #: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/ShutdownMenu.qml:75
@@ -121,124 +125,156 @@ msgstr ""
 msgid "Restart"
 msgstr ""
 
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/StartFooter.qml:94
+msgid "Manage account"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/StartFooter.qml:95
+msgctxt "@info:tooltip %1 is the user's name"
+msgid "%1 — Manage account"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/StartFooter.qml:170
 #: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/SystemLocationsColumn.qml:94
 msgid "No software updater found. Choose one in the Start menu settings."
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:73
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:230
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/components/StartFooter.qml:187
+msgid "Power"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:75
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:262
 msgid "Icon:"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:100
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:102
 msgctxt "@item:inmenu Open icon chooser dialog"
 msgid "Choose…"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:105
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:107
 msgctxt "@item:inmenu Reset icon to default"
 msgid "Clear Icon"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:135
-msgid "Menu position"
-msgstr ""
-
 #: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:138
-msgid "Default"
-msgstr ""
-
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:139
-msgid "Center"
+msgid "Layout"
 msgstr ""
 
 #: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:140
-msgid "Center bottom"
+msgctxt "@item:inlistbox Start menu layout"
+msgid "Classic"
 msgstr ""
 
 #: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:141
-msgid "Left bottom"
+msgctxt "@item:inlistbox Start menu layout"
+msgid "Windows 11"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:148
-msgid "Show places column"
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:147
+msgid "Menu position"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:150
+msgid "Default"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:151
+msgid "Center"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:152
+msgid "Center bottom"
 msgstr ""
 
 #: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:153
-msgid "All apps sort"
-msgstr ""
-
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:160
-msgid "Name (A-Z)"
+msgid "Left bottom"
 msgstr ""
 
 #: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:161
-msgid "Name (Z-A)"
+msgid "Show places column"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:162
-msgid "Category"
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:170
+msgid "Folders next to the power button:"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:177
-msgid "Menu translucency"
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:185
+msgid "All apps sort"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:180
-msgid "Follow desktop theme"
-msgstr ""
-
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:181
-msgid "Translucent"
-msgstr ""
-
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:182
-msgid "Opaque"
-msgstr ""
-
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:189
-msgid "Update shortcut"
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:192
+msgid "Name (A-Z)"
 msgstr ""
 
 #: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:193
-msgid "Opens:"
+msgid "Name (Z-A)"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:201
-msgid "Automatic: %1"
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:194
+msgid "Category"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:202
-msgid "Automatic: no updater found"
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:209
+msgid "Menu translucency"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:206
-msgid "Choose app…"
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:212
+msgid "Follow desktop theme"
 msgstr ""
 
 #: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:213
+msgid "Translucent"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:214
+msgid "Opaque"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:221
+msgid "Update shortcut"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:225
+msgid "Opens:"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:233
+msgid "Automatic: %1"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:234
+msgid "Automatic: no updater found"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:238
+msgid "Choose app…"
+msgstr ""
+
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:245
 msgid "Automatic"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:226
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:258
 msgid ""
 "Leave empty to open this system's software updater (Discover, Pamac, GNOME "
 "Software, Mint Update…). Otherwise pick an application or type a command."
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:237
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:269
 msgid "Choose the Update icon"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:250
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:282
 msgid "Default icon"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:265
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:297
 msgid "Choose the application that installs updates"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:267
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/ConfigGeneral.qml:299
 msgid "Applications (*.desktop)"
 msgstr ""
 
@@ -252,6 +288,7 @@ msgstr ""
 
 #: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/pages/AllAppsPage.qml:72
 #: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/pages/PinnedPage.qml:73
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/pages/Win11PinnedPage.qml:80
 msgid "All apps"
 msgstr ""
 
@@ -260,25 +297,26 @@ msgid "Back"
 msgstr ""
 
 #: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/pages/PinnedPage.qml:60
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/pages/Win11PinnedPage.qml:67
 msgid "Pinned"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/pages/SearchPage.qml:129
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/pages/SearchPage.qml:135
 msgid "All"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/pages/SearchPage.qml:130
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/pages/SearchPage.qml:136
 msgid "Apps"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/pages/SearchPage.qml:131
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/pages/SearchPage.qml:137
 msgid "Files"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/pages/SearchPage.qml:133
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/pages/SearchPage.qml:139
 msgid "Actions"
 msgstr ""
 
-#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/pages/SearchPage.qml:422
+#: plasma/applets/org.kde.windowsmodern.startmenu/contents/ui/pages/SearchPage.qml:434
 msgid "Open"
 msgstr ""

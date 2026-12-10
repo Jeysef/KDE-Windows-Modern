@@ -27,6 +27,8 @@ KCM.SimpleKCM {
     property string cfg_customButtonImage: Plasmoid.configuration.customButtonImage
     property alias cfg_displayPosition: displayPosition.currentIndex
     property alias cfg_showRightColumn: showRightColumn.checked
+    property var cfg_footerItems: Plasmoid.configuration.footerItems
+    property alias cfg_menuLayout: menuLayout.currentIndex
     property int cfg_allAppsSortMode: Plasmoid.configuration.allAppsSortMode
     property alias cfg_menuTranslucency: menuTranslucency.currentIndex
     property string cfg_updateCommand: Plasmoid.configuration.updateCommand
@@ -130,6 +132,16 @@ KCM.SimpleKCM {
             Kirigami.FormData.isSection: true
         }
 
+        // ── Layout ─────────────────────────────────────────────────────
+        ComboBox {
+            id: menuLayout
+            Kirigami.FormData.label: i18n("Layout")
+            model: [
+                i18nc("@item:inlistbox Start menu layout", "Classic"),
+                i18nc("@item:inlistbox Start menu layout", "Windows 11"),
+            ]
+        }
+
         // ── Display position ───────────────────────────────────────────
         ComboBox {
             Kirigami.FormData.label: i18n("Menu position")
@@ -142,10 +154,30 @@ KCM.SimpleKCM {
             ]
         }
 
-        // ── Show places column ─────────────────────────────────────────
+        // ── Show places column (Classic) ───────────────────────────────
         CheckBox {
             id: showRightColumn
+            visible: menuLayout.currentIndex !== 1
             Kirigami.FormData.label: i18n("Show places column")
+        }
+
+        // ── Footer folders (Windows 11), as its Start → Folders page ───
+        Repeater {
+            model: menuLayout.currentIndex === 1 ? Locations.all : []
+            delegate: CheckBox {
+                required property var modelData
+                required property int index
+                Kirigami.FormData.label: index === 0 ? i18n("Folders next to the power button:") : ""
+                text: i18n(modelData.text)
+                checked: configGeneral.cfg_footerItems.indexOf(modelData.key) !== -1
+                onToggled: {
+                    const keys = Array.from(configGeneral.cfg_footerItems).filter(k => k !== modelData.key);
+                    if (checked) {
+                        keys.push(modelData.key);
+                    }
+                    configGeneral.cfg_footerItems = keys;
+                }
+            }
         }
 
         // ── All apps sort ──────────────────────────────────────────────

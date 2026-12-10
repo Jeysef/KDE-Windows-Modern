@@ -24,7 +24,8 @@ Item {
     readonly property bool vertical: (Plasmoid.formFactor == PlasmaCore.Types.Vertical)
     readonly property bool useCustomButtonImage: (Plasmoid.configuration.useCustomButtonImage
                                                   && Plasmoid.configuration.customButtonImage.length != 0)
-    property MenuRepresentation dashWindow: null
+    // The open menu: MenuRepresentation (Classic) or Win11MenuRepresentation.
+    property var dashWindow: null
 
     Plasmoid.status: dashWindow && dashWindow.visible ? PlasmaCore.Types.RequiresAttentionStatus : PlasmaCore.Types.PassiveStatus
 
@@ -93,15 +94,41 @@ Item {
         }
     }
 
+    function createMenu() {
+        if (dashWindow) {
+            dashWindow.visible = false;
+            dashWindow.destroy();
+        }
+        let component = classicMenuComponent;
+        if (Plasmoid.configuration.menuLayout === 1) {
+            // Loaded by file, only when chosen: a problem in the Windows 11
+            // layout then falls back to Classic instead of breaking the
+            // whole applet.
+            const win11 = Qt.createComponent("Win11MenuRepresentation.qml");
+            if (win11.status === Component.Ready) {
+                component = win11;
+            } else {
+                console.warn("Start menu: the Windows 11 layout did not load, using Classic:", win11.errorString());
+            }
+        }
+        dashWindow = component.createObject(root);
+    }
+
     Component.onCompleted: {
-        dashWindow = menuRepComponent.createObject(root);
+        createMenu();
         Plasmoid.activated.connect(function() {
             dashWindow.visible = !dashWindow.visible;
         });
     }
 
+    Connections {
+        target: Plasmoid.configuration
+        function onMenuLayoutChanged() { root.createMenu(); }
+    }
+
     Component {
-        id: menuRepComponent
+        id: classicMenuComponent
         MenuRepresentation {}
     }
+
 }

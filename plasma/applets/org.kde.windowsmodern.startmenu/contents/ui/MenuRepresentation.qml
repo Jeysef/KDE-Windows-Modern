@@ -663,5 +663,9 @@ Item {
             reset();
             rootModel.refresh();
         }
+
+        // rootModel belongs to the applet and outlives this menu, which is
+        // destroyed when the Layout setting changes.
+        Component.onDestruction: rootModel.refreshed.disconnect(setModels)
     }
 }

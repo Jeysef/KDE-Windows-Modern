@@ -93,7 +93,9 @@ Not added, even on request, unless this brief changes:
 - **Lock and login screens look the same in light and dark mode,** as on
   Windows (white text over the wallpaper); there is no light variant.
 - **Start menu:** feature-complete as far as the product is concerned.
-  Changes are bug fixes and polish only. The Phase 2 ideas in
+  Changes are bug fixes and polish only. It has two layouts, Classic
+  (default) and Windows 11 (#32), chosen in its settings; both share the
+  search, All apps and power menu. The Phase 2 ideas in
   `docs/STARTMENU_PLAN.md` (folders, launch tracking, command palette) are
   not planned.
 

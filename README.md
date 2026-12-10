@@ -260,6 +260,12 @@ A Win11-style start menu with Pinned apps, All Apps, and Search pages.
 
 - Install: `./install.sh startmenu`
 - Add it to the panel and remove the default Plasma menu.
+- Two layouts (right-click Start → Configure → Layout): **Classic**
+  (default; pinned apps and a places column, search and Shut down at the
+  bottom) and **Windows 11** (search at the top, a grid of pinned apps,
+  and a footer with your name, a few shortcuts and the power button;
+  Documents, Downloads, This PC and Settings by default, ticked under
+  "Folders next to the power button").
 - Implementation plan: [`docs/STARTMENU_PLAN.md`](docs/STARTMENU_PLAN.md)
 
 ### Digital Clock

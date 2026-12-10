@@ -1,8 +1,9 @@
 /***************************************************************************
  *   License: GPL-3.0-or-later
  *
- *   The Start menu's Places shortcuts (SystemLocationsColumn).
- *   Plasmoid.configuration.rightColumnItems picks and orders them by key.
+ *   The Start menu's Places shortcuts: Classic's places column
+ *   (SystemLocationsColumn, rightColumnItems picks and orders them by key)
+ *   and the Windows 11 footer's folders (StartFooter, footerItems).
  ***************************************************************************/
 .pragma library
 
@@ -49,6 +50,18 @@ function iconOf(entry, config) {
 
 function shellQuote(s) {
     return "'" + String(s).replace(/'/g, "'\\''") + "'";
+}
+
+// The entries whose keys are listed, in the order of `all`; none for an
+// empty list (the Windows 11 footer's folders, ticked in the settings).
+function picked(keys) {
+    var out = [];
+    for (var j = 0; j < all.length; j++) {
+        if (keys && keys.indexOf(all[j].key) !== -1) {
+            out.push(all[j]);
+        }
+    }
+    return out;
 }
 
 // The configured entries, in the configured order; all of them when the
