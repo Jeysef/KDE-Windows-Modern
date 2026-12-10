@@ -6,6 +6,8 @@ the `Version` field shared by every component's metadata.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-10
+
 ### Added
 
 - Installer menu: pick several components in one run, e.g. `2 3 15`,
