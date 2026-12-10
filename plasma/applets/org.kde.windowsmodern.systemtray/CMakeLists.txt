@@ -11,7 +11,7 @@ find_package(ECM REQUIRED 5.240.0)
 set(CMAKE_MODULE_PATH ${ECM_MODULE_PATH})
 include(ECMQtDeclareLoggingCategory)
 
-find_package(Qt6 REQUIRED COMPONENTS DBus Gui Quick Qml QuickControls2)
+find_package(Qt6 REQUIRED COMPONENTS DBus Gui Widgets Quick Qml QuickControls2)
 find_package(KF6 REQUIRED COMPONENTS
     Config
     IconThemes

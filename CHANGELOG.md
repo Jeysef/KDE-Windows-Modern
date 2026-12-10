@@ -6,6 +6,13 @@ the `Version` field shared by every component's metadata.
 
 ## [Unreleased]
 
+### Fixed
+
+- Arch Linux: the dependency installer no longer asks for `dbusmenu-qt6`,
+  which Arch does not have (the tray bundles its own DBusMenu code);
+  thanks @gemeguardian (#30). The tray's CMake declares the Qt Widgets
+  module it links against (#27).
+
 ## [1.2.6] - 2026-12-06
 
 ### Fixed
