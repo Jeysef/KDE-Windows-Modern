@@ -58,7 +58,13 @@ Item {
 
     Connections {
         target: resultsView
-        function onQueryStringChanged() { searchPage.pointerMoved = false; }
+        // Forget the last position too: it may be from an earlier search or
+        // menu opening, with the pointer elsewhere since, and comparing
+        // against it would count as movement.
+        function onQueryStringChanged() {
+            searchPage.pointerMoved = false;
+            searchPage.lastPointer = Qt.point(-1, -1);
+        }
     }
 
     function isCollapsed(cat) {

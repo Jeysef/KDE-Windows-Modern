@@ -52,6 +52,9 @@ the `Version` field shared by every component's metadata.
 - Start menu: the scrollbar of All apps and of the search results covered
   the right edge of every row (its text and highlight); rows now end where
   the scrollbar begins.
+- Start menu: typing a search with the pointer resting over the menu could
+  select the result under the pointer instead of the top match, when the
+  pointer had been somewhere else at an earlier search.
 - Tray flyout: a card the pointer crossed on its way out stayed lit; it
   goes back to plain when the pointer leaves it for empty space.
 - Alt+Tab switcher: always opens on the primary monitor, as on Windows 11.
