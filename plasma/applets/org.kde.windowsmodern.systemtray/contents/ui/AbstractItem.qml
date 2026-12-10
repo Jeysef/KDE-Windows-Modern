@@ -77,6 +77,13 @@ PlasmaCore.ToolTipArea {
         onPositionChanged: if (abstractItem.inHiddenLayout) {
             root.hiddenLayout.currentIndex = abstractItem.index
         }
+        // Leaving the card for empty space (or the flyout) clears the grid's
+        // current item, so no card stays lit with the pointer elsewhere.
+        // Moving onto another card makes that one current instead, and the
+        // arrow keys still set it for keyboard use.
+        onExited: if (abstractItem.inHiddenLayout && root.hiddenLayout.currentIndex === abstractItem.index) {
+            root.hiddenLayout.currentIndex = -1
+        }
         onClicked: mouse => { abstractItem.clicked(mouse) }
         onPressed: mouse => {
             if (abstractItem.inHiddenLayout) {

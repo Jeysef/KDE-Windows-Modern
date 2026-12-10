@@ -77,6 +77,13 @@ class Panel:
         screenshot(self.out / f"{name}.png")
 
 
+def in_row(node, row):
+    """In the panel row: the node's vertical centre lies within the row
+    (tray icons sit a few pixels lower than full-height task buttons)."""
+    y = node.rect[1] + node.rect[3] / 2
+    return row.rect[1] <= y <= row.rect[1] + row.rect[3]
+
+
 def visible(name, role=None, exclude_window=None):
     """A node that is on screen now (AT-SPI 'showing'; closed popups keep
     their old extents, so geometry alone is not enough)."""
@@ -200,13 +207,13 @@ TRAY_PAGES = ["Clipboard", "Audio Volume", "Bluetooth", "Brightness & Color", "K
 
 def tray_pages(p, c):
     panel_window = p.item("Show desktop").window
-    row_y = p.item("Show desktop").rect[1]
+    row = p.item("Show desktop")
     for name in TRAY_PAGES:
         try:
             icon = p.item(name)
         except RuntimeError:
             icon = None
-        if icon is None or icon.window != panel_window or icon.rect[1] != row_y:
+        if icon is None or icon.window != panel_window or not in_row(icon, row):
             # Not in the panel row right now (e.g. Notifications hides itself
             # into the overflow when there is nothing unread).
             print(f"        ({name} is not in the panel row right now — skipped)")
@@ -238,10 +245,10 @@ def pinned_tray_items():
 def tray_order(p, c):
     """Reads positions only; nothing is clicked."""
     panel_window = p.item("Show desktop").window
-    row_y = p.item("Show desktop").rect[1]
+    row = p.item("Show desktop")
     xs = {}
     for node in a11y.nodes(APP):
-        if node.window == panel_window and node.rect[1] == row_y and node.rect[2] > 0 \
+        if node.window == panel_window and in_row(node, row) and node.rect[2] > 0 \
                 and node.role == "button" and node.name:
             xs.setdefault(node.name, node.rect[0])
     tail = [n for n in TRAY_TAIL if n in xs]
@@ -264,7 +271,7 @@ def clock(p, c):
     year = time.strftime("%Y")
     p.click("Clock")
     header = wait_for(lambda: next((n for n in a11y.nodes(APP) if n.window != panel_window and n.showing
-                                    and n.role == "label" and n.name.endswith(year)), None))
+                                    and n.role in ("label", "button") and n.name.endswith(year)), None))
     p.shot("clock")
     c.check(header is not None, f"clock opens the calendar ({header.name!r})" if header else "clock opens the calendar")
     labels = [n.name for n in a11y.nodes(APP) if header and n.window == header.window and n.showing
@@ -306,6 +313,10 @@ def _differs(a, b, threshold=4):
     return max(abs(a[k] - b[k]) for k in range(3)) > threshold
 
 
+PAGE_CARDS = ("Clipboard", "Notifications", "Disks & Devices", "Media Player", "KDE Connect",
+              "Display Configuration")
+
+
 def flyout_hover(p, c):
     """A card shows a background only while the pointer is on it: none is
     left behind on a card the pointer has left (the grid's keyboard
@@ -333,7 +344,15 @@ def flyout_hover(p, c):
                 spill.append(f"{lab.name!r} ({ly + lh - (y + h)} px)")
     c.check(not spill, f"every card's name fits inside the card (spilling: {spill})")
 
+    def label_of(card):
+        x, y, w, h = card.rect
+        return next((lab.name for lab in labels
+                     if x <= lab.rect[0] + lab.rect[2] // 2 <= x + w and y <= lab.rect[1] < y + h), "")
+
     a, b = cards[0], cards[1]
+    # A card that opens a page in the flyout (an app's tray icon, such as
+    # Hex or Solaar, opens the app's window instead).
+    page_card = next((cd for cd in cards if label_of(cd) in PAGE_CARDS), None)
     corner = lambda n: (n.rect[0] + 4, n.rect[1] + 4)  # noqa: E731
     gap = (a.rect[0] - 4, a.rect[1] + a.rect[3] // 2)  # flyout background left of card A
 
@@ -355,13 +374,17 @@ def flyout_hover(p, c):
     time.sleep(0.6)
     bg, ca, cb = look("hover-none")
     c.check(not _differs(ca, bg) and not _differs(cb, bg), "no card keeps a background once the pointer left")
-    # Open B's page and come back: the grid gets focus again when shown.
-    p.vi.move_to(b.rect[0] + b.rect[2] // 2, b.rect[1] + b.rect[3] - 8)
+    # Open a page and come back: the grid gets focus again when shown.
+    if page_card is None:
+        print(f"        (no card that opens a page among {[label_of(cd) for cd in cards]}: skipped)")
+        p.close_popups()
+        return
+    p.vi.move_to(page_card.rect[0] + page_card.rect[2] // 2, page_card.rect[1] + page_card.rect[3] - 8)
     time.sleep(0.3)
     p.vi.click()
     back = wait_for(lambda: visible("Back", exclude_window=panel_window)
                     or visible("Go Back", exclude_window=panel_window))  # ours / stock pages
-    c.check(back is not None, f"{b.name!r} opens its page")
+    c.check(back is not None, f"{label_of(page_card)!r} opens its page")
     if back:
         p.vi.move_to(*back.centre)
         time.sleep(0.3)

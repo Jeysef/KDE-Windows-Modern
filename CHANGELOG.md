@@ -36,6 +36,8 @@ the `Version` field shared by every component's metadata.
   `document-open-recent` SVGs used an undeclared `sodipodi:` prefix, which
   Qt refuses. `verify-all.sh` now parses every icon SVG; thanks
   @elchaz1970 (#31).
+- Tray flyout: a card the pointer crossed on its way out stayed lit; it
+  goes back to plain when the pointer leaves it for empty space.
 - Alt+Tab switcher: always opens on the primary monitor, as on Windows 11.
   It followed the mouse between monitors. Applies after the next login.
 - Installer: Alt+Tab lists windows from every monitor, as on Windows 11.
