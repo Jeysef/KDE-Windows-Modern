@@ -31,8 +31,9 @@ for applet in "${!DOM[@]}"; do
     dir="$ROOT/plasma/applets/$applet"
     domain="${DOM[$applet]}"
     parts=()
-    mapfile -t cpp < <(find "$dir" -name '*.cpp' | sort)
-    mapfile -t qml < <(find "$dir" \( -name '*.qml' -o -name '*.js' \) | sort)
+    # Build folders hold copies of the QML: leave them out.
+    mapfile -t cpp < <(find "$dir" -path "$dir/build*" -prune -o -name '*.cpp' -print | sort)
+    mapfile -t qml < <(find "$dir" -path "$dir/build*" -prune -o \( -name '*.qml' -o -name '*.js' \) -print | sort)
     if [ "${#cpp[@]}" -gt 0 ]; then
         xgettext --from-code=UTF-8 -C -k "${KW[@]}" --add-comments=i18n \
             -o "$tmp/$domain.cpp.pot" "${cpp[@]}" 2>/dev/null || true

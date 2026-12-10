@@ -80,7 +80,7 @@
       <default></default>
     </entry>
     <entry name="rightColumnItems" type="StringList">
-      <default>home,documents,pictures,music,downloads,recent,thispc,update,run</default>
+      <default>home,documents,pictures,music,downloads,recent,thispc,update,terminal,run</default>
     </entry>
 
     <entry name="menuTranslucency" type="Int">

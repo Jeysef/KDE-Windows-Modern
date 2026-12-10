@@ -27,9 +27,9 @@ var all = [
     { key: "recent",    text: QT_TR_NOOP("Recent Items"), icon: "document-open-recent",   command: "dolphin recentlyused:/files" },
     { key: "thispc",    text: QT_TR_NOOP("This PC"),      icon: "computer",               command: "dolphin" },
     { key: "update",    text: QT_TR_NOOP("Update"),       icon: "system-software-update", command: autoUpdateCommand },
-    // Run opens the user's terminal (General/TerminalApplication), not
-    // KRunner: the menu's search box already launches by name.
-    { key: "run",       text: QT_TR_NOOP("Run..."),       icon: "system-run",             command: "T=$(kreadconfig6 --file kdeglobals --group General --key TerminalApplication); command -v ${T:-konsole} >/dev/null 2>&1 && exec ${T:-konsole} || exec alacritty" },
+    { key: "terminal",  text: QT_TR_NOOP("Terminal"),     icon: "utilities-terminal",     command: "T=$(kreadconfig6 --file kdeglobals --group General --key TerminalApplication); command -v ${T:-konsole} >/dev/null 2>&1 && exec ${T:-konsole} || exec alacritty" },
+    // Run opens the Run box, as Win+R does (KRunner).
+    { key: "run",       text: QT_TR_NOOP("Run..."),       icon: "system-run",             command: "krunner" },
     { key: "settings",  text: QT_TR_NOOP("Settings"),     icon: "preferences-system",     command: "systemsettings" }
 ];
 
