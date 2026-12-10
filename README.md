@@ -88,8 +88,9 @@ git clone https://github.com/Jeysef/KDE-Windows-Modern && cd KDE-Windows-Modern
 Opens a menu (default choice = **Everything**). To install only some
 parts, type several numbers at once, e.g. `2 3 15` or a range like
 `7-11`. Pick **1** and you'll be
-asked only one question: **Light or Dark?** Everything else is set up
-for you, in this order:
+asked two questions: **Light or Dark?** and the Start menu's layout,
+**Windows 11 or Classic** (Enter keeps Windows 11, or the layout you
+already chose). Everything else is set up for you, in this order:
 
 1. **Dependencies:** Kvantum, Flatpak, and the build tools for the two
    C++ applets (only what's missing; one password prompt).
@@ -260,12 +261,13 @@ A Win11-style start menu with Pinned apps, All Apps, and Search pages.
 
 - Install: `./install.sh startmenu`
 - Add it to the panel and remove the default Plasma menu.
-- Two layouts (right-click Start → Configure → Layout): **Classic**
-  (default; pinned apps and a places column, search and Shut down at the
-  bottom) and **Windows 11** (search at the top, a grid of pinned apps,
-  and a footer with your name, a few shortcuts and the power button;
-  Documents, Downloads, This PC and Settings by default, ticked under
-  "Folders next to the power button").
+- Two layouts (right-click Start → Configure → Layout): **Windows 11**
+  (default; search at the top, a grid of pinned apps, and a footer with
+  your name, a few shortcuts and the power button: Documents, Downloads,
+  This PC and Settings unless others are ticked under "Folders next to
+  the power button") and **Classic** (pinned apps and a places column,
+  search and Shut down at the bottom). The installer asks which one;
+  `WM_STARTMENU_LAYOUT=classic` (or `windows11`) answers it in scripts.
 - Implementation plan: [`docs/STARTMENU_PLAN.md`](docs/STARTMENU_PLAN.md)
 
 ### Digital Clock

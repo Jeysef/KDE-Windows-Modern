@@ -433,6 +433,93 @@ ask_theme_variant() {
     esac
 }
 
+# ── Start menu layout (Windows 11 or Classic) ──────────────────────
+# Stored per Start button in Plasma's applet config (menuLayout: 1 Windows
+# 11, 0 Classic; the applet's default is 1).
+STARTMENU_ID="org.kde.windowsmodern.startmenu"
+APPLETSRC_NAME="plasma-org.kde.plasma.desktop-appletsrc"
+
+# "containment applet" for every Start button on the user's panels.
+startmenu_applets() {
+    local rc="${XDG_CONFIG_HOME:-$HOME/.config}/$APPLETSRC_NAME"
+    [ -f "$rc" ] || return 0
+    awk -v id="$STARTMENU_ID" '
+        /^\[/ { group = $0 }
+        $0 == "plugin=" id && group ~ /^\[Containments\]\[[0-9]+\]\[Applets\]\[[0-9]+\]$/ {
+            gsub(/\[|\]/, " ", group); split(group, p, " +"); print p[3], p[5]
+        }' "$rc"
+}
+
+# A Start button's layout as stored ("" when never chosen: the default).
+_startmenu_layout_of() {
+    kreadconfig6 --file "$APPLETSRC_NAME" --group Containments --group "$1" --group Applets \
+        --group "$2" --group Configuration --group General --key menuLayout 2>/dev/null
+}
+
+# The layout to preselect: the first Start button's choice, else Windows 11.
+current_startmenu_layout() {
+    local c a v
+    while read -r c a; do
+        [ -n "$c" ] || continue
+        v="$(_startmenu_layout_of "$c" "$a")"
+        if [ -n "$v" ]; then echo "$v"; return; fi
+    done <<< "$(startmenu_applets)"
+    echo 1
+}
+
+# Ask for the Start menu layout. Prints 1 (Windows 11) or 0 (Classic).
+# WM_STARTMENU_LAYOUT=windows11|classic answers it; non-interactive runs
+# keep the current choice. Prompt text goes to stderr (see ask_theme_variant).
+ask_startmenu_layout() {
+    case "${WM_STARTMENU_LAYOUT:-}" in
+        classic|0)   echo 0; return ;;
+        windows11|1) echo 1; return ;;
+    esac
+    local current; current="$(current_startmenu_layout)"
+    if ! is_interactive; then
+        echo "$current"
+        return
+    fi
+    local def=1; [ "$current" = "0" ] && def=2
+    echo "" >&2
+    echo -e "${BOLD}┌──────────────────────────────────────────────────────┐${RESET}" >&2
+    echo -e "${BOLD}│  Choose the Start menu layout                        │${RESET}" >&2
+    echo -e "${BOLD}└──────────────────────────────────────────────────────┘${RESET}" >&2
+    echo "" >&2
+    echo -e "  ${BOLD}1${RESET}) Windows 11  (search on top, pinned grid, footer with power)" >&2
+    echo -e "  ${BOLD}2${RESET}) Classic     (pinned list and places column, Shut down below)" >&2
+    echo "" >&2
+    echo -e "  Press ${BOLD}Enter${RESET} for ${BOLD}${def}${RESET}. Change it any time: right-click Start → Configure → Layout." >&2
+    echo "" >&2
+    local choice
+    read -r -p "  Choice [${def}]: " choice
+    case "${choice:-$def}" in
+        2|classic|Classic) echo 0 ;;
+        *) echo 1 ;;
+    esac
+}
+
+# Set every Start button's layout (1 or 0). Plasma keeps its config in
+# memory, so it is stopped first, only when something changes; the caller
+# restarts it (restart_plasmashell also starts a stopped shell).
+apply_startmenu_layout() {
+    local want="$1" c a v changes=()
+    while read -r c a; do
+        [ -n "$c" ] || continue
+        v="$(_startmenu_layout_of "$c" "$a")"
+        [ "${v:-1}" = "$want" ] || changes+=("$c $a")
+    done <<< "$(startmenu_applets)"
+    [ "${#changes[@]}" -gt 0 ] || return 0
+    step "Start menu layout → $([ "$want" = 1 ] && echo "Windows 11" || echo "Classic")"
+    pgrep -x plasmashell >/dev/null 2>&1 && stop_plasmashell
+    local pair
+    for pair in "${changes[@]}"; do
+        read -r c a <<< "$pair"
+        kwriteconfig6 --file "$APPLETSRC_NAME" --group Containments --group "$c" --group Applets \
+            --group "$a" --group Configuration --group General --key menuLayout "$want"
+    done
+}
+
 # Map a variant name to the look-and-feel package id.
 lookfeel_id() {
     case "$1" in

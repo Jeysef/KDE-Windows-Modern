@@ -28,6 +28,19 @@ fi
 
 info "Start Menu installed."
 
+# The layout (Windows 11 or Classic) of the Start buttons on the panels.
+# The 'all' driver asks up front and applies it after rebuilding the panel
+# (WM_STARTMENU_DEFER); with no Start button yet there is nothing to set.
+shell_stopped_here=0
+if [ "${WM_STARTMENU_DEFER:-0}" != 1 ] && [ -n "$(startmenu_applets)" ]; then
+    was_running=0
+    pgrep -x plasmashell >/dev/null 2>&1 && was_running=1
+    apply_startmenu_layout "$(ask_startmenu_layout)"
+    if [ "$was_running" = 1 ] && ! pgrep -x plasmashell >/dev/null 2>&1; then
+        shell_stopped_here=1
+    fi
+fi
+
 # Plasma Shell must be restarted for the updated applet to be reloaded in
 # the running session. In batch mode the parent 'all' driver restarts
 # once at the end; standalone we restart now (no prompt).
@@ -35,7 +48,7 @@ if is_batch; then
     exit 0
 fi
 
-if ! pgrep -x plasmashell >/dev/null 2>&1; then
+if [ "$shell_stopped_here" = 0 ] && ! pgrep -x plasmashell >/dev/null 2>&1; then
     warn "Plasma Shell not running — Start Menu will load on next session."
     exit 0
 fi

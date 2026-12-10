@@ -69,11 +69,12 @@
       <default>true</default>
     </entry>
 
-    <!-- 0: Classic (two columns, search and Shut down at the bottom).
-         1: Windows 11 (search on top, pinned grid, footer with the user,
-         folders and power). -->
+    <!-- 1: Windows 11 (search on top, pinned grid, footer with the user,
+         folders and power); the default, and the installer's preselected
+         answer. 0: Classic (two columns, search and Shut down at the
+         bottom). -->
     <entry name="menuLayout" type="Int">
-      <default>0</default>
+      <default>1</default>
     </entry>
     <entry name="showRightColumn" type="Bool">
       <default>true</default>

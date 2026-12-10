@@ -51,12 +51,14 @@ install_everything() {
         variant="$(ask_theme_variant)"
     fi
     local theme; theme="$(lookfeel_id "$variant")"
+    # Asked now, applied once the panel is rebuilt (Phase C).
+    local start_layout; start_layout="$(ask_startmenu_layout)"
 
     echo ""
     info "Installing everything (${variant})..."
 
     # Batch mode: children install files only — we apply once at the end.
-    export WM_BATCH=1
+    export WM_BATCH=1 WM_STARTMENU_DEFER=1
 
     # ── Phase A: atomic pieces ──
     install_component deps
@@ -78,7 +80,7 @@ install_everything() {
     install_component layout
     install_component lookfeel
 
-    unset WM_BATCH
+    unset WM_BATCH WM_STARTMENU_DEFER
 
     # ── Phase C: apply once ──
     info "[3/3] Applying theme (${variant})..."
@@ -90,6 +92,10 @@ install_everything() {
     apply_kvantum_engine "$variant"
     # Let the layout script finish writing panels before restarting Plasma.
     sleep 1
+    # Stopped first so the new panel's config is on disk for the Start
+    # menu layout; restart_plasmashell starts it again.
+    stop_plasmashell
+    apply_startmenu_layout "$start_layout"
     restart_plasmashell
 
     # ── Phase D: behaviour (needs the new panel and a running shell) ──

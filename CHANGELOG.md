@@ -20,8 +20,10 @@ the `Version` field shared by every component's metadata.
   Configure → Layout: search at the top, pinned apps in a grid, and a
   footer with the user, shortcuts (Documents, Downloads, This PC and
   Settings unless others are ticked in the settings) and the power
-  button. Classic stays the default; switching takes effect at once.
-  Thanks @elchaz1970 (#32).
+  button. It is the default; Classic, the layout so far, is one setting
+  away, and the installer asks which one to use (Enter keeps the current
+  choice; `WM_STARTMENU_LAYOUT=classic|windows11` answers it in scripts).
+  Switching takes effect at once. Thanks @elchaz1970 (#32).
 - Start menu: the Update shortcut opens the distribution's own updater
   (Discover, Pamac, GNOME Software, Mint Update, Update Manager, Octopi,
   dnfdragora); its app and icon can be set in the Start menu settings
