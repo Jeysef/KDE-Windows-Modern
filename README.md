@@ -85,7 +85,9 @@ git clone https://github.com/Jeysef/KDE-Windows-Modern && cd KDE-Windows-Modern
 ./install.sh
 ```
 
-Opens a menu (default choice = **Everything**). Pick **1** and you'll be
+Opens a menu (default choice = **Everything**). To install only some
+parts, type several numbers at once, e.g. `2 3 15` or a range like
+`7-11`. Pick **1** and you'll be
 asked only one question: **Light or Dark?** Everything else is set up
 for you, in this order:
 

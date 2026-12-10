@@ -6,6 +6,12 @@ the `Version` field shared by every component's metadata.
 
 ## [Unreleased]
 
+### Added
+
+- Installer menu: pick several components in one run, e.g. `2 3 15`,
+  `2,3,15` or a range `7-11` (#29). Everything is checked before anything
+  installs; dependencies run first.
+
 ### Fixed
 
 - Arch Linux: the dependency installer no longer asks for `dbusmenu-qt6`,

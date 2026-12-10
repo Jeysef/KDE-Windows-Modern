@@ -156,11 +156,64 @@ menu() {
     echo ""
     echo -e "    ${BOLD}0${RESET})  Quit"
     echo ""
+    echo "  Several at once: separate them, e.g. 2 3 15 or 2,3,15, or give a range: 7-11."
     read -r -p "  Choice [1]: " choice
     choice="${choice:-1}"
     echo ""
 
-    case "$choice" in
+    local choices
+    if ! choices="$(parse_menu_choices "$choice")"; then
+        err "Invalid choice: $choice"
+        exit 1
+    fi
+    if [ "$choices" = "0" ]; then
+        echo "Nothing installed."
+        exit 0
+    fi
+    local n
+    for n in $choices; do
+        menu_run_choice "$n"
+    done
+}
+
+# parse_menu_choices "<input>": the menu numbers to run, one per line, in the
+# order they should run, or non-zero for invalid input (issue #29). Numbers
+# may be separated by spaces or commas, and a-b means a range. 1 (Everything)
+# covers the others; dependencies (18) go first; 0 must come alone.
+parse_menu_choices() {
+    local input="${1//,/ }" token a b i
+    local -a picked=()
+    for token in $input; do
+        if [[ "$token" =~ ^([0-9]+)-([0-9]+)$ ]]; then
+            a=$((10#${BASH_REMATCH[1]})); b=$((10#${BASH_REMATCH[2]}))
+            [ "$a" -le "$b" ] || return 1
+            for ((i = a; i <= b; i++)); do picked+=("$i"); done
+        elif [[ "$token" =~ ^[0-9]+$ ]]; then
+            picked+=("$((10#$token))")
+        else
+            return 1
+        fi
+    done
+    [ "${#picked[@]}" -gt 0 ] || return 1
+    for i in "${picked[@]}"; do
+        [ "$i" -le 19 ] || return 1
+    done
+    if [[ " ${picked[*]} " == *" 0 "* ]]; then
+        [ "${#picked[@]}" -eq 1 ] || return 1
+        echo 0; return 0
+    fi
+    if [[ " ${picked[*]} " == *" 1 "* ]]; then
+        echo 1; return 0
+    fi
+    # Unique, ascending, with the dependencies first.
+    {
+        if [[ " ${picked[*]} " == *" 18 "* ]]; then echo 18; fi
+        printf '%s\n' "${picked[@]}" | grep -vx 18 | sort -nu
+    }
+}
+
+menu_run_choice() {
+    case "$1" in
         1)  install_everything ;;
         2)  install_component themes ;;
         3)  install_component icons ;;
@@ -185,8 +238,6 @@ menu() {
         17) install_component apps ;;
         18) install_component deps ;;
         19) install_component fonts ;;
-        0)  echo "Nothing installed."; exit 0 ;;
-        *)  err "Invalid choice."; exit 1 ;;
     esac
 }
 
