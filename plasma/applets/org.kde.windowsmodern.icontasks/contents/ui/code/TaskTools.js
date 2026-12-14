@@ -133,10 +133,13 @@ function activateTask(index, model, modifiers, task, plasmoid, tasks, windowView
         // forward the most recently used task in the group.
         // Otherwise cycle through all tasks in the group without paying attention
         // to the last activation time, which otherwise would change with every click
-        if (plasmoid.configuration.groupedTaskVisualization === 0) {
+        if ((modifiers & Qt.ControlModifier) || plasmoid.configuration.groupedTaskVisualization === 0) {
+            if (modifiers & Qt.ControlModifier) {
+                task.hideImmediately();
+            }
             let childTaskList = [];
 
-            for (let i = 0; i < tasks.tasksModel.rowCount(task.modelIndex(index)); ++i) {
+            for (let i = 0; i < tasks.tasksModel.rowCount(index); ++i) {
                 const childTaskModelIndex = tasks.tasksModel.makeModelIndex(task.index, i);
                 childTaskList.push(childTaskModelIndex);
             }

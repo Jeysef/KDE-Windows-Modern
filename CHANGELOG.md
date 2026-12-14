@@ -6,6 +6,11 @@ the `Version` field shared by every component's metadata.
 
 ## [Unreleased]
 
+### Added
+
+- Taskbar: grouped apps show a second plate behind the button while keeping
+  the app icon the same size. Ctrl+click cycles through the group's windows.
+
 ### Changed
 
 - README: the Start menu screenshots show the Windows 11 layout. They come
