@@ -8,6 +8,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Shapes
 import QtQuick.Layouts
 
 import org.kde.plasma.core as PlasmaCore
@@ -468,6 +469,57 @@ FloatingToolTipArea {
         }
     }
 
+    readonly property bool stackedWindows: tasksRoot.iconsOnly && !inPopup && model.IsGroupParent && childCount > 1
+
+    Item {
+        id: stack
+        anchors.centerIn: frame
+        visible: task.stackedWindows
+        width: Math.max(0, Math.min(frame.width - 4, frame.height - 4, 40))
+        height: width
+        readonly property color ink: Kirigami.Theme.textColor
+        readonly property color fillColor: Qt.alpha(ink, leftTapHandler.pressed ? 0.07 : frame.isHovered ? 0.14 : 0.09)
+
+        // The visible part of the rear plate follows the front corner,
+        // leaving two transparent pixels between the two faces.
+        Shape {
+            anchors.fill: parent
+            layer.enabled: true
+            layer.samples: 4
+            ShapePath {
+                fillColor: stack.fillColor
+                strokeWidth: -1
+                startX: stack.width - 8
+                startY: 0
+                PathLine { x: stack.width - 4; y: 0 }
+                PathQuad { controlX: stack.width; controlY: 0; x: stack.width; y: 5 }
+                PathLine { x: stack.width; y: stack.height - 5 }
+                PathQuad { controlX: stack.width; controlY: stack.height; x: stack.width - 4; y: stack.height }
+                PathLine { x: stack.width - 8; y: stack.height }
+                PathQuad { controlX: stack.width - 3; controlY: stack.height - 1; x: stack.width - 3; y: stack.height - 5 }
+                PathLine { x: stack.width - 3; y: 5 }
+                PathQuad { controlX: stack.width - 3; controlY: 1; x: stack.width - 8; y: 0 }
+            }
+        }
+        Rectangle {
+            anchors.left: parent.left
+            width: Math.max(0, stack.width - 5)
+            height: stack.height
+            radius: 4
+            color: stack.fillColor
+        }
+        Rectangle {
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: 1
+            width: Math.min(16, stack.width / 2)
+            height: 3
+            radius: height / 2
+            color: task.model.IsDemandingAttention ? Kirigami.Theme.negativeTextColor
+                 : task.model.IsActive ? Kirigami.Theme.highlightColor : "#858585"
+        }
+    }
+
     KSvg.FrameSvgItem {
         id: frame
 
@@ -480,6 +532,7 @@ FloatingToolTipArea {
             rightMargin: ((task.inPopup || task.tasksRoot.vertical) && taskList.columns > 1) ? TaskManagerApplet.LayoutMetrics.iconMargin : 0
         }
 
+        opacity: task.stackedWindows ? 0 : 1
         imagePath: "widgets/tasks"
         property bool isHovered: task.highlighted && Plasmoid.configuration.taskHoverEffect
         property string basePrefix: "normal"
