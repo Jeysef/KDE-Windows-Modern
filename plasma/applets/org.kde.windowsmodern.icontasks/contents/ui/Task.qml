@@ -478,7 +478,11 @@ FloatingToolTipArea {
         width: Math.max(0, Math.min(frame.width - 4, frame.height - 4, 40))
         height: width
         readonly property color ink: Kirigami.Theme.textColor
-        readonly property color fillColor: Qt.alpha(ink, leftTapHandler.pressed ? 0.07 : frame.isHovered ? 0.14 : 0.09)
+        // A focused group's plate is the theme's focus plate (9 %); the
+        // others are a little fainter, as on Windows 11.
+        readonly property real restAlpha: frame.basePrefix === "focus" ? 0.09 : 0.06
+        readonly property color fillColor: Qt.alpha(ink, leftTapHandler.pressed ? restAlpha - 0.02
+                                                         : frame.isHovered ? restAlpha + 0.03 : restAlpha)
 
         // The visible part of the rear plate follows the front corner,
         // leaving two transparent pixels between the two faces.
@@ -508,15 +512,23 @@ FloatingToolTipArea {
             radius: 4
             color: stack.fillColor
         }
+        // The running bar the theme draws for a single window (widgets/
+        // tasks.svg), which is hidden here: the same state, colour and
+        // length (a share of the plate: 10/26 focused or asking for
+        // attention, 8/26 running, 4/26 minimized).
         Rectangle {
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.bottom: parent.bottom
             anchors.bottomMargin: 1
-            width: Math.min(16, stack.width / 2)
+            readonly property real plateWidth: frame.width - frame.margins.left - frame.margins.right
+            readonly property real share: frame.basePrefix === "focus" || frame.basePrefix === "attention" ? 10 / 26
+                                        : frame.basePrefix === "minimized" ? 4 / 26 : 8 / 26
+            width: Math.round(plateWidth * share)
             height: 3
             radius: height / 2
-            color: task.model.IsDemandingAttention ? Kirigami.Theme.negativeTextColor
-                 : task.model.IsActive ? Kirigami.Theme.highlightColor : "#858585"
+            // #858585 is the theme's grey for running and minimized windows.
+            color: frame.basePrefix === "attention" ? Kirigami.Theme.neutralTextColor
+                 : frame.basePrefix === "focus" ? Kirigami.Theme.highlightColor : "#858585"
         }
     }
 

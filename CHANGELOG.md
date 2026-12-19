@@ -8,8 +8,11 @@ the `Version` field shared by every component's metadata.
 
 ### Added
 
-- Taskbar: grouped apps show a second plate behind the button while keeping
-  the app icon the same size. Ctrl+click cycles through the group's windows.
+- Taskbar: an app with two or more windows shows a second plate behind
+  its button, as on Windows 11, with the app icon the same size; the bar
+  under it keeps the theme's colour and length for the window's state.
+  Ctrl+click cycles through the group's windows. Thanks @Mo999salah
+  (#38, #39). `tests/icontasks/e2e.py group` checks both live.
 
 ### Changed
 

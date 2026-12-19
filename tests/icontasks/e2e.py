@@ -10,6 +10,9 @@ a disposable test window received.
          shortcuts into the task manager; the fork registers them itself).
   preview  Two grouped windows: clicking a window preview activates that
          window; the close button on a preview closes only its window.
+  group  #38: an app with two windows shows a second plate behind its
+         button (gone again with one window); Ctrl+click cycles through
+         the group's windows.
 
 Before each scenario the pointer wiggles in circles: hands off the mouse.
 A scenario that fails is announced and retried once.
@@ -192,7 +195,91 @@ def preview(vi, out, c):
                 win.close()
 
 
-SCENARIOS = {"focus": focus, "shortcut": shortcut, "preview": preview}
+def test_button():
+    """The test windows' task button (the narrowest match: AT-SPI can also
+    report a node spanning the row), or None."""
+    return min((b for b in task_buttons() if "WM-SHORTCUTS-E2E" in b.name or b.name.lower().startswith("qml")),
+               key=lambda b: b.rect[2], default=None)
+
+
+def stacked(vi, out, name):
+    """Whether the test windows' button draws the rear plate of a group.
+
+    Reads one pixel row across the right half of the button, above the
+    icon: a group's front plate, a transparent gap (panel colour), then the
+    rear plate's edge. A single window's plate (if any) has no gap.
+    Returns (stacked, profile) and keeps the button's picture in `out`.
+    """
+    button = test_button()
+    vi.push_bottom_edge(button.centre[0], button.rect[1] + button.rect[3])
+    button = test_button()
+    shot = out / "group.png"
+    screenshot(shot)
+    im = Image.open(shot).convert("L")
+    shot.unlink()
+    x, y, w, h = button.rect
+    im.crop((x - 8, y - 4, x + w + 8, y + h + 4)).resize(((w + 16) * 4, (h + 8) * 4), Image.NEAREST) \
+        .save(out / f"group-{name}.png")
+    side = max(0, min(w - 4, h - 4, 40))      # the stack's square (Task.qml)
+    cx, row = x + w // 2, y + (h - side) // 2 + 6
+    profile = [im.getpixel((cx + dx, row)) for dx in range(side // 2 - 12, side // 2 + 3)]
+    bg = im.getpixel((x + w + 4, row))        # the panel beside the button
+    near = lambda v: abs(v - bg) <= 2         # noqa: E731
+    # plate (not panel) … gap (panel) … rear edge (not panel) … panel
+    runs = []
+    for v in profile:
+        kind = near(v)
+        if not runs or runs[-1] != kind:
+            runs.append(kind)
+    return runs[:4] == [False, True, False, True], profile
+
+
+def group(vi, out, c):
+    """#38: two windows of an app draw a second plate behind the button; Ctrl+click cycles them."""
+    first, second = TestWindow(), None
+    try:
+        c.check(first.wait(lambda s: s["active"], 6), "first test window opens focused")
+        place(first.proc.pid, 120, 120, out, size=(700, 500))
+        time.sleep(1.0)
+        if test_button() is None:
+            c.check(False, f"the test window has a taskbar button ({[b.name[:20] for b in task_buttons()]})")
+            return
+        one, profile = stacked(vi, out, "one")
+        c.check(not one, f"one window: no rear plate (row {profile})")
+        vi.move_to(960, 300)
+
+        second = TestWindow()
+        c.check(second.wait(lambda s: s["active"], 6), "second test window opens focused")
+        place(second.proc.pid, 700, 160, out, size=(500, 500))
+        time.sleep(1.0)
+        two, profile = stacked(vi, out, "two")
+        c.check(two, f"two windows: a rear plate behind the button (row {profile})")
+
+        button = test_button()
+        x, y = button.centre
+        vi.move_to(x, y, steps=4)
+        for expect, other in ((first, second), (second, first)):
+            vi.key(e.KEY_LEFTCTRL, True)
+            vi.click()
+            vi.key(e.KEY_LEFTCTRL, False)
+            c.check(expect.wait(lambda s: s["active"], 3) and other.wait(lambda s: not s["active"], 2),
+                    f"Ctrl+click activates the group's other window (first={first.state.get('active')},"
+                    f" second={second.state.get('active')})")
+            time.sleep(0.5)
+        vi.move_to(960, 300)
+
+        second.close()
+        time.sleep(1.5)
+        again, profile = stacked(vi, out, "closed")
+        c.check(not again, f"one window again: the rear plate is gone (row {profile})")
+    finally:
+        vi.move_to(960, 300)
+        for win in (first, second):
+            if win and win.proc.poll() is None:
+                win.close()
+
+
+SCENARIOS = {"focus": focus, "shortcut": shortcut, "preview": preview, "group": group}
 
 
 def main():
