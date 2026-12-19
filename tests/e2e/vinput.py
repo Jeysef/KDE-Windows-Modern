@@ -22,7 +22,7 @@ KEYS = [e.KEY_LEFTALT, e.KEY_LEFTMETA, e.KEY_TAB, e.KEY_ESC, e.KEY_ENTER, e.KEY_
 
 class VirtualInput:
     def __init__(self):
-        caps = {e.EV_KEY: KEYS + [e.BTN_LEFT, e.BTN_RIGHT, e.BTN_MIDDLE], e.EV_REL: [e.REL_X, e.REL_Y, e.REL_WHEEL]}
+        caps = {e.EV_KEY: KEYS + [e.BTN_LEFT, e.BTN_RIGHT, e.BTN_MIDDLE], e.EV_REL: [e.REL_X, e.REL_Y, e.REL_WHEEL, e.REL_WHEEL_HI_RES]}
         self.ui = UInput(caps, name=DEVICE_NAME)
         self.pos = None
         time.sleep(1.5)  # let the compositor pick up the device
@@ -93,12 +93,25 @@ class VirtualInput:
         self.key(button, True); time.sleep(0.06); self.key(button, False); time.sleep(0.1)
 
     def scroll(self, notches):
-        """Wheel notches at the pointer: positive scrolls up."""
+        """Wheel notches at the pointer: positive scrolls up. Each notch is
+        sent on both axes, as a real mouse does: with a high-resolution
+        axis declared, libinput reads only that one."""
         step = 1 if notches > 0 else -1
         for _ in range(abs(notches)):
             self.ui.write(e.EV_REL, e.REL_WHEEL, step)
+            self.ui.write(e.EV_REL, e.REL_WHEEL_HI_RES, 120 * step)
             self.ui.syn()
             time.sleep(0.08)
+        time.sleep(0.3)
+
+    def scroll_fine(self, units, events):
+        """`events` small high-resolution wheel steps of `units` each (120
+        is a notch), like a touchpad swipe or a free-spinning wheel:
+        positive scrolls up."""
+        for _ in range(events):
+            self.ui.write(e.EV_REL, e.REL_WHEEL_HI_RES, units)
+            self.ui.syn()
+            time.sleep(0.05)
         time.sleep(0.3)
 
     def right_click(self):

@@ -12,6 +12,13 @@ the `Version` field shared by every component's metadata.
   from `scripts/demo/` (a throwaway nested session with demo files; see
   `docs/RELEASE.md`, 1a), now kept in the repository.
 
+### Fixed
+
+- Calendar: a touchpad swipe over the month grid turns one page per wheel
+  notch's worth of scrolling instead of one page per scroll event (a
+  swipe skipped a year); sideways swipes turn no page. From @Karim0x1's
+  fork.
+
 ## [1.3.0] - 2026-12-10
 
 ### Added

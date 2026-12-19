@@ -158,6 +158,37 @@ Item {
             compare(days().length, 42);
         }
 
+        // A touchpad sends many small deltas per swipe: a page per 120
+        // units added up, not one per event (a swipe skipped a year).
+        // From Karim0x1's fork.
+        function test_touchpadPagesPerNotch() {
+            const start = view.displayedMonth;
+            for (let i = 0; i < 7; ++i) {
+                mouseWheel(view, view.width / 2, view.height * 0.7, 0, -15);
+            }
+            compare(view.displayedMonth, start, "less than a notch turns no page");
+            mouseWheel(view, view.width / 2, view.height * 0.7, 0, -15);
+            compare(view.displayedMonth, (start + 1) % 12, "a notch's worth turns one page");
+            for (let i = 0; i < 16; ++i) {
+                mouseWheel(view, view.width / 2, view.height * 0.7, 0, -15);
+            }
+            compare(view.displayedMonth, (start + 3) % 12);
+            // Back the other way: starts afresh, a notch back is one page.
+            for (let i = 0; i < 8; ++i) {
+                mouseWheel(view, view.width / 2, view.height * 0.7, 0, 15);
+            }
+            compare(view.displayedMonth, (start + 2) % 12);
+        }
+
+        // A sideways swipe (no vertical delta) turns no page.
+        function test_horizontalScrollKeepsMonth() {
+            const start = view.displayedMonth;
+            for (let i = 0; i < 10; ++i) {
+                mouseWheel(view, view.width / 2, view.height * 0.7, -40, 0);
+            }
+            compare(view.displayedMonth, start);
+        }
+
         function test_dimmedMonthOpensNextYear() {
             clickHeader();
             const january = tiles().filter(t => t.modelData.text === Qt.locale().standaloneMonthName(0, Locale.ShortFormat));

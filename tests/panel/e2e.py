@@ -15,7 +15,8 @@ layout and power buttons are not pressed.
 
 Usage: tests/panel/e2e.py [--out DIR] [SCENARIO ...]
 Scenarios: show-desktop start-meta start-click start-hover tray-order tray-pages
-           clock quick-settings flyout-scroll flyout-hover  (default: all)
+           clock calendar-scroll quick-settings flyout-scroll flyout-hover
+           (default: all)
 
 Not covered: the taskbar's right-click menu. It is a native Qt menu, and
 under uinput input it closes the instant it opens (a real mouse works), so
@@ -327,6 +328,39 @@ def clock(p, c):
     p.close_popups()
 
 
+def calendar_scroll(p, c):
+    """Small wheel steps (a touchpad swipe) over the month grid turn a page
+    per notch's worth, not one per step (a swipe skipped a year)."""
+    panel_window = p.item("Show desktop").window
+    p.click("Clock")
+
+    def month_header():
+        return next((n for n in a11y.nodes(APP) if n.window != panel_window and n.showing
+                     and n.role in ("label", "button") and len(n.name.split()) == 2
+                     and n.name.split()[-1].isdigit() and len(n.name.split()[-1]) == 4), None)
+    header = wait_for(month_header)
+    c.check(header is not None, "clock opens the calendar")
+    if header is None:
+        return
+    start = header.name
+    x, y, w, h = header.rect
+    p.vi.move_to(x + w // 2, y + h + 120)  # over the day grid
+    p.vi.scroll_fine(-15, 7)
+    after7 = month_header()
+    c.check(after7 is not None and after7.name == start,
+            f"7 steps of 15 (less than a notch) keep {start!r} ({after7.name if after7 else None!r})")
+    p.vi.scroll_fine(-15, 1)
+    after8 = month_header()
+    p.shot("calendar-scroll")
+    c.check(after8 is not None and after8.name != start,
+            f"the 8th step completes a notch: one page on ({start!r} → {after8.name if after8 else None!r})")
+    p.vi.scroll_fine(15, 8)
+    back = month_header()
+    c.check(back is not None and back.name == start,
+            f"a notch back returns to {start!r} ({back.name if back else None!r})")
+    p.close_popups()
+
+
 def quick_settings(p, c):
     panel_window = p.item("Show desktop").window
     p.click("Show hidden icons")
@@ -492,6 +526,7 @@ def flyout_scroll(p, c):
 SCENARIOS = {"show-desktop": show_desktop, "start-meta": start_meta, "start-click": start_click,
              "start-hover": start_hover, "start-scrollbar": start_scrollbar,
              "tray-order": tray_order, "tray-pages": tray_pages, "clock": clock,
+             "calendar-scroll": calendar_scroll,
              "quick-settings": quick_settings, "flyout-scroll": flyout_scroll,
              "flyout-hover": flyout_hover}
 
