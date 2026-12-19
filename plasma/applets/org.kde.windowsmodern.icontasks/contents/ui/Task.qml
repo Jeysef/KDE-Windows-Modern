@@ -470,24 +470,40 @@ FloatingToolTipArea {
     }
 
     readonly property bool stackedWindows: tasksRoot.iconsOnly && !inPopup && model.IsGroupParent && childCount > 1
+    // A job's progress (copying, downloading…), 0–100, or -1 when there is none.
+    readonly property int progress: smartLauncherItem && smartLauncherItem.progressVisible ? smartLauncherItem.progress : -1
+    // Shown as on Windows 11: a bar under the icon, in place of the running
+    // bar. (Windows 10 filled the button; the theme's own progress element
+    // is a bar across the middle, through the icon.)
+    readonly property bool progressBar: tasksRoot.iconsOnly && !inPopup && progress >= 0
+    // The theme's frame (widgets/tasks.svg) draws one plate and the running
+    // bar. A group needs a second plate and a job its progress bar, so then
+    // `stack` draws the button and the frame is hidden.
+    readonly property bool ownFrame: stackedWindows || progressBar
 
     Item {
         id: stack
         anchors.centerIn: frame
-        visible: task.stackedWindows
+        visible: task.ownFrame
         width: Math.max(0, Math.min(frame.width - 4, frame.height - 4, 40))
         height: width
         readonly property color ink: Kirigami.Theme.textColor
+        readonly property bool darkTheme: Kirigami.ColorUtils.brightnessForColor(ink) === Kirigami.ColorUtils.Light
+        // Windows 11's progress green (its success fill), on dark and on light.
+        readonly property color progressColor: darkTheme ? "#6CCB5F" : "#0F7B0F"
         // A focused group's plate is the theme's focus plate (9 %); the
-        // others are a little fainter, as on Windows 11.
-        readonly property real restAlpha: frame.basePrefix === "focus" ? 0.09 : 0.06
-        readonly property color fillColor: Qt.alpha(ink, leftTapHandler.pressed ? restAlpha - 0.02
-                                                         : frame.isHovered ? restAlpha + 0.03 : restAlpha)
+        // others are a little fainter, as on Windows 11. A single window
+        // has the theme's plates: none at rest, 6 % hovered, 9 % focused.
+        readonly property real restAlpha: frame.basePrefix === "focus" ? 0.09 : task.stackedWindows ? 0.06 : 0
+        readonly property real plateAlpha: task.stackedWindows && leftTapHandler.pressed ? restAlpha - 0.02
+                                         : frame.isHovered ? restAlpha + (restAlpha > 0 ? 0.03 : 0.06) : restAlpha
+        readonly property color fillColor: Qt.alpha(ink, plateAlpha)
 
         // The visible part of the rear plate follows the front corner,
         // leaving two transparent pixels between the two faces.
         Shape {
             anchors.fill: parent
+            visible: task.stackedWindows
             layer.enabled: true
             layer.samples: 4
             ShapePath {
@@ -505,18 +521,20 @@ FloatingToolTipArea {
                 PathQuad { controlX: stack.width - 3; controlY: 1; x: stack.width - 8; y: 0 }
             }
         }
+        // The front plate.
         Rectangle {
             anchors.left: parent.left
-            width: Math.max(0, stack.width - 5)
+            width: Math.max(0, task.stackedWindows ? stack.width - 5 : stack.width)
             height: stack.height
             radius: 4
             color: stack.fillColor
         }
-        // The running bar the theme draws for a single window (widgets/
-        // tasks.svg), which is hidden here: the same state, colour and
-        // length (a share of the plate: 10/26 focused or asking for
-        // attention, 8/26 running, 4/26 minimized).
+        // The running bar the theme draws (widgets/tasks.svg), which is
+        // hidden here: the same state, colour and length (a share of the
+        // plate: 10/26 focused or asking for attention, 8/26 running, 4/26
+        // minimized).
         Rectangle {
+            visible: !task.progressBar
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.bottom: parent.bottom
             anchors.bottomMargin: 1
@@ -529,6 +547,27 @@ FloatingToolTipArea {
             // #858585 is the theme's grey for running and minimized windows.
             color: frame.basePrefix === "attention" ? Kirigami.Theme.neutralTextColor
                  : frame.basePrefix === "focus" ? Kirigami.Theme.highlightColor : "#858585"
+        }
+        // Windows 11's progress: a faint track the icon's width with the
+        // done part in green, where the running bar is.
+        Rectangle {
+            visible: task.progressBar
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: 1
+            width: Math.round(stack.width * 0.62)
+            height: 3
+            radius: height / 2
+            color: Qt.alpha(stack.ink, stack.darkTheme ? 0.25 : 0.22)
+            LayoutMirroring.enabled: Application.layoutDirection === Qt.RightToLeft
+            LayoutMirroring.childrenInherit: true
+            Rectangle {
+                anchors.left: parent.left
+                width: Math.max(height, parent.width * Math.min(100, Math.max(0, task.progress)) / 100)
+                height: parent.height
+                radius: height / 2
+                color: stack.progressColor
+            }
         }
     }
 
@@ -544,7 +583,7 @@ FloatingToolTipArea {
             rightMargin: ((task.inPopup || task.tasksRoot.vertical) && taskList.columns > 1) ? TaskManagerApplet.LayoutMetrics.iconMargin : 0
         }
 
-        opacity: task.stackedWindows ? 0 : 1
+        opacity: task.ownFrame ? 0 : 1
         imagePath: "widgets/tasks"
         property bool isHovered: task.highlighted && Plasmoid.configuration.taskHoverEffect
         property string basePrefix: "normal"
@@ -592,16 +631,6 @@ FloatingToolTipArea {
                 }
             }
         }
-    }
-
-    Loader {
-        id: taskProgressOverlayLoader
-
-        anchors.fill: frame
-        asynchronous: true
-        active: task.smartLauncherItem && task.smartLauncherItem.progressVisible
-
-        source: "TaskProgressOverlay.qml"
     }
 
     Loader {

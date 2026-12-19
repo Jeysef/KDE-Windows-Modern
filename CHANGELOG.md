@@ -22,6 +22,13 @@ the `Version` field shared by every component's metadata.
 
 ### Fixed
 
+- Taskbar: a job's progress (copying, moving, downloading) is a green bar
+  under the icon in place of the running bar, as on Windows 11, with a
+  faint track for the rest; the theme drew a bar across the middle of the
+  button, mostly hidden behind the icon. Groups keep their second plate.
+  `tests/icontasks/e2e.py progress` checks it live, with a hidden
+  `.desktop` file standing in for an app (`FakeProgress` in
+  `tests/e2e/taskbar.py`).
 - Calendar: a touchpad swipe over the month grid turns one page per wheel
   notch's worth of scrolling instead of one page per scroll event (a
   swipe skipped a year); sideways swipes turn no page. From @Karim0x1's

@@ -13,12 +13,16 @@ a disposable test window received.
   group  #38: an app with two windows shows a second plate behind its
          button (gone again with one window); Ctrl+click cycles through
          the group's windows.
+  progress  A job's progress (copying, downloading) is a green bar under
+         the icon, as on Windows 11, not a bar across the icon; with two
+         windows too.
 
 Before each scenario the pointer wiggles in circles: hands off the mouse.
 A scenario that fails is announced and retried once.
 
 Nothing here changes system state: the only window opened is the test
-window, and it is closed again.
+window, and it is closed again. The progress scenario adds a hidden
+.desktop file for it while it runs (tests/e2e/taskbar.py FakeProgress).
 
 Usage: tests/icontasks/e2e.py [--out DIR] [SCENARIO ...]  (default: all)
 """
@@ -34,7 +38,7 @@ from PIL import Image  # noqa: E402
 
 from e2e import a11y  # noqa: E402
 from e2e.session import Checks, screenshot  # noqa: E402
-from e2e.taskbar import active_window, task_buttons  # noqa: E402
+from e2e.taskbar import FakeProgress, active_window, task_buttons  # noqa: E402
 from e2e.testwindow import TestWindow, place  # noqa: E402
 from e2e.vinput import VirtualInput  # noqa: E402
 
@@ -198,7 +202,8 @@ def preview(vi, out, c):
 def test_button():
     """The test windows' task button (the narrowest match: AT-SPI can also
     report a node spanning the row), or None."""
-    return min((b for b in task_buttons() if "WM-SHORTCUTS-E2E" in b.name or b.name.lower().startswith("qml")),
+    return min((b for b in task_buttons()
+                if "WM-SHORTCUTS-E2E" in b.name or b.name.lower().startswith("qml") or b.name == FakeProgress.NAME),
                key=lambda b: b.rect[2], default=None)
 
 
@@ -279,7 +284,77 @@ def group(vi, out, c):
                 win.close()
 
 
-SCENARIOS = {"focus": focus, "shortcut": shortcut, "preview": preview, "group": group}
+def green_box(vi, out, name):
+    """Rows and columns (relative to the button) where the button is green."""
+    button = test_button()
+    vi.push_bottom_edge(button.centre[0] + 300, button.rect[1] + button.rect[3])
+    vi.move_to(button.centre[0] + 300, button.rect[1] + button.rect[3] - 4, steps=3)
+    time.sleep(0.6)
+    button = test_button()
+    shot = out / "progress.png"
+    screenshot(shot)
+    im = Image.open(shot).convert("RGB")
+    shot.unlink()
+    x, y, w, h = button.rect
+    im.crop((x - 8, y - 4, x + w + 8, y + h + 4)).resize(((w + 16) * 4, (h + 8) * 4), Image.NEAREST) \
+        .save(out / f"progress-{name}.png")
+    # A row counts with 3 or more green pixels: an icon's anti-aliased
+    # edge can have a single greenish one.
+    rows, cols = set(), set()
+    for dy in range(h):
+        green = [dx for dx in range(w) if (lambda r, g, b: g - max(r, b) > 25)(*im.getpixel((x + dx, y + dy)))]
+        if len(green) >= 3:
+            rows.add(dy)
+            cols.update(green)
+    return rows, cols, h
+
+
+def progress(vi, out, c):
+    """A job's progress is a green bar under the icon; with two windows the rear plate stays."""
+    first = second = None
+    with FakeProgress() as job:
+        try:
+            first = TestWindow()
+            c.check(first.wait(lambda s: s["active"], 6), "test window opens focused")
+            place(first.proc.pid, 200, 150, out, size=(600, 400))
+            time.sleep(1.5)
+            if test_button() is None:
+                c.check(False, f"the test window has a taskbar button ({[b.name[:20] for b in task_buttons()]})")
+                return
+
+            def bar(fraction, name):
+                job.set(fraction)
+                time.sleep(0.5)
+                rows, cols, h = green_box(vi, out, name)
+                c.check(bool(rows), f"{name}: the button shows green")
+                if rows:
+                    c.check(min(rows) >= h - 9, f"{name}: the green is a bar at the bottom, not across the icon"
+                                                f" (rows {min(rows)}–{max(rows)} of {h})")
+                return max(cols) - min(cols) + 1 if cols else 0
+
+            low, high = bar(0.3, "30"), bar(0.8, "80")
+            c.check(high > low * 1.5, f"80 % is wider than 30 % ({low} → {high} px)")
+
+            second = TestWindow()
+            c.check(second.wait(lambda s: s["active"], 6), "second test window opens focused")
+            place(second.proc.pid, 700, 160, out, size=(500, 400))
+            time.sleep(1.0)
+            bar(0.6, "group-60")
+            two, profile = stacked(vi, out, "progress-group")
+            c.check(two, f"two windows: the rear plate shows with the bar (row {profile})")
+
+            job.set(0, visible=False)
+            time.sleep(0.5)
+            rows, _, _ = green_box(vi, out, "done")
+            c.check(not rows, "the job ended: no green left")
+        finally:
+            vi.move_to(960, 300)
+            for win in (first, second):
+                if win and win.proc.poll() is None:
+                    win.close()
+
+
+SCENARIOS = {"focus": focus, "shortcut": shortcut, "preview": preview, "group": group, "progress": progress}
 
 
 def main():

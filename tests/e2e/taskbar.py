@@ -55,3 +55,45 @@ def active_window():
                          capture_output=True, text=True).stdout
     line = next((l for l in reversed(log.splitlines()) if marker in l), "")
     return line.split(marker, 1)[1].strip() if line else ""
+
+
+class FakeProgress:
+    """Job progress on the test window's task button, as an app sends it.
+
+    Apps report progress (copying, downloading) with the Unity LauncherEntry
+    D-Bus signal for their .desktop file. The test window (app id
+    org.qt-project.qml) has none, so a hidden one is put in place for the
+    duration and removed afterwards, with the progress cleared:
+
+        with FakeProgress() as job:
+            job.set(0.45)
+    """
+
+    APP_ID = "org.qt-project.qml"
+    NAME = "Windows Modern progress test"   # a group's button is named after the app
+
+    def __init__(self):
+        self.desktop = pathlib.Path.home() / ".local/share/applications" / f"{self.APP_ID}.desktop"
+
+    def __enter__(self):
+        if self.desktop.exists():
+            raise RuntimeError(f"{self.desktop} exists already: not ours, not touching it")
+        self.desktop.parent.mkdir(parents=True, exist_ok=True)
+        self.desktop.write_text(f"[Desktop Entry]\nType=Application\nName={self.NAME}\n"
+                                "Exec=true\nIcon=system-file-manager\nNoDisplay=true\n")
+        subprocess.run(["kbuildsycoca6"], capture_output=True)
+        return self
+
+    def set(self, fraction, visible=True):
+        """Progress 0.0–1.0; visible=False ends the job."""
+        subprocess.run(["gdbus", "emit", "--session", "--object-path", "/", "--signal",
+                        "com.canonical.Unity.LauncherEntry.Update", f"application://{self.APP_ID}.desktop",
+                        f"{{'progress': <{float(fraction)}>, 'progress-visible': <{str(visible).lower()}>}}"],
+                       check=True, capture_output=True)
+
+    def __exit__(self, *exc):
+        try:
+            self.set(0, visible=False)
+        finally:
+            self.desktop.unlink(missing_ok=True)
+            subprocess.run(["kbuildsycoca6"], capture_output=True)
