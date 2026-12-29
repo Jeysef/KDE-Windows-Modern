@@ -32,7 +32,10 @@ info "Start Menu installed."
 # The 'all' driver asks up front and applies it after rebuilding the panel
 # (WM_STARTMENU_DEFER); with no Start button yet there is nothing to set.
 shell_stopped_here=0
-if [ "${WM_STARTMENU_DEFER:-0}" != 1 ] && [ -n "$(startmenu_applets)" ]; then
+# Only when someone answers (a person, or WM_STARTMENU_LAYOUT): a plain
+# reinstall leaves every Start button as it is.
+if [ "${WM_STARTMENU_DEFER:-0}" != 1 ] && [ -n "$(startmenu_applets)" ] \
+   && { is_interactive || [ -n "${WM_STARTMENU_LAYOUT:-}" ]; }; then
     was_running=0
     pgrep -x plasmashell >/dev/null 2>&1 && was_running=1
     apply_startmenu_layout "$(ask_startmenu_layout)"
