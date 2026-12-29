@@ -6,6 +6,8 @@ the `Version` field shared by every component's metadata.
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-29
+
 ### Added
 
 - Taskbar: an app with two or more windows shows a second plate behind
