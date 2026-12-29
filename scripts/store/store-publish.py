@@ -322,6 +322,7 @@ def open_files_or_empty(b, pid):
 
 
 def main():
+    sys.stdout.reconfigure(line_buffering=True)     # show progress in a pipe too: "all" takes about 45 minutes
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("launch").set_defaults(fn=launch)
