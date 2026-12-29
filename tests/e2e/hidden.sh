@@ -26,6 +26,7 @@ if [ "${1:-}" != --inside ]; then
     [ $# -gt 0 ] || { sed -n '3,21p' "$0"; exit 2; }
     tmp="$(mktemp -d /tmp/wm-hidden-XXXXXX)"     # short: socket paths have a length limit
     unit="wm-hidden-${tmp##*-}"
+    # shellcheck disable=SC2317  # called by the trap
     cleanup() {
         systemctl --user stop "$unit" 2>/dev/null || true
         if [ "${WM_HIDDEN_KEEP:-0}" = 1 ]; then echo "(kept: $tmp)"; else rm -rf "$tmp"; fi

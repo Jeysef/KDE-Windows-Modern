@@ -44,7 +44,7 @@ new_root; mkdir "$WM_ROOT/$stock"; echo new > "$WM_ROOT/$stock/metadata.json"
 [ ! -e "$WM_ROOT/$stock" ] || fail "the stock taskbar an update restored is moved aside"
 [ "$(cat "$WM_ROOT/$backup/metadata.json")" = new ] || fail "the backup is the updated one"
 "$hook" "$tmp/ok.so" >/dev/null
-[ ! -e "$WM_ROOT/$stock" ] && [ -e "$WM_ROOT/$backup" ] || fail "nothing changes on a normal boot"
+if [ -e "$WM_ROOT/$stock" ] || [ ! -e "$WM_ROOT/$backup" ]; then fail "nothing changes on a normal boot"; fi
 
 "$hook" "$tmp/broken.so" >/dev/null
 [ -e "$WM_ROOT/$stock/metadata.json" ] || fail "the stock taskbar returns when ours does not load"
