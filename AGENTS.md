@@ -11,19 +11,19 @@ you'll keep building on it.
 ## Done means seen working on the desktop
 
 Static checks and headless tests are not proof for anything KWin or Plasma
-loads. Verify in the live session:
+loads. See it work in a live Plasma, on the **hidden desktop**, so the person
+at the machine can keep working:
 
-- Drive real input with uinput virtual devices (`python3-evdev`; the
-  logged-in user can open `/dev/uinput`) and capture with
-  `spectacle -b -n -f -o <file>`, then look at the image.
-  `tests/panel/e2e.py` (panel) and `tests/windowswitcher/e2e.py`
-  (Alt+Tab) do all of this; shared helpers live in `tests/e2e/`. Extend
-  their scenarios rather than writing one-off scripts.
+- `tests/live.sh` runs every live suite in about 80 s;
+  `tests/e2e/hidden.sh COMMAND` runs anything on a hidden desktop with this
+  repository's code. Take pictures with `tests/e2e/session.py:screenshot` and
+  look at them. Extend the scenarios in `tests/*/e2e.py` rather than writing
+  one-off scripts.
+- Do not drive the real desktop (`WM_REAL_DESKTOP=1`) unless the check needs
+  it (two screens, their own panel), and ask first: it takes their mouse.
 - Find UI by accessible name (`tests/e2e/a11y.py`), never by guessed
   coordinates: tray icons move as icons appear and hide. Use the AT-SPI
   *showing* state for popups — closed popups keep their old extents.
-- Wiggle the pointer before driving input (`VirtualInput.announce()`) so
-  the person at the machine keeps off the mouse; retry once on failure.
 - README screenshots come from the demo session in `scripts/demo/`
   (`docs/RELEASE.md`, 1a), never from the real desktop. Keep helper
   scripts that produce committed artefacts in the repo, not in /tmp.
@@ -58,6 +58,11 @@ loads. Verify in the live session:
 - **The Start button's "Shut down" is a split button**: its left part
   shuts down immediately; only the right-hand chevron opens the menu. Never
   click the left part in a test.
+- **The hidden desktop shares the system bus and sound**: do not toggle Wi-Fi,
+  Bluetooth or volume there. `hidden.sh` blocks KDE Connect, which would show
+  up on the person's phone as a second PC; block similar services too.
+- **An empty element no longer hides a theme graphic** (Plasma 6.8 with Qt
+  6.12 draws Breeze's instead, e.g. the "+" group badge): hide it in QML.
 - **Native Qt menus close instantly under uinput input** (e.g. the
   taskbar's right-click menu); a real mouse works. Check those by hand.
 - **`spectacle --output` rewrites the user's settings**: Spectacle stores
@@ -84,11 +89,9 @@ loads. Verify in the live session:
 - **Removing a KWin script's package does not unload it**: call
   `org.kde.kwin.Scripting.unloadScript` too, or old and new copies run
   side by side. While iterating on QML scripts, install under fresh ids.
-- **Dolphin is a locally patched rpm** (release `.wm1`, status-bar fix):
-  `dnf upgrade` silently replaces it with stock — the squashed status bar
-  returns until `scripts/fix-dolphin-statusbar.sh` is re-run (or Dolphin
-  26.12 arrives, which has the fix). The rpms are kept in
-  `~/.local/share/windows-modern/backup/dolphin-rpm/`.
+- **Dolphin before 26.12 has a squashed status bar**;
+  `scripts/fix-dolphin-statusbar.sh` patches the rpm (release `.wm1`), and
+  `dnf upgrade` silently replaces it. 26.12 has the fix.
 - **A Plasma update restores the stock login screen**: the
   plasma-login-manager rpm overwrites our patched
   `/usr/libexec/plasma-login-greeter` (Breeze greeter at next boot). Run
@@ -122,10 +125,17 @@ loads. Verify in the live session:
   traversal attempt detected"), so Log out silently does nothing.
   `install-sessionlock.sh` copies it; `verify-all.sh --installed` flags a
   copy that a Plasma update left stale.
+- **QML compiled to C++ ties a plugin to one Qt minor version.** qmlcachegen's
+  code calls `QQmlPrivate::AOT…` (`Qt_6.x_PRIVATE_API`), and since Qt 6.12
+  so does `--only-bytecode`. Keep `QT_QML_NO_CACHEGEN` on in everything we
+  compile; `scripts/ci-build.sh` fails on private symbols.
+- **An "up to date" build can be broken**: after a Qt or Plasma update,
+  make keeps objects built for the old one (packaged headers have older
+  dates). Ask `scripts/binary-loads.sh`, not dates or commits.
 - **Forks that reuse a stock plugin ID** (Icon Tasks) replace files owned by
   distro packages: move them to `/var/lib/windows-modern/backup/` and
   restore them on uninstall. A plasma-desktop update puts the stock
   `org.kde.plasma.icontasks` stub back, and it wins over our plugin
-  (stock taskbar, hovered icons lightened): re-run
-  `scripts/install-icontasks.sh`. Check `/proc/$(pgrep -x plasmashell)/maps`
+  (stock taskbar, hovered icons lightened) until the next boot, when
+  `windows-modern-taskbar.service` moves it aside. Check `/proc/$(pgrep -x plasmashell)/maps`
   for which `.so` is loaded.

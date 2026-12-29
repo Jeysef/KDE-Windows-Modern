@@ -682,11 +682,26 @@ systemctl --user restart plasma-plasmashell.service
 bash plasma/applets/org.kde.windowsmodern.icontasks/verify.sh   # diagnose
 ```
 
-After a Plasma upgrade the plugin must be rebuilt (it links against
-Plasma's libraries); re-running `./install.sh icontasks` does that. A distro
-update of `plasma-desktop` can also put the stock task manager package back
-next to the fork — `verify.sh` reports this, and re-running the installer
-fixes it.
+### The tray shows an error, or the stock taskbar is back, after an update
+
+```bash
+./verify-all.sh --installed      # says which applet no longer loads
+./install.sh systray
+./install.sh icontasks
+```
+
+Versions up to 1.3.0 break with every Qt minor update (6.11 → 6.12); later
+ones do not. A Plasma update that changes its own libraries can still
+require the rebuild above. Plasma updates also restore the stock taskbar;
+`windows-modern-taskbar.service` moves it aside at the next boot, or keeps it
+when ours does not load.
+
+### Bazzite, Kinoite and other image-based systems
+
+The System Tray, Icon Tasks and the login screen are compiled programs that
+install to `/usr`, which is read-only there, so they are not available. The
+themes, icons, Start menu, clock and lock screen go to your home folder and
+work.
 
 ### Window borders look wrong after install
 

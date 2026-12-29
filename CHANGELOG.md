@@ -22,6 +22,39 @@ the `Version` field shared by every component's metadata.
 
 ### Fixed
 
+- **The system tray and taskbar survive Qt updates.** Going from Qt 6.11
+  to 6.12 left an error in place of the tray, and the stock taskbar: the
+  QML compiled to C++ inside the plugins used Qt's private API, which only
+  works with the Qt version it was built for. The plugins and the login
+  screen no longer contain it, and CI refuses builds that do. If your tray
+  is broken now, run `./install.sh systray` and `./install.sh icontasks`
+  once more. A Plasma update that changes its own libraries can still
+  need that.
+- Taskbar: every Plasma update put the stock taskbar back. A small service
+  (`windows-modern-taskbar.service`) now moves it aside again at boot, or
+  puts it back if ours can no longer load, so there is always a working
+  taskbar.
+- Building the applets or the login screen after an update starts from
+  scratch instead of reusing files built for the old Qt, and nothing is
+  installed that does not load. The login screen's installer called an
+  outdated build "up-to-date" and would have installed one that cannot
+  start.
+- `verify.sh` / `verify-all.sh --installed` notice a plugin that no longer
+  loads (they said OK).
+- Login screen: installs on Arch and CachyOS, where the program is in
+  `/usr/lib` rather than `/usr/libexec` (#40, thanks @chartliex); on Arch
+  its backup now follows package updates.
+- Lock screen: "Show clock" and "Show media controls" in System Settings
+  enable Apply, and turning the clock off works (#43, thanks
+  @Jumanjidev). Screen readers can read the time and date. "Hide clock when prompt is hidden" is gone: our prompt has
+  no clock, so it did nothing.
+- Installer: a failed applet build shows the compiler's errors and where
+  the full log is, and on image-based systems (Bazzite, Kinoite) it says
+  up front that `/usr` is read-only (#41).
+- Taskbar: Plasma's "+" badge no longer covers the bar under an app with
+  several windows; the second plate already shows the group.
+- Reinstalling the Start menu without being asked for a layout no longer
+  copies the first Start button's layout to the others.
 - Taskbar: a job's progress (copying, moving, downloading) is a green bar
   under the icon in place of the running bar, as on Windows 11, with a
   faint track for the rest; the theme drew a bar across the middle of the
