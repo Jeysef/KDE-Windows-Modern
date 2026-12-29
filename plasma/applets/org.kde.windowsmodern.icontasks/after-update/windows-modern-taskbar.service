@@ -1,0 +1,10 @@
+[Unit]
+Description=Keep the Windows Modern taskbar after a Plasma update
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /usr/local/libexec/windows-modern-taskbar.sh @PLUGIN@
+
+[Install]
+WantedBy=graphical.target

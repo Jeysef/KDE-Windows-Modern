@@ -84,9 +84,9 @@ third_party/plasma-login-manager/build-user/bin/plasma-login-greeter --test
 sudo bash scripts/install-greeter-live.sh
 ```
 
-This backs up `/usr/libexec/plasma-login-greeter` to `.orig`, stops
-`plasmalogin.service` so the running binary can be overwritten, copies the
-patched binary into place, and installs the theme + wallpaper system-wide.
+This backs up the installed `plasma-login-greeter` (Fedora:
+`/usr/libexec/`, Arch: `/usr/lib/`) to `.orig`, copies the patched binary
+into place, and installs the theme + wallpaper system-wide.
 Requires typing `YES`.
 
 **You must reboot to activate the patched greeter.** The script does **not**
@@ -101,6 +101,7 @@ binary crashes, you log in via TTY and revert.
 Quick revert from the pristine backup (no package manager):
 
 ```bash
+# Fedora; on Arch the folder is /usr/lib
 sudo cp /usr/libexec/plasma-login-greeter.orig /usr/libexec/plasma-login-greeter
 sudo reboot
 ```

@@ -37,6 +37,18 @@ detect_paths() {
     KPACKAGE_BACKUP="/var/lib/windows-modern/backup/plasmoids/${APP_ID}"
 }
 
+# ── Can it be installed at all? ───────────────────────────────────
+# Image-based systems (Bazzite, Kinoite, SteamOS) have a read-only /usr:
+# say so before a long build that could not be installed (#41).
+detect_paths
+if [[ ",$(findmnt -no OPTIONS -T "$PLUGIN_DST" 2>/dev/null)," == *,ro,* ]]; then
+    err "$PLUGIN_DST is read-only."
+    err "This looks like an image-based system (Bazzite, Kinoite, SteamOS...), where"
+    err "compiled applets like this one cannot be added to /usr. The rest of Windows"
+    err "Modern installs in your home folder and works without this applet."
+    exit 1
+fi
+
 # ── Build ─────────────────────────────────────────────────────────
 # WM_PREBUILT_SO: a prebuilt plugin (from a release) to install instead
 # of building; set by scripts/install-*.sh when one matches this system.
@@ -44,8 +56,7 @@ if [ -n "${WM_PREBUILT_SO:-}" ]; then
     info "Using prebuilt plugin (no build needed)."
 else
     info "Building..."
-    cmake -S "$SRC_DIR" -B "$BUILD_DIR" -DCMAKE_BUILD_TYPE=Release > /dev/null
-    cmake --build "$BUILD_DIR" --parallel "$(nproc)" 2>&1 | tail -3
+    bash "$SRC_DIR/../../../scripts/build-applet.sh" "$SRC_DIR" "$BUILD_DIR" "$BUILD_DIR/lib/plasma/applets/${APP_ID}.so"
 fi
 
 # ── Install .so only (no KPackage) ───────────────────────────────
@@ -53,15 +64,14 @@ fi
 # leaves the session untouched.
 info "Installing..."
 PLUGIN_SRC="${WM_PREBUILT_SO:-$BUILD_DIR/lib/plasma/applets/${APP_ID}.so}"
-detect_paths
 
 [ -f "$PLUGIN_SRC" ] || { err "Build output not found: $PLUGIN_SRC"; exit 1; }
 
 # Paths go in as arguments to a quoted heredoc, so quotes, $ or backticks
 # in them (e.g. in the checkout path) cannot change what root runs.
-pkexec bash -s -- "$PLUGIN_DST" "$PLUGIN_SRC" "$KPACKAGE_DIR" "$KPACKAGE_BACKUP" <<'INSTALLEOF'
+pkexec bash -s -- "$PLUGIN_DST" "$PLUGIN_SRC" "$KPACKAGE_DIR" "$KPACKAGE_BACKUP" "$SRC_DIR/after-update" <<'INSTALLEOF'
 set -e
-PLUGIN_DST="$1" PLUGIN_SRC="$2" KPACKAGE_DIR="$3" KPACKAGE_BACKUP="$4"
+PLUGIN_DST="$1" PLUGIN_SRC="$2" KPACKAGE_DIR="$3" KPACKAGE_BACKUP="$4" AFTER_UPDATE="$5"
 mkdir -p "$PLUGIN_DST"
 # install = new inode: a running plasmashell keeps its mapping of the
 # old file instead of crashing on an in-place overwrite.
@@ -80,6 +90,17 @@ if [ -d "$KPACKAGE_DIR" ]; then
         mv "$KPACKAGE_DIR" "$KPACKAGE_BACKUP"
         echo "Stock KPackage moved aside to $KPACKAGE_BACKUP"
     fi
+fi
+# Each plasma-desktop update puts the stock package back; a service moves it
+# aside again at boot (after-update/windows-modern-taskbar.sh).
+if command -v systemctl >/dev/null && [ -d /etc/systemd/system ]; then
+    install -D -m 755 "$AFTER_UPDATE/windows-modern-taskbar.sh" /usr/local/libexec/windows-modern-taskbar.sh
+    sed "s|@PLUGIN@|$PLUGIN_DST/$(basename "$PLUGIN_SRC")|" "$AFTER_UPDATE/windows-modern-taskbar.service" \
+        > /etc/systemd/system/windows-modern-taskbar.service
+    chmod 644 /etc/systemd/system/windows-modern-taskbar.service
+    command -v restorecon >/dev/null && restorecon /usr/local/libexec/windows-modern-taskbar.sh /etc/systemd/system/windows-modern-taskbar.service || true
+    systemctl daemon-reload
+    systemctl enable --quiet windows-modern-taskbar.service
 fi
 echo "Installed."
 INSTALLEOF

@@ -113,6 +113,7 @@ rm -f "${BUILD_DIR}/CMakeCache.txt"
 cmake -S "${PLM_DIR}" -B "${BUILD_DIR}" \
     -DCMAKE_BUILD_TYPE=RelWithDebInfo \
     -DCMAKE_INSTALL_PREFIX="/usr" \
+    -DQT_QML_NO_CACHEGEN=TRUE \
     -DQT_MAJOR_VERSION=6
 
 cmake --build "${BUILD_DIR}" --target plasma-login-greeter --parallel "$(nproc)"

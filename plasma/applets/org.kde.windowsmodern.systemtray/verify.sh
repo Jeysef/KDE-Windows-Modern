@@ -61,7 +61,17 @@ if [ -f "$SO_PATH" ]; then
     done
 fi
 
-# 5. Recent errors (needs a running user session; reports 0 otherwise)
+# 5. It loads with the installed Qt and Plasma (an update can break that)
+if [ -f "$SO_PATH" ]; then
+    if problems="$(bash "$(dirname "$0")/../../../scripts/binary-loads.sh" "$SO_PATH")"; then
+        pass "Plugin loads with the installed Qt and Plasma"
+    else
+        fail "Plugin does NOT load (Qt or Plasma was updated since it was built):"
+        echo "       $(head -1 <<< "$problems")"
+    fi
+fi
+
+# 6. Recent errors (needs a running user session; reports 0 otherwise)
 errors=$(journalctl --user -u plasma-plasmashell.service --since "1 minute ago" --no-pager 2>/dev/null \
     | grep -c "error.*${APP_ID}\|Cannot load.*${APP_ID}\|undefined symbol.*${APP_ID}" || true)
 if [ "${errors:-0}" -eq 0 ]; then

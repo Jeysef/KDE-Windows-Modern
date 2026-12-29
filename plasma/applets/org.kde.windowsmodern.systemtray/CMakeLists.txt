@@ -27,6 +27,13 @@ find_package(KF6 REQUIRED COMPONENTS
 find_package(Plasma REQUIRED)
 find_package(PlasmaQuick REQUIRED)
 
+# No QML precompilation. The C++ that qmlcachegen writes calls Qt's private
+# API (QQmlPrivate::AOT…; since Qt 6.12 even with --only-bytecode), which ties
+# the plugin to one Qt minor version: the tray and taskbar stopped loading
+# when Qt went from 6.11 to 6.12 ("version `Qt_6.11_PRIVATE_API' not found").
+# The QML itself is in the plugin either way, and Qt caches it on first use.
+set(QT_QML_NO_CACHEGEN TRUE)
+
 add_definitions(-DTRANSLATION_DOMAIN=\"plasma_applet_org.kde.windowsmodern.systemtray\")
 
 set(CMAKE_INCLUDE_CURRENT_DIR ON)

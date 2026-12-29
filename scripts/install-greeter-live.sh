@@ -13,9 +13,7 @@
 #  WARNING: If the patched binary crashes, you may not be able to log in.
 #  Keep a TTY open (Ctrl+Alt+F3) before proceeding.
 #
-#  Revert (fast):   sudo cp /usr/libexec/plasma-login-greeter.orig \
-#                       /usr/libexec/plasma-login-greeter && \
-#                   sudo reboot
+#  Revert (fast):   the "Quick revert" commands printed at the end
 #  Revert (full):   sudo bash scripts/uninstall-greeter-system.sh && sudo reboot
 # ───────────────────────────────────────────────────────────────────
 set -euo pipefail
@@ -24,7 +22,9 @@ SRC_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 PLM_DIR="${SRC_DIR}/third_party/plasma-login-manager"
 PLM_BUILD="${PLM_DIR}/build-user"
 BUILT_BINARY="${PLM_BUILD}/bin/plasma-login-greeter"
-PLM_BINARY="/usr/libexec/plasma-login-greeter"
+# shellcheck source=scripts/greeter-lib.sh
+source "${SRC_DIR}/scripts/greeter-lib.sh"
+PLM_BINARY="$(greeter_path || true)"
 SYSTEM_LOOKFEEL="/usr/share/plasma/look-and-feel/org.kde.windowsmodern.dark"
 REPO_LOOKFEEL="${SRC_DIR}/plasma/look-and-feel/org.kde.windowsmodern.dark"
 SYSTEM_WALLPAPER="/usr/share/wallpapers/Windows-modern"
@@ -39,13 +39,20 @@ if [ "$EUID" -ne 0 ]; then
     exit 1
 fi
 
+if [ -z "$PLM_BINARY" ]; then
+    echo "ERROR: Plasma Login Manager's login screen was not found on this system"
+    echo "       (plasma-login-greeter, from the plasma-login-manager package)."
+    echo "       Install plasma-login-manager first. No system files were changed."
+    exit 1
+fi
+
 echo ""
 echo "╔══════════════════════════════════════════════════════════════════╗"
 echo "║   Patched PLM Boot Greeter — LIVE System Install                 ║"
 echo "║                                                                  ║"
 echo "║   ⚠  This REPLACES your system login manager.                    ║"
 echo "║                                                                  ║"
-echo "║   • /usr/libexec/plasma-login-greeter will be overwritten        ║"
+printf "║   • %-61s║\n" "${PLM_BINARY} will be overwritten"
 echo "║   • If the patched binary crashes, you may be LOCKED OUT         ║"
 echo "║   • Keep another terminal / TTY open (Ctrl+Alt+F3)               ║"
 echo "║   • Revert command is shown at the end of this script            ║"
@@ -73,6 +80,16 @@ echo ""
 
 if [ ! -x "$BUILT_BINARY" ]; then
     echo "ERROR: Build did not produce ${BUILT_BINARY}. No system files were changed."
+    exit 1
+fi
+
+# Never install a login screen that cannot start: built before a Qt or Plasma
+# update, it would leave no graphical login at the next boot.
+if ! binary_links "$BUILT_BINARY"; then
+    echo "ERROR: ${BUILT_BINARY} does not run with the installed Qt and Plasma:"
+    ldd -r "$BUILT_BINARY" 2>&1 | grep -E 'not found|undefined symbol' | head -3
+    echo "       Rebuild it as your normal user:  ./install.sh greeter"
+    echo "       No system files were changed."
     exit 1
 fi
 
@@ -117,31 +134,6 @@ if command -v getcap &>/dev/null && [ -f "$PLM_BINARY" ] && [ -n "$(getcap "$PLM
     echo "Check your distro's plasma-login-manager packaging before continuing."
     exit 1
 fi
-
-# True when the installed greeter is exactly the distro package's file (a
-# package update replaces our patched copy). Unknown package manager: false.
-greeter_is_pristine() {
-    [ -f "$PLM_BINARY" ] || return 1
-    if command -v rpm &>/dev/null && rpm -qf "$PLM_BINARY" &>/dev/null; then
-        if grep -q " ${PLM_BINARY}\$" <<< "$(rpm -V "$(rpm -qf "$PLM_BINARY")" 2>/dev/null)"; then
-            return 1
-        fi
-        return 0
-    fi
-    if command -v dpkg &>/dev/null && dpkg -S "$PLM_BINARY" &>/dev/null; then
-        if grep -q " ${PLM_BINARY}\$" <<< "$(dpkg -V "$(dpkg -S "$PLM_BINARY" | cut -d: -f1)" 2>/dev/null)"; then
-            return 1
-        fi
-        return 0
-    fi
-    return 1
-}
-
-# True when every library a binary needs is installed (an old backup can
-# point at a libPlasmaQuick that a Plasma update removed).
-binary_links() {
-    [ -f "$1" ] && ! grep -q "not found" <<< "$(ldd "$1" 2>/dev/null)"
-}
 
 # ── Step 2: Backup pristine binary ──
 # Refreshed whenever the installed greeter is the distro's own file, so the

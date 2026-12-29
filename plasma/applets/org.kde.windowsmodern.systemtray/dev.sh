@@ -31,6 +31,18 @@ detect_paths() {
     KPACKAGE_DIR="/usr/share/plasma/plasmoids/${APP_ID}"
 }
 
+# ── Can it be installed at all? ───────────────────────────────────
+# Image-based systems (Bazzite, Kinoite, SteamOS) have a read-only /usr:
+# say so before a long build that could not be installed (#41).
+detect_paths
+if [[ ",$(findmnt -no OPTIONS -T "$PLUGIN_DST" 2>/dev/null)," == *,ro,* ]]; then
+    err "$PLUGIN_DST is read-only."
+    err "This looks like an image-based system (Bazzite, Kinoite, SteamOS...), where"
+    err "compiled applets like this one cannot be added to /usr. The rest of Windows"
+    err "Modern installs in your home folder and works without this applet."
+    exit 1
+fi
+
 # ── Build ─────────────────────────────────────────────────────────
 # WM_PREBUILT_SO: a prebuilt plugin (from a release) to install instead
 # of building; set by scripts/install-*.sh when one matches this system.
@@ -38,8 +50,7 @@ if [ -n "${WM_PREBUILT_SO:-}" ]; then
     info "Using prebuilt plugin (no build needed)."
 else
     info "Building..."
-    cmake -S "$SRC_DIR" -B "$BUILD_DIR" -DCMAKE_BUILD_TYPE=Release > /dev/null
-    cmake --build "$BUILD_DIR" --parallel "$(nproc)" 2>&1 | tail -3
+    bash "$SRC_DIR/../../../scripts/build-applet.sh" "$SRC_DIR" "$BUILD_DIR" "$BUILD_DIR/lib/plasma/applets/${APP_ID}.so"
 fi
 
 # ── Install .so only (no KPackage) ───────────────────────────────
@@ -47,7 +58,6 @@ fi
 # leaves the session untouched.
 info "Installing..."
 PLUGIN_SRC="${WM_PREBUILT_SO:-$BUILD_DIR/lib/plasma/applets/${APP_ID}.so}"
-detect_paths
 
 # Paths go in as arguments to a quoted heredoc, so quotes, $ or backticks
 # in them (e.g. in the checkout path) cannot change what root runs.

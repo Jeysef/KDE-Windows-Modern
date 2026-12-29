@@ -27,8 +27,14 @@ for applet in systemtray icontasks; do
         FAILED=1
         continue
     fi
-    unresolved="$(ldd -r "$so" 2>&1 | grep -E 'not found|undefined symbol' || true)"
-    if [ -n "$unresolved" ]; then
+    # Qt's private API ties a plugin to one Qt minor version: it stops loading
+    # with the next one, and with it the user's tray and taskbar (Qt 6.12).
+    if grep -q '_PRIVATE_API' <<< "$(objdump -p "$so")"; then
+        echo "ERROR: $so uses Qt's private API, so the next Qt update breaks it:" >&2
+        objdump -T "$so" | grep '_PRIVATE_API' | c++filt >&2
+        FAILED=1
+    fi
+    if ! unresolved="$("$SRC_DIR/scripts/binary-loads.sh" "$so")"; then
         echo "ERROR: $so does not link cleanly:" >&2
         echo "$unresolved" >&2
         FAILED=1

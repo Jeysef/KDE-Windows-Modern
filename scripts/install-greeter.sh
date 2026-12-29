@@ -83,6 +83,15 @@ SOURCE_COMMIT_FILE="${BUILD_DIR}/.source_commit"
 CURRENT_COMMIT=$(cd "${PLM_DIR}" && git rev-parse HEAD 2>/dev/null || echo "unknown")
 if [ ! -f "$BINARY" ]; then
     BUILD_NEEDED=true
+elif ! bash "$SRC_DIR/scripts/binary-loads.sh" "$BINARY" >/dev/null \
+     || ! grep -q '^QT_QML_NO_CACHEGEN:.*=TRUE' "${BUILD_DIR}/CMakeCache.txt" 2>/dev/null; then
+    # Built for an older Qt or Plasma (it would not start: no login screen),
+    # or before QT_QML_NO_CACHEGEN below. make goes by file dates and would
+    # keep the old objects, so start over.
+    step "The last build does not suit the installed Qt and Plasma: building from scratch."
+    rm -rf "${BUILD_DIR}"
+    mkdir -p "${BUILD_DIR}"
+    BUILD_NEEDED=true
 elif [ ! -f "$SOURCE_COMMIT_FILE" ] || [ "$(cat "$SOURCE_COMMIT_FILE" 2>/dev/null)" != "$CURRENT_COMMIT" ]; then
     BUILD_NEEDED=true
 else
@@ -144,7 +153,10 @@ else
     if [ ! -f Makefile ]; then
         echo "  Configuring CMake..."
         rm -f CMakeCache.txt
+        # QT_QML_NO_CACHEGEN: no Qt private API in the binary, so it still
+        # starts after a Qt update (see the C++ applets' CMakeLists.txt).
         cmake "${PLM_DIR}" \
+            -DQT_QML_NO_CACHEGEN=TRUE \
             -DCMAKE_BUILD_TYPE=RelWithDebInfo \
             -DCMAKE_INSTALL_PREFIX="/usr" \
             -DQT_MAJOR_VERSION=6
@@ -152,6 +164,11 @@ else
 
     cmake --build . --target plasma-login-greeter --parallel "$(nproc)"
     echo "  Build complete."
+    if ! problems="$(bash "$SRC_DIR/scripts/binary-loads.sh" "$BINARY")"; then
+        err "The greeter was built but does not run on this system:"
+        echo "$problems" >&2
+        exit 1
+    fi
     echo "$CURRENT_COMMIT" > "$SOURCE_COMMIT_FILE"
 fi
 

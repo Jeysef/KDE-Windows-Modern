@@ -9,7 +9,11 @@
 # ───────────────────────────────────────────────────────────────────
 set -euo pipefail
 
-PLM_BINARY="/usr/libexec/plasma-login-greeter"
+# shellcheck source=scripts/greeter-lib.sh
+source "$(dirname "$0")/greeter-lib.sh"
+# No greeter at all: the package was removed, or its file is missing. The
+# package manager puts it back at the end.
+PLM_BINARY="$(greeter_path || echo /usr/libexec/plasma-login-greeter)"
 
 if [ "$EUID" -ne 0 ]; then
     echo "ERROR: This script must be run as root."
@@ -64,31 +68,6 @@ if [ -n "${GREETER_HOME}" ] && [ -f "${GREETER_HOME}/.config/kdeglobals" ] \
     runuser -u plasmalogin -- kwriteconfig6 --file "${GREETER_HOME}/.config/kdeglobals" --group Icons --key Theme --delete
     echo "  Greeter icon theme reset"
 fi
-
-# True when the installed greeter is exactly the distro package's file (a
-# package update replaces our patched copy). Unknown package manager: false.
-greeter_is_pristine() {
-    [ -f "$PLM_BINARY" ] || return 1
-    if command -v rpm &>/dev/null && rpm -qf "$PLM_BINARY" &>/dev/null; then
-        if grep -q " ${PLM_BINARY}\$" <<< "$(rpm -V "$(rpm -qf "$PLM_BINARY")" 2>/dev/null)"; then
-            return 1
-        fi
-        return 0
-    fi
-    if command -v dpkg &>/dev/null && dpkg -S "$PLM_BINARY" &>/dev/null; then
-        if grep -q " ${PLM_BINARY}\$" <<< "$(dpkg -V "$(dpkg -S "$PLM_BINARY" | cut -d: -f1)" 2>/dev/null)"; then
-            return 1
-        fi
-        return 0
-    fi
-    return 1
-}
-
-# True when every library a binary needs is installed (an old backup can
-# point at a libPlasmaQuick that a Plasma update removed).
-binary_links() {
-    [ -f "$1" ] && ! grep -q "not found" <<< "$(ldd "$1" 2>/dev/null)"
-}
 
 echo "Reverting PLM boot greeter to distro default..."
 

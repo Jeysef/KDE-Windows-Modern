@@ -171,6 +171,10 @@ uninstall_component() {
             # put the distro's stock KPackage back (dev.sh moved it aside).
             # Never delete /usr/share/plasma/plasmoids/org.kde.plasma.icontasks
             # directly: it belongs to the plasma-desktop package.
+            # The boot service first: it would move the stock package aside again.
+            rm_path "/etc/systemd/system/graphical.target.wants/windows-modern-taskbar.service" \
+                    "/etc/systemd/system/windows-modern-taskbar.service" \
+                    "/usr/local/libexec/windows-modern-taskbar.sh"
             rm_path "$(detect_systray_so_dir)/org.kde.plasma.icontasks.so"
             restore_backup "/var/lib/windows-modern/backup/plasmoids/org.kde.plasma.icontasks" \
                            "/usr/share/plasma/plasmoids/org.kde.plasma.icontasks"
