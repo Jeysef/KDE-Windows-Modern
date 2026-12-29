@@ -481,6 +481,13 @@ FloatingToolTipArea {
     // `stack` draws the button and the frame is hidden.
     readonly property bool ownFrame: stackedWindows || progressBar
 
+    // The bar takes the last 3.5 of the plate's 26 units (widgets/tasks.svg),
+    // on the screen edge's side. Icons move half of that away from it, to the
+    // middle of the space that is left: 3 px at 48 px. Pinned apps without a
+    // bar too, so that the row stays in line.
+    readonly property int iconShift: tasksRoot.iconsOnly && !inPopup
+        ? Math.round((Math.min(frame.width, frame.height) - 4) * 3.5 / 26 / 2) : 0
+
     Item {
         id: stack
         anchors.centerIn: frame
@@ -641,6 +648,11 @@ FloatingToolTipArea {
             leftMargin: adjustMargin(true, parent.width, taskFrame.margins.left)
             top: parent.top
             topMargin: adjustMargin(false, parent.height, taskFrame.margins.top)
+                + (Plasmoid.location === PlasmaCore.Types.BottomEdge ? -task.iconShift
+                   : Plasmoid.location === PlasmaCore.Types.TopEdge ? task.iconShift : 0)
+            // Used in the "standalone" state below, which centres the icon.
+            horizontalCenterOffset: Plasmoid.location === PlasmaCore.Types.LeftEdge ? task.iconShift
+                : Plasmoid.location === PlasmaCore.Types.RightEdge ? -task.iconShift : 0
         }
 
         width: task.inPopup ? Math.max(Kirigami.Units.iconSizes.sizeForLabels, Kirigami.Units.iconSizes.medium) : Math.min(task.parent?.minimumWidth ?? 0, task.height)

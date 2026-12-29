@@ -17,6 +17,10 @@ a disposable test window received.
          the icon, as on Windows 11, not a bar across the icon; with two
          windows too.
 
+  spacing  #42: the icon sits in the middle of the space above the bar, not
+         on the bar, at 34, 48 and 50 px (hidden desktop only: it resizes
+         the panel).
+
 Before each scenario the pointer wiggles in circles: hands off the mouse.
 A scenario that fails is announced and retried once.
 
@@ -37,8 +41,8 @@ from evdev import ecodes as e  # noqa: E402
 from PIL import Image  # noqa: E402
 
 from e2e import a11y  # noqa: E402
-from e2e.session import Checks, screenshot  # noqa: E402
-from e2e.taskbar import FakeProgress, active_window, task_buttons  # noqa: E402
+from e2e.session import HIDDEN, Checks, screenshot  # noqa: E402
+from e2e.taskbar import FakeProgress, active_window, set_panel_height, task_buttons  # noqa: E402
 from e2e.testwindow import TestWindow, place  # noqa: E402
 from e2e.vinput import VirtualInput  # noqa: E402
 
@@ -368,7 +372,46 @@ def progress(vi, out, c):
                     win.close()
 
 
-SCENARIOS = {"focus": focus, "shortcut": shortcut, "preview": preview, "group": group, "progress": progress}
+def spacing(vi, out, c):
+    """#42: a full-size icon is as far from the bar as from the top of its plate."""
+    if not HIDDEN:
+        print("  SKIP  spacing resizes the panel: hidden desktop only")
+        return
+    icon = out / "square.png"
+    Image.new("RGB", (64, 64), (255, 0, 0)).save(icon)
+    win = None
+    try:
+        with FakeProgress(icon):
+            win = TestWindow()
+            c.check(win.wait(lambda s: s["active"], 6), "test window opens focused")
+            place(win.proc.pid, 200, 150, out, size=(600, 400))
+            for height in (34, 50, 48):         # 48 last: the hidden panel's own
+                set_panel_height(height)
+                button = test_button()
+                shot = out / "spacing.png"
+                screenshot(shot)
+                im = Image.open(shot).convert("RGB")
+                shot.unlink()
+                x, y, w, h = button.rect
+                im.crop((x - 8, y - 4, x + w + 8, y + h + 4)).resize(((w + 16) * 4, (h + 8) * 4), Image.NEAREST) \
+                    .save(out / f"spacing-{height}.png")
+                column = [im.getpixel((x + w // 2, y + dy)) for dy in range(h)]
+                red = [dy for dy, (r, g, b) in enumerate(column) if r > 200 and g < 60 and b < 60]
+                blue = [dy for dy, (r, g, b) in enumerate(column) if b > 150 and r < 120]
+                c.check(bool(red) and bool(blue), f"{height} px: icon and bar are found")
+                if not red or not blue:
+                    continue
+                above, below = min(red) - 2, min(blue) - max(red) - 1       # the plate starts 2 px down
+                c.check(below >= 2 and abs(above - below) <= 1,
+                        f"{height} px: the {len(red)} px icon has {above} px above and {below} px to the bar")
+    finally:
+        if win:
+            win.close()
+        icon.unlink(missing_ok=True)
+
+
+SCENARIOS = {"focus": focus, "shortcut": shortcut, "preview": preview, "group": group, "progress": progress,
+             "spacing": spacing}
 
 
 def main():

@@ -9,7 +9,7 @@ import tempfile
 import time
 
 from e2e import a11y
-from e2e.session import journal, now
+from e2e.session import HIDDEN, journal, now
 
 NOT_TASKS = ("Search", "Task View")       # optional Windows Modern buttons next to Start
 
@@ -58,6 +58,15 @@ def active_window():
     return line.split(marker, 1)[1].strip() if line else ""
 
 
+def set_panel_height(height):
+    """The first panel's thickness. Hidden desktop only: evaluateScript can
+    crash a plasmashell that has a panel without a screen."""
+    assert HIDDEN, "only on a hidden desktop"
+    subprocess.run(["busctl", "--user", "call", "org.kde.plasmashell", "/PlasmaShell", "org.kde.PlasmaShell",
+                    "evaluateScript", "s", f"panels()[0].height = {height};"], check=True, capture_output=True)
+    time.sleep(1.5)
+
+
 class FakeProgress:
     """Job progress on the test window's task button, as an app sends it.
 
@@ -73,7 +82,8 @@ class FakeProgress:
     APP_ID = "org.qt-project.qml"
     NAME = "Windows Modern progress test"   # a group's button is named after the app
 
-    def __init__(self):
+    def __init__(self, icon="system-file-manager"):
+        self.icon = icon
         self.desktop = pathlib.Path.home() / ".local/share/applications" / f"{self.APP_ID}.desktop"
 
     def __enter__(self):
@@ -81,7 +91,7 @@ class FakeProgress:
             raise RuntimeError(f"{self.desktop} exists already: not ours, not touching it")
         self.desktop.parent.mkdir(parents=True, exist_ok=True)
         self.desktop.write_text(f"[Desktop Entry]\nType=Application\nName={self.NAME}\n"
-                                "Exec=true\nIcon=system-file-manager\nNoDisplay=true\n")
+                                f"Exec=true\nIcon={self.icon}\nNoDisplay=true\n")
         subprocess.run(["kbuildsycoca6"], capture_output=True)
         return self
 

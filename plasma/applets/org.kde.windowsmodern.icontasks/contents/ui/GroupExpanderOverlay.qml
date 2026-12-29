@@ -19,7 +19,7 @@ KSvg.SvgItem {
     }
 
     // Icon-only groups already show a second plate (Task.qml's stackedWindows);
-    // Breeze's "+" badge would cover the bar under the icon.
+    // another Plasma style's badge (Breeze: a "+") would cover the bar under the icon.
     visible: parent.model.IsGroupParent && !parent.stackedWindows
 
     states: [

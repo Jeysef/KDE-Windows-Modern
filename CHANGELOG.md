@@ -30,6 +30,11 @@ the `Version` field shared by every component's metadata.
   is broken now, run `./install.sh systray` and `./install.sh icontasks`
   once more. A Plasma update that changes its own libraries can still
   need that.
+- **The Plasma style is used again on KDE Frameworks 6.33.** The new version
+  ignores styles described by the old `metadata.desktop` and silently shows
+  Breeze's panel, task buttons and popups instead; ours now has a
+  `metadata.json`. Run `./install.sh themes` if your task buttons are square
+  with a line on top.
 - Taskbar: every Plasma update put the stock taskbar back. A small service
   (`windows-modern-taskbar.service`) now moves it aside again at boot, or
   puts it back if ours can no longer load, so there is always a working
@@ -46,13 +51,16 @@ the `Version` field shared by every component's metadata.
   its backup now follows package updates.
 - Lock screen: "Show clock" and "Show media controls" in System Settings
   enable Apply, and turning the clock off works (#43, thanks
-  @Jumanjidev). Screen readers can read the time and date. "Hide clock when prompt is hidden" is gone: our prompt has
-  no clock, so it did nothing.
+  @Jumanjidev). Screen readers can read the time and date. "Hide
+  clock when prompt is hidden" is gone: our prompt has no clock, so it did
+  nothing.
 - Installer: a failed applet build shows the compiler's errors and where
   the full log is, and on image-based systems (Bazzite, Kinoite) it says
   up front that `/usr` is read-only (#41).
-- Taskbar: Plasma's "+" badge no longer covers the bar under an app with
-  several windows; the second plate already shows the group.
+- Taskbar: icons sit in the middle of the space above the bar instead of on
+  the bar, at every taskbar height (#42, thanks @Jumanjidev).
+- Taskbar: with other Plasma styles, their "+" badge no longer covers the bar
+  under an app with several windows; the second plate already shows the group.
 - Reinstalling the Start menu without being asked for a layout no longer
   copies the first Start button's layout to the others.
 - Taskbar: a job's progress (copying, moving, downloading) is a green bar
