@@ -302,7 +302,7 @@ Item {
                         text: (!root.thumbnailMode && root.title === appNameHeading.text && somethingVisible)
                               ? "" : root.title
                         color: Kirigami.Theme.textColor
-                        font.bold: toolTipDelegate.isGroup && toolTipDelegate.parentTask.model.IsActive && root.index == tasksModel.activeTask.row
+                        font.bold: toolTipDelegate.isGroup && (toolTipDelegate.parentTask?.model.IsActive ?? false) && root.index == tasksModel.activeTask.row
                         visible: root.orientation === ListView.Horizontal || text.length !== 0
                         textFormat: Text.PlainText
                     }
