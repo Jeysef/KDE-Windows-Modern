@@ -211,6 +211,13 @@ else
     fail "dependency selection test failed — run: tests/deps/test.sh"
 fi
 
+# KDE Frameworks 6.33 quietly uses Breeze for a style with only metadata.desktop.
+STYLE_OK=1
+for d in plasma/desktoptheme/*/; do
+    if [ ! -f "$d/metadata.json" ] || [ ! -f "$d/plasmarc" ]; then STYLE_OK=0; fail "$d needs metadata.json and plasmarc"; fi
+done
+[ "$STYLE_OK" -eq 0 ] || pass "Plasma styles have metadata.json (without it Plasma uses Breeze)"
+
 # ── After a Qt or Plasma update ─────────────────────────────────────
 if tests/update/test.sh >/dev/null 2>&1; then
     pass "after a Plasma update: broken plugins noticed, taskbar kept, greeter found (tests/update/test.sh)"

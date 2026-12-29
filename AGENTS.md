@@ -61,8 +61,10 @@ at the machine can keep working:
 - **The hidden desktop shares the system bus and sound**: do not toggle Wi-Fi,
   Bluetooth or volume there. `hidden.sh` blocks KDE Connect, which would show
   up on the person's phone as a second PC; block similar services too.
-- **An empty element no longer hides a theme graphic** (Plasma 6.8 with Qt
-  6.12 draws Breeze's instead, e.g. the "+" group badge): hide it in QML.
+- **A Plasma style that does not load is silently replaced by Breeze**, whole
+  (KDE Frameworks 6.33 does that to one with only `metadata.desktop`). The
+  colours stay close, so look at shapes: a square task button with its line
+  on top, or a "+" on groups, is Breeze.
 - **Native Qt menus close instantly under uinput input** (e.g. the
   taskbar's right-click menu); a real mouse works. Check those by hand.
 - **`spectacle --output` rewrites the user's settings**: Spectacle stores
