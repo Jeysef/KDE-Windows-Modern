@@ -12,16 +12,20 @@ each scenario. Fedora's default PAM stack has no pam_faillock, only a
 
   type-first  Type a password and Enter without touching the mouse first.
   retry       Enter a second wrong password right after the first failure.
+  clock-off   "Show clock" in System Settings, turned off, hides the clock
+              (#43; only on a hidden desktop, as it changes the setting).
   pointer-out Type, move the pointer off the lock window, press Enter
               (needs a second monitor; skipped otherwise).
 
 Usage: tests/lockscreen/e2e.py --shell SHELL_ID [SCENARIO ...]
+WM_OUT=DIR: where its picture goes (default /tmp/windows-modern-live/lockscreen).
 SHELL_ID is a Plasma/Shell package with our lockscreen/ (e.g. a copy of the
 installed overlay under ~/.local/share/plasma/shells/ with its own Id).
 """
 import argparse
 import os
 import pathlib
+import re
 import subprocess
 import sys
 import time
@@ -31,16 +35,18 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from evdev import ecodes as e  # noqa: E402
 
 from e2e import a11y  # noqa: E402
-from e2e.session import Checks  # noqa: E402
+from e2e.session import HIDDEN, Checks, screenshot  # noqa: E402
 from e2e.vinput import VirtualInput  # noqa: E402
 
 GREETER = "/usr/libexec/kscreenlocker_greet"
 APP = "kscreenlocker_greet"
 FAILED = "Unlocking failed"
+OUT = pathlib.Path(os.environ.get("WM_OUT", "/tmp/windows-modern-live/lockscreen"))
 
 
 class Greeter:
     def __init__(self, shell):
+        self.shell = shell
         env = {**os.environ, "LANGUAGE": "en", "LC_MESSAGES": "C.UTF-8"}
         self.proc = subprocess.Popen([GREETER, "--testing", "--shell", shell],
                                      stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, env=env)
@@ -94,6 +100,29 @@ def retry(vi, g, c):
     c.check(g.wait_failed(3), "a retry right after a failure reaches PAM")
 
 
+def clock_shown():
+    """Whether the lock screen shows a time such as 16:08 or 4:08 PM."""
+    return any(n.showing and re.fullmatch(r"\d{1,2}[:.]\d{2}( [AP]M)?", n.name) for n in a11y.nodes(APP))
+
+
+def clock_off(vi, g, c):
+    if not HIDDEN:
+        print("  SKIP  clock-off changes the lock screen's settings: hidden desktop only")
+        return
+    def idle():
+        vi.tap(e.KEY_ESC)               # the pointer woke the password prompt
+        time.sleep(2)
+    idle()
+    c.check(clock_shown(), "the clock shows by default")
+    g.close()
+    subprocess.run(["kwriteconfig6", "--file", "kscreenlockerrc", "--group", "Greeter", "--group", "LnF",
+                    "--group", "General", "--key", "alwaysShowClock", "false"], check=True)
+    g.__init__(g.shell)
+    idle()
+    screenshot(OUT / "clock-off.png")
+    c.check(not clock_shown(), "it is gone with \"Show clock\" off")
+
+
 def pointer_out(vi, g, c):
     out = subprocess.run(["kscreen-doctor", "-j"], capture_output=True, text=True).stdout
     if out.count('"enabled": true') < 2:
@@ -108,7 +137,7 @@ def pointer_out(vi, g, c):
     c.check(g.wait_failed(6), "Enter after the pointer left the window reaches PAM")
 
 
-SCENARIOS = {"type-first": type_first, "retry": retry, "pointer-out": pointer_out}
+SCENARIOS = {"type-first": type_first, "retry": retry, "clock-off": clock_off, "pointer-out": pointer_out}
 
 
 def main():

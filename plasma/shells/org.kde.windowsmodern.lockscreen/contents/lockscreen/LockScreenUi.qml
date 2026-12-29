@@ -208,7 +208,7 @@ Item {
             footer: footer
 
             clock: windowsClock
-            alwaysShowClock: true
+            alwaysShowClock: config.alwaysShowClock
         }
 
         // ── Dark overlay (Win11 lock dimming) ──
@@ -235,7 +235,9 @@ Item {
             height: childrenRect.height
 
             opacity: lockScreenRoot.loginUiActive ? 0.0 : 1.0
-            visible: opacity > 0
+            // Keeps its place when turned off in System Settings: the media
+            // controls sit below it.
+            visible: opacity > 0 && config.alwaysShowClock
 
             Behavior on opacity {
                 OpacityAnimator {
@@ -264,6 +266,8 @@ Item {
                 Text {
                     id: timeText
                     text: Qt.formatTime(new Date(), "HH:mm")
+                    Accessible.role: Accessible.StaticText
+                    Accessible.name: text
                     font.family: "Segoe UI"
                     font.weight: Font.DemiBold
                     font.pixelSize: 96
@@ -275,6 +279,8 @@ Item {
                 Text {
                     id: dateText
                     text: lockScreenRoot.dateLine(new Date())
+                    Accessible.role: Accessible.StaticText
+                    Accessible.name: text
                     font.family: "Segoe UI"
                     font.weight: Font.Normal
                     font.pixelSize: 24
