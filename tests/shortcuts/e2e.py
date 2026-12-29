@@ -33,7 +33,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from evdev import ecodes as e  # noqa: E402
 
 from e2e import a11y  # noqa: E402
-from e2e.session import Checks, kwin_call, screenshot  # noqa: E402
+from e2e.session import HIDDEN, Checks, kwin_call, screenshot  # noqa: E402
 from e2e.testwindow import TestWindow  # noqa: E402
 from e2e.vinput import VirtualInput  # noqa: E402
 
@@ -78,7 +78,15 @@ def showing(app, name):
 
 def pids(name):
     out = subprocess.run(["pgrep", "-x", name], capture_output=True, text=True, check=False).stdout.split()
-    return {int(p) for p in out}
+    # On a hidden desktop, only its own programs: yours run at the same time.
+    return {int(p) for p in out if not HIDDEN or f"WM_HIDDEN={HIDDEN}\0" in _environ(p)}
+
+
+def _environ(pid):
+    try:
+        return pathlib.Path(f"/proc/{pid}/environ").read_text(errors="replace")
+    except OSError:         # it has ended
+        return ""
 
 
 # ── Scenarios ─────────────────────────────────────────────────────────
@@ -172,6 +180,10 @@ def screenshot_key(vi, c, out):
 
 def snip(vi, c, out):
     before = set(SCREENSHOTS.glob("*")) if SCREENSHOTS.exists() else set()
+    if HIDDEN:              # Win+PrtSc's Spectacle lingers and would be reused
+        for pid in pids("spectacle"):
+            subprocess.run(["kill", str(pid)], check=False)
+        wait_for(lambda: not pids("spectacle"))
     old = pids("spectacle")
     press(vi, META, e.KEY_LEFTSHIFT, e.KEY_S)
     started = wait_for(lambda: pids("spectacle") - old)
@@ -185,13 +197,16 @@ def snip(vi, c, out):
 
 
 def task_manager(vi, c, out):
+    if HIDDEN and not pathlib.Path("/usr/share/applications/io.missioncenter.MissionCenter.desktop").exists():
+        print("  SKIP  Mission Center is not installed system-wide (the hidden desktop sees no Flatpaks)")
+        return
     old = pids("missioncenter")
     press(vi, e.KEY_LEFTCTRL, e.KEY_LEFTSHIFT, e.KEY_ESC)
     started = wait_for(lambda: pids("missioncenter") - old, timeout=10)
     time.sleep(2)
     screenshot(out / "task-manager.png")
     c.check(bool(started), "Ctrl+Shift+Esc opens Mission Center")
-    for pid in started or ():
+    for pid in () if HIDDEN else started or ():       # hidden.sh ends it; yours stays open
         subprocess.run(["kill", str(pid)], check=False)
 
 

@@ -9,6 +9,7 @@ import tempfile
 import time
 
 from e2e import a11y
+from e2e.session import journal, now
 
 NOT_TASKS = ("Search", "Task View")       # optional Windows Modern buttons next to Start
 
@@ -40,7 +41,7 @@ def task_buttons(include_buttons=False):
 
 def active_window():
     """resourceClass of KWin's active window ("" if none), via a one-off KWin script."""
-    marker = f"WM-ACTIVE-{time.time_ns()}"
+    since, marker = now(), f"WM-ACTIVE-{time.time_ns()}"
     js = pathlib.Path(tempfile.mkdtemp()) / "active.js"
     js.write_text(f'var w = workspace.activeWindow; console.info("{marker} " + (w ? w.resourceClass : ""));')
     call = ["dbus-send", "--session", "--print-reply", "--type=method_call", "--dest=org.kde.KWin", "/Scripting"]
@@ -49,11 +50,11 @@ def active_window():
                          capture_output=True, text=True).stdout.split()[-1]
     subprocess.run(["dbus-send", "--session", "--type=method_call", "--dest=org.kde.KWin",
                     f"/Scripting/Script{sid}", "org.kde.kwin.Script.run"])
-    time.sleep(0.4)
+    line, end = "", time.time() + 3
+    while not line and time.time() < end:
+        time.sleep(0.1)
+        line = next((l for l in reversed(journal(since)) if marker in l), "")
     subprocess.run([*call, "org.kde.kwin.Scripting.unloadScript", f"string:{name}"], capture_output=True)
-    log = subprocess.run(["journalctl", "--user", "--since", "-30s", "--no-pager", "-o", "cat"],
-                         capture_output=True, text=True).stdout
-    line = next((l for l in reversed(log.splitlines()) if marker in l), "")
     return line.split(marker, 1)[1].strip() if line else ""
 
 

@@ -6,7 +6,9 @@ positions are reached by homing to the top-left corner first.
 """
 
 import math
+import os
 import re
+import sys
 import time
 
 from evdev import UInput, ecodes as e
@@ -22,6 +24,10 @@ KEYS = [e.KEY_LEFTALT, e.KEY_LEFTMETA, e.KEY_TAB, e.KEY_ESC, e.KEY_ENTER, e.KEY_
 
 class VirtualInput:
     def __init__(self):
+        if not os.environ.get("WM_REAL_DESKTOP"):
+            sys.exit("This takes over your mouse and keyboard. Run it on a hidden desktop instead:\n"
+                     f"  tests/e2e/hidden.sh {' '.join(sys.argv)}\n"
+                     "or, to really use this desktop, set WM_REAL_DESKTOP=1.")
         caps = {e.EV_KEY: KEYS + [e.BTN_LEFT, e.BTN_RIGHT, e.BTN_MIDDLE], e.EV_REL: [e.REL_X, e.REL_Y, e.REL_WHEEL, e.REL_WHEEL_HI_RES]}
         self.ui = UInput(caps, name=DEVICE_NAME)
         self.pos = None
@@ -135,3 +141,7 @@ class VirtualInput:
 
     def close(self):
         self.ui.close()
+
+
+if os.environ.get("WM_HIDDEN"):      # on the hidden desktop: never the real mouse
+    from .fakeinput import FakeInput as VirtualInput  # noqa: E402,F811

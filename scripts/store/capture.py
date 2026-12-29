@@ -12,6 +12,7 @@ Usage: scripts/store/capture.py <out-dir>
 Writes desktop-<v>.png, quicksettings-<v>.png, clock-<v>.png,
 titlebar-<v>.png for v in dark, light. Hands off the mouse while it runs.
 """
+import os
 import pathlib
 import re
 import subprocess
@@ -26,6 +27,7 @@ from evdev import ecodes as e  # noqa: E402
 
 from e2e import a11y  # noqa: E402
 from e2e.session import kwin_call, kwin_reconfigure, screenshot  # noqa: E402
+os.environ.setdefault("WM_REAL_DESKTOP", "1")       # uses your mouse, see the usage above
 from e2e.vinput import VirtualInput  # noqa: E402
 
 VDM = ("org.kde.KWin", "/VirtualDesktopManager", "org.kde.KWin.VirtualDesktopManager")

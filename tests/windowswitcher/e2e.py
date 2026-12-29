@@ -46,7 +46,8 @@ try:
 except ImportError:
     sys.exit("python3-evdev is required (Fedora/Debian: python3-evdev)")
 
-from e2e.session import Checks, journal, kwin_reconfigure, screenshot  # noqa: E402
+from e2e.session import HIDDEN, Checks, journal, kwin_reconfigure, screenshot  # noqa: E402
+from e2e.testwindow import TestWindow  # noqa: E402
 from e2e.vinput import VirtualInput  # noqa: E402
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
@@ -145,6 +146,9 @@ def install_copy(package, layout_id):
 
 # ── Scenarios ──────────────────────────────────────────────────────────
 def scenario_open(vi, out, checks, since):
+    if HIDDEN:          # nothing is open there yet
+        windows = [TestWindow(), TestWindow()]
+        checks.check(all(w.wait(lambda s: s, 8) for w in windows), "two test windows open")
     vi.key(e.KEY_LEFTALT, True); time.sleep(0.15)
     vi.tap(e.KEY_TAB); time.sleep(1.0)
     try:

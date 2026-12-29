@@ -132,14 +132,21 @@ def preview_popup(vi, button, out):
     screenshot(shot)
     im = Image.open(shot).convert("RGB")
     shot.unlink()
-    row = button.rect[1] - 10                  # inside the popup's bottom margin
-    bg = im.getpixel((x, row))
     same = lambda p: all(abs(a - b) <= 3 for a, b in zip(p, bg))  # noqa: E731
-    left, right = x, x
-    while left > 0 and same(im.getpixel((left - 1, row))):
-        left -= 1
-    while right < im.width - 1 and same(im.getpixel((right + 1, row))):
-        right += 1
+    # How far above the button the margin is depends on the panel's height:
+    # it is the widest flat row there that is not the panel itself.
+    left = right = x
+    row = button.rect[1] - 10
+    for r in range(button.rect[1] - 14, button.rect[1]):
+        bg = im.getpixel((x, r))
+        a = b = x
+        while a > 0 and same(im.getpixel((a - 1, r))):
+            a -= 1
+        while b < im.width - 1 and same(im.getpixel((b + 1, r))):
+            b += 1
+        if right - left < b - a < im.width * 3 / 4:
+            left, right, row = a, b, r
+    bg = im.getpixel((x, row))
     top = row
     while top > 0 and same(im.getpixel((left + 4, top - 1))):
         top -= 1
@@ -182,7 +189,8 @@ def preview(vi, out, c):
         left, top, right, bottom = preview_popup(vi, button, out)
         vi.move_to(right - 5 * CARD_MARGIN, bottom - 6 * CARD_MARGIN, steps=8)   # the second card
         time.sleep(0.6)
-        vi.move_to(right - 2 * CARD_MARGIN - CLOSE_SIZE // 2, top + 2 * CARD_MARGIN + CLOSE_SIZE // 2, steps=6)
+        # Its centre is 16 to 27 px from the corner, depending on the popup's own margin.
+        vi.move_to(right - CLOSE_SIZE, top + CLOSE_SIZE, steps=6)
         time.sleep(0.5)
         vi.click()
         try:
@@ -259,6 +267,12 @@ def group(vi, out, c):
         time.sleep(1.0)
         two, profile = stacked(vi, out, "two")
         c.check(two, f"two windows: a rear plate behind the button (row {profile})")
+        # The bar under the icon is a thin line, not covered by Plasma's "+"
+        # group badge (a 9 px circle at 48 px).
+        picture = Image.open(out / "group-two.png").convert("RGB")      # 4x, 8 and 4 px of margin
+        mid, tall = picture.width // 2 // 4 * 4 + 2, picture.height // 4 - 8
+        lit = [y for y in range(tall * 3 // 4, tall) if max(picture.getpixel((mid, (y + 4) * 4 + 2))) > 120]
+        c.check(0 < len(lit) <= 5, f"the bar under the icon is not covered by a badge ({len(lit)} px high)")
 
         button = test_button()
         x, y = button.centre

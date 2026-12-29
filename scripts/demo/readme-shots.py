@@ -30,6 +30,7 @@ from gi.repository import Atspi  # noqa: E402
 
 from e2e import a11y  # noqa: E402
 from e2e.session import screenshot  # noqa: E402
+os.environ.setdefault("WM_REAL_DESKTOP", "1")       # uses your mouse, see the usage above
 from e2e.vinput import VirtualInput  # noqa: E402
 
 DEMO = ROOT / "scripts" / "demo" / "demo-session.sh"

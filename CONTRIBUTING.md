@@ -42,31 +42,33 @@ enforced in CI.
 On a machine with the applets installed, `./verify-all.sh --installed`
 additionally inspects the installed System Tray and Icon Tasks plugins.
 
-The Alt+Tab switcher has its own tests and a preview tool that run without
-KWin (against a mock `org.kde.kwin`):
+Headless QML suites, and a preview of the Alt+Tab switcher without KWin:
 
 ```bash
 tests/run-qml-tests.sh                       # every headless QML suite (tests/*/tst_*.qml)
 tests/windowswitcher/preview.sh dark 7 x.png # render a screenshot
-tests/panel/e2e.py --out shots/              # the panel in your running session
-tests/shortcuts/e2e.py --out shots/          # Windows shortcuts in your running session
-tests/snaplayouts/e2e.py --out shots/        # Snap Layouts: drags a test window to the top
-tests/windowswitcher/e2e.py --out shots/     # real Alt+Tab inside your running KWin
-tests/icontasks/e2e.py --out shots/          # taskbar: hover focus, Win+1..9
-tests/lockscreen/e2e.py --shell SHELL_ID     # lock screen in kscreenlocker's testing mode (never locks)
-tests/windowswitcher/e2e.py --scenario close-buttons --out shots/
 ```
 
-KWin caches the compiled QML of a switcher it has already shown for the
-whole session, so reinstalling the switcher does not change what Alt+Tab
-shows until you log out. `e2e.py` installs the current code under a one-off
-ID (a fresh compile), drives a virtual keyboard and mouse through uinput,
-saves screenshots, fails on any QML error KWin logs, and restores your
-setting. The `close-buttons` scenario opens three disposable windows and
-closes two of them from the switcher with the mouse. `--package DIR` runs a
-scenario against other code (e.g. a `git archive` of an older commit) to
-confirm a test fails where it should. It needs `python3-evdev`, access to
-`/dev/uinput`, and Spectacle.
+Live tests press real keys and click in a real Plasma session, on a **hidden
+desktop**: a second KWin that draws to memory, with its own home and its own
+mouse. You can keep working, and nothing needs to be installed first; it runs
+this repository's code (build the C++ applets once with `scripts/build-applet.sh`,
+otherwise the installed ones are used).
+
+```bash
+tests/live.sh                                # everything, about 80 seconds
+tests/live.sh --out shots/ panel icontasks   # some suites, screenshots in shots/
+tests/e2e/hidden.sh tests/panel/e2e.py --out shots/ clock     # one scenario
+tests/e2e/hidden.sh python3 your-script.py   # anything else (tests/e2e/ has the helpers)
+WM_HIDDEN_KEEP=1 tests/e2e/hidden.sh …       # keep its home and log to look at
+```
+
+They need `python3-evdev`, `python3-gobject` and Pillow. The hidden desktop is
+a fresh one (one 1920×1080 screen, a 48 px panel). To check your own desktop,
+your panel size or two screens, set `WM_REAL_DESKTOP=1` and run the test
+directly: it then takes over the mouse and keyboard through `/dev/uinput`.
+`tests/windowswitcher/e2e.py --package DIR` tests other code, e.g. a
+`git archive` of an older commit, to confirm that a test fails where it should.
 
 For QML changes, also run `qmllint` (`/usr/lib64/qt6/bin/qmllint` on Fedora)
 on the files you touched and don't add new warnings.
