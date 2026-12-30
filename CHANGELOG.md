@@ -6,6 +6,8 @@ the `Version` field shared by every component's metadata.
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-30
+
 ### Added
 
 - **Bazzite, Kinoite and other systems with a read-only `/usr` get the
