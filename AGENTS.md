@@ -31,6 +31,18 @@ at the machine can keep working:
   and `plasmashell`.
 - Use `pkexec` for anything that needs root. Never build as root.
 
+## Writing on GitHub
+
+Issues, comments and reviews go out under the maintainer's account, but they
+are not the maintainer's words:
+
+- **Say who wrote it.** End every comment with "Written by Claude Opus" (or
+  whichever model you are), so mistakes are not blamed on the maintainer.
+- **Write like a person, briefly.** A few plain sentences: what was wrong,
+  what to do now, what is still open. No bold lead-ins, no headed sections,
+  no bullet list where a sentence does, no tour of the internals unless they
+  asked. Never imitate the maintainer or speak of their feelings.
+
 ## Traps
 
 - **KWin caches compiled QML by file path for the whole session.**
