@@ -14,6 +14,8 @@
 #  Usage: tests/e2e/hidden.sh COMMAND [ARGS...]
 #    tests/e2e/hidden.sh tests/panel/e2e.py --out /tmp/shots clock
 #    WM_HIDDEN_KEEP=1 …     keep the temp folder (home, log.txt)
+#    WM_HOME_APPLETS=1 …    as on Bazzite: Plasma's own taskbar is there, ours
+#                           is in the home folder (scripts/home-applets.sh)
 #
 #  Shared with the real session: the system bus (Wi-Fi, Bluetooth and
 #  battery status) and sound. Tests must not switch those.
@@ -36,6 +38,7 @@ if [ "${1:-}" != --inside ]; then
     status=0
     systemd-run --user --quiet --pipe --wait --collect --unit="$unit" --working-directory="$PWD" \
         --property=TimeoutStopSec=3 --setenv=PATH="$PATH" --setenv=WM_HIDDEN="$tmp" \
+        --setenv=WM_HOME_APPLETS="${WM_HOME_APPLETS:-0}" \
         "$repo/tests/e2e/hidden.sh" --inside "$@" </dev/null & wait $! || status=$?
     exit "$status"
 fi
@@ -76,6 +79,20 @@ for a in "$repo"/plasma/applets/*/; do
     fi
 done
 export QT_PLUGIN_PATH="$WM_HIDDEN/plugins"
+if [ "${WM_HOME_APPLETS:-0}" = 1 ]; then
+    stock=/var/lib/windows-modern/backup/plasmoids/org.kde.plasma.icontasks
+    if [ ! -d /usr/share/plasma/plasmoids/org.kde.plasma.icontasks ]; then
+        [ -d "$stock" ] || { echo "no stock taskbar package to test against"; exit 1; }
+        mkdir -p "$WM_HIDDEN/stock/plasma/plasmoids"
+        cp -r "$stock" "$WM_HIDDEN/stock/plasma/plasmoids/"
+        export XDG_DATA_DIRS="$XDG_DATA_DIRS:$WM_HIDDEN/stock"
+    fi
+    for so in "$WM_HIDDEN"/plugins/plasma/applets/*.so; do
+        id="$(basename "$so" .so)"
+        "$repo/scripts/home-applets.sh" install "$id" "$so" "$repo/plasma/applets/org.kde.windowsmodern.${id##*.}/metadata.json"
+    done
+    export QT_PLUGIN_PATH="$data/windows-modern/plugins"
+fi
 ln -s "$repo"/plasma/look-and-feel/* "$data/plasma/look-and-feel/"
 cp -r "$repo"/plasma/desktoptheme/* "$data/plasma/desktoptheme/"     # Plasma does not follow links here
 ln -s "$repo"/plasma/windowswitcher/* "$data/kwin/tabbox/"

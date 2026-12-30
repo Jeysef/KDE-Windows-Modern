@@ -8,6 +8,13 @@ set -euo pipefail
 APP_ID="org.kde.windowsmodern.systemtray"
 PLUGIN_DIR="$(bash "$(dirname "$0")/../../../scripts/qt-plugin-dir.sh" || echo /usr/lib64/qt6/plugins)"
 SO_PATH="${PLUGIN_DIR}/plasma/applets/${APP_ID}.so"
+HOME_APPLETS="$(dirname "$0")/../../../scripts/home-applets.sh"
+IN_HOME=0
+# In the home folder on image-based systems (read-only /usr).
+if [ -f "$(bash "$HOME_APPLETS" path "$APP_ID")" ] || bash "$HOME_APPLETS" needed; then
+    IN_HOME=1
+    SO_PATH="$(bash "$HOME_APPLETS" path "$APP_ID")"
+fi
 KPACKAGE_PATH="/usr/share/plasma/plasmoids/${APP_ID}"
 LOCAL_KPACKAGE="$HOME/.local/share/plasma/plasmoids/${APP_ID}"
 LAYOUT_FILE="$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc"
@@ -68,6 +75,15 @@ if [ -f "$SO_PATH" ]; then
     else
         fail "Plugin does NOT load (Qt or Plasma was updated since it was built):"
         echo "       $(head -1 <<< "$problems")"
+    fi
+fi
+
+# In the home folder: plasmashell has to be told where to look
+if [ "$IN_HOME" = 1 ]; then
+    if [[ "$(systemctl --user show plasma-plasmashell.service -p Environment 2>/dev/null)" == *"${SO_PATH%/plasma/applets/*}"* ]]; then
+        pass "Plasma loads applets from the home folder"
+    else
+        fail "Plasma does not look in ${SO_PATH%/plasma/applets/*}"
     fi
 fi
 

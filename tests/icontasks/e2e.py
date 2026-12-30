@@ -98,7 +98,7 @@ def shortcut(vi, out, c):
         time.sleep(1.0)                                  # its task button appears
         buttons = task_buttons()
         names = [b.name for b in buttons]
-        index = next((i for i, n in enumerate(names) if "WM-SHORTCUTS-E2E" in n or n.lower().startswith("qml")), None)
+        index = next((i for i, n in enumerate(names) if "WM-SHORTCUTS-E2E" in n or "qml" in n.lower()), None)
         c.check(index is not None and index < 9, f"test window has a taskbar button among the first 9 ({names})")
         if index is None or index >= 9:
             return
@@ -173,7 +173,7 @@ def preview(vi, out, c):
         time.sleep(1.0)
         # The narrowest match: AT-SPI can also report a node spanning the row.
         button = min((b for b in task_buttons()
-                      if "WM-SHORTCUTS-E2E" in b.name or b.name.lower().startswith("qml")),
+                      if "WM-SHORTCUTS-E2E" in b.name or "qml" in b.name.lower()),
                      key=lambda b: b.rect[2], default=None)
         c.check(button is not None, f"the test windows have a taskbar button ({[b.name[:20] for b in task_buttons()]})")
         if button is None:
@@ -215,7 +215,7 @@ def test_button():
     """The test windows' task button (the narrowest match: AT-SPI can also
     report a node spanning the row), or None."""
     return min((b for b in task_buttons()
-                if "WM-SHORTCUTS-E2E" in b.name or b.name.lower().startswith("qml") or b.name == FakeProgress.NAME),
+                if "WM-SHORTCUTS-E2E" in b.name or "qml" in b.name.lower() or b.name == FakeProgress.NAME),
                key=lambda b: b.rect[2], default=None)
 
 

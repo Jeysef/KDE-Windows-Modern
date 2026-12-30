@@ -19,9 +19,9 @@ fi
 
 if [ -x "$dir/dev.sh" ]; then
     if ! ( cd "$dir" && bash dev.sh ); then
-        err "System Tray build failed — missing build dependencies or compiler."
-        warn "The panel will use the stock Plasma system tray instead."
-        warn "To install build deps and retry, see the README (System Tray section)."
+        err "System Tray was not installed; the reason is above."
+        warn "The panel keeps Plasma's own system tray."
+        prebuilt_hint
         exit 1
     fi
 else

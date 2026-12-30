@@ -31,17 +31,13 @@ detect_paths() {
     KPACKAGE_DIR="/usr/share/plasma/plasmoids/${APP_ID}"
 }
 
-# ── Can it be installed at all? ───────────────────────────────────
-# Image-based systems (Bazzite, Kinoite, SteamOS) have a read-only /usr:
-# say so before a long build that could not be installed (#41).
 detect_paths
-if [[ ",$(findmnt -no OPTIONS -T "$PLUGIN_DST" 2>/dev/null)," == *,ro,* ]]; then
-    err "$PLUGIN_DST is read-only."
-    err "This looks like an image-based system (Bazzite, Kinoite, SteamOS...), where"
-    err "compiled applets like this one cannot be added to /usr. The rest of Windows"
-    err "Modern installs in your home folder and works without this applet."
-    exit 1
-fi
+# ── /usr, or the home folder? ─────────────────────────────────────
+# Image-based systems (Bazzite, Kinoite, SteamOS) have a read-only /usr;
+# Plasma loads the applet from the home folder there (#41).
+HOME_APPLETS="$SRC_DIR/../../../scripts/home-applets.sh"
+IN_HOME=0
+if bash "$HOME_APPLETS" needed; then IN_HOME=1; fi
 
 # ── Build ─────────────────────────────────────────────────────────
 # WM_PREBUILT_SO: a prebuilt plugin (from a release) to install instead
@@ -59,6 +55,9 @@ fi
 info "Installing..."
 PLUGIN_SRC="${WM_PREBUILT_SO:-$BUILD_DIR/lib/plasma/applets/${APP_ID}.so}"
 
+if [ "$IN_HOME" = 1 ]; then
+    bash "$HOME_APPLETS" install "$APP_ID" "$PLUGIN_SRC" "$SRC_DIR/metadata.json"
+else
 # Paths go in as arguments to a quoted heredoc, so quotes, $ or backticks
 # in them (e.g. in the checkout path) cannot change what root runs.
 pkexec bash -s -- "$PLUGIN_DST" "$PLUGIN_SRC" "$KPACKAGE_DIR" <<'INSTALLEOF'
@@ -72,6 +71,7 @@ command -v restorecon >/dev/null && restorecon "$PLUGIN_DST/$(basename "$PLUGIN_
 [ -n "$KPACKAGE_DIR" ] && rm -rf "$KPACKAGE_DIR"
 echo "Installed."
 INSTALLEOF
+fi
 
 # ── Stop plasmashell (layout repairs need it stopped) ───────────
 info "Stopping plasmashell..."
@@ -105,6 +105,9 @@ if grep -q "^plugin=org\.kde\.plasma\.systemtray$" "$LAYOUT_FILE" 2>/dev/null; t
     info "Replacing the stock system tray in your panels..."
     sed -i "s/^plugin=org\.kde\.plasma\.systemtray$/plugin=${APP_ID}/" "$LAYOUT_FILE"
 fi
+
+# An install in the home folder (home-applets.sh) would win over the one in /usr.
+[ "$IN_HOME" = 1 ] || bash "$HOME_APPLETS" remove "$APP_ID"
 
 # Also prune local copies (stale .so in ~/.local/lib* takes precedence over /usr)
 rm -rf "$HOME/.local/share/plasma/plasmoids/${APP_ID}" 2>/dev/null || true

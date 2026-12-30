@@ -12,6 +12,13 @@ set -euo pipefail
 APP_ID="org.kde.plasma.icontasks"
 PLUGIN_DIR="$(bash "$(dirname "$0")/../../../scripts/qt-plugin-dir.sh" || echo /usr/lib64/qt6/plugins)"
 SO_PATH="${PLUGIN_DIR}/plasma/applets/${APP_ID}.so"
+HOME_APPLETS="$(dirname "$0")/../../../scripts/home-applets.sh"
+IN_HOME=0
+# In the home folder on image-based systems (read-only /usr).
+if [ -f "$(bash "$HOME_APPLETS" path "$APP_ID")" ] || bash "$HOME_APPLETS" needed; then
+    IN_HOME=1
+    SO_PATH="$(bash "$HOME_APPLETS" path "$APP_ID")"
+fi
 KPACKAGE_PATH="/usr/share/plasma/plasmoids/${APP_ID}"
 KPACKAGE_BACKUP="/var/lib/windows-modern/backup/plasmoids/${APP_ID}"
 LOCAL_KPACKAGE="$HOME/.local/share/plasma/plasmoids/${APP_ID}"
@@ -41,6 +48,7 @@ for stale in "$HOME/.local/lib64/qt6/plugins/plasma/applets/${APP_ID}.so" \
              "$HOME/.local/lib64/qt6/plugins/plasma/applets/org.kde.windowsmodern.icontasks.so" \
              "$HOME/.local/lib/qt6/plugins/plasma/applets/org.kde.windowsmodern.icontasks.so" \
              "$LOCAL_KPACKAGE"; do
+    if [ "$IN_HOME" = 1 ] && [ "$stale" = "$LOCAL_KPACKAGE" ]; then continue; fi   # ours, see 3
     if [ -e "$stale" ]; then
         fail "Stale local copy shadows the system plugin: $stale"
         STALE=1
@@ -48,8 +56,15 @@ for stale in "$HOME/.local/lib64/qt6/plugins/plasma/applets/${APP_ID}.so" \
 done
 [ "$STALE" -eq 0 ] && pass "No stale local copies"
 
-# 3. Stock KPackage must be moved aside (it shadows the fork's .so)
-if [ -f "$SO_PATH" ]; then
+# 3. Stock KPackage must be moved aside (it shadows the fork's .so); in the
+# home folder our own package hides it instead (scripts/home-applets.sh)
+if [ -f "$SO_PATH" ] && [ "$IN_HOME" = 1 ]; then
+    if [ -f "$LOCAL_KPACKAGE/contents/ui/main.qml" ]; then
+        pass "Our package hides the stock taskbar"
+    else
+        fail "No package at $LOCAL_KPACKAGE: Plasma shows its own taskbar"
+    fi
+elif [ -f "$SO_PATH" ]; then
     if [ -d "$KPACKAGE_PATH" ]; then
         fail "Stock KPackage present at $KPACKAGE_PATH (a distro update may have restored it)"
         echo "       Re-run ./install.sh icontasks to move it aside again."
@@ -99,11 +114,20 @@ if [ -f "$SO_PATH" ]; then
 fi
 
 # 7. The boot service that repeats step 3 after Plasma updates
-if command -v systemctl &>/dev/null; then
+if [ "$IN_HOME" = 0 ] && command -v systemctl &>/dev/null; then
     if systemctl is-enabled --quiet windows-modern-taskbar.service 2>/dev/null; then
         pass "Stays the taskbar after Plasma updates (windows-modern-taskbar.service)"
     else
         fail "windows-modern-taskbar.service is not enabled: the next Plasma update brings the stock taskbar back"
+    fi
+fi
+
+# In the home folder: plasmashell has to be told where to look
+if [ "$IN_HOME" = 1 ]; then
+    if [[ "$(systemctl --user show plasma-plasmashell.service -p Environment 2>/dev/null)" == *"${SO_PATH%/plasma/applets/*}"* ]]; then
+        pass "Plasma loads applets from the home folder"
+    else
+        fail "Plasma does not look in ${SO_PATH%/plasma/applets/*}"
     fi
 fi
 

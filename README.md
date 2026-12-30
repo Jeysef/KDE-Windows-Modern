@@ -698,10 +698,20 @@ when ours does not load.
 
 ### Bazzite, Kinoite and other image-based systems
 
-The System Tray, Icon Tasks and the login screen are compiled programs that
-install to `/usr`, which is read-only there, so they are not available. The
-themes, icons, Start menu, clock and lock screen go to your home folder and
-work.
+`/usr` is read-only there, so the System Tray and Icon Tasks install into
+your home folder instead (`~/.local/share/windows-modern/plugins`), and
+Plasma is told to look there. Everything else but the login screen goes to
+your home folder anyway; the login screen replaces a system file and is not
+available.
+
+Use the zip of the [latest release](https://github.com/Jeysef/KDE-Windows-Modern/releases/latest):
+it has both applets ready-made for current Fedora versions, so you do not
+need to layer a compiler and development packages. The installer does not
+layer anything itself; if Kvantum is missing (application style), it prints
+the `rpm-ostree` command.
+
+If a system update ever stops the taskbar from loading, you get Plasma's own
+until you run `./install.sh icontasks` again.
 
 ### Window borders look wrong after install
 

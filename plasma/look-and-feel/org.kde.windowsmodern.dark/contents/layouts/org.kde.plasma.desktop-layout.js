@@ -80,7 +80,10 @@ function createWindowsModernPanel(screenId) {
     tasks.currentConfigGroup = new Array("General");
     // Pinned like Windows 11's default taskbar: File Explorer, the browser,
 //    the Store (Plasma's preferred file manager and browser, and Discover).
-tasks.writeConfig("launchers", "preferred://filemanager,preferred://browser,applications:org.kde.discover.desktop");
+// The app store this system has: a missing one would leave a blank icon.
+var stores = ["org.kde.discover.desktop", "io.github.kolunmi.Bazaar.desktop", "org.gnome.Software.desktop"].filter(applicationExists);
+tasks.writeConfig("launchers", ["preferred://filemanager", "preferred://browser"].concat(
+    stores.slice(0, 1).map(function (app) { return "applications:" + app; })).join(","));
     tasks.writeConfig("showOnlyCurrentScreen", "false");
     tasks.writeConfig("showOnlyCurrentDesktop", "false");
     tasks.writeConfig("showOnlyCurrentActivity", "false");

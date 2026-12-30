@@ -58,6 +58,7 @@ otherwise the installed ones are used).
 ```bash
 tests/live.sh                                # everything, about 80 seconds
 tests/live.sh --out shots/ panel icontasks   # some suites, screenshots in shots/
+tests/bazzite.sh                             # a first install on real Bazzite, in a container (13 GB image)
 tests/e2e/hidden.sh tests/panel/e2e.py --out shots/ clock     # one scenario
 tests/e2e/hidden.sh python3 your-script.py   # anything else (tests/e2e/ has the helpers)
 WM_HIDDEN_KEEP=1 tests/e2e/hidden.sh …       # keep its home and log to look at

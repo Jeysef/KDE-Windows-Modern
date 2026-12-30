@@ -220,7 +220,7 @@ done
 
 # ── After a Qt or Plasma update ─────────────────────────────────────
 if tests/update/test.sh >/dev/null 2>&1; then
-    pass "after a Plasma update: broken plugins noticed, taskbar kept, greeter found (tests/update/test.sh)"
+    pass "after a Plasma update: broken plugins noticed, taskbar kept (also in the home folder), greeter found (tests/update/test.sh)"
 else
     fail "update test failed — run: tests/update/test.sh"
 fi

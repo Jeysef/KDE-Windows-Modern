@@ -6,6 +6,35 @@ the `Version` field shared by every component's metadata.
 
 ## [Unreleased]
 
+### Added
+
+- **Bazzite, Kinoite and other systems with a read-only `/usr` get the
+  system tray and the taskbar too** (#41). Both install into the home
+  folder there, without a password, and Plasma's own taskbar comes back by
+  itself if an update stops ours from loading. Releases have both applets
+  ready-made for these systems, so nothing has to be layered for them.
+  `tests/live.sh homeapplets` runs the taskbar this way;
+  `tests/bazzite.sh` installs everything on the real Bazzite image.
+
+### Fixed
+
+- **"Everything" sets up the panel and the wallpaper again.** With both C++
+  applets installed, Plasma was stopped at the moment the installer asked it
+  for our panel layout and wallpaper, and the request was lost without an
+  error: you kept your old panel. If that happened to you, run
+  `./install.sh lookfeel`.
+- A dropped download is tried again. Before, one lost connection while
+  fetching the ready-made applets led to a build, and to "cmake: command not
+  found" without a compiler.
+- Without Kvantum, applications keep the Breeze style instead of Qt's bare
+  one.
+- The taskbar pins the app store you have (Discover, Bazaar or GNOME
+  Software); without Discover there was a blank icon.
+- A C++ applet that could not be installed was always reported as "missing
+  build dependencies or compiler", even after a successful build (#41).
+- A ready-made plugin that does not load on your system is no longer
+  installed; the applet is built instead.
+
 ## [1.3.1] - 2026-12-29
 
 ### Added

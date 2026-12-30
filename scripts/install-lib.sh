@@ -166,13 +166,26 @@ cursor_theme_installed() {
     return 1
 }
 
+# download <url> <file>, in up to four tries. Returns 2 when the file does
+# not exist there, 1 when the connection failed.
+download() {
+    local url="$1" dest="$2" code try
+    for try in 1 2 3 4; do
+        code="$(curl -sfL --connect-timeout 15 --speed-limit 1000 --speed-time 20 \
+            -o "$dest" -w '%{http_code}' "$url" 2>/dev/null)" && return 0
+        case "$code:$url" in 404:*|*:file://*) return 2 ;; esac
+        [ "$try" -eq 4 ] || sleep "$try"
+    done
+    return 1
+}
+
 install_cursor_theme() {
     cursor_theme_installed && return 0
     [ "$UID" -ne 0 ] || return 0
     step "Cursor theme: fetching $CURSOR_THEME (GPL-3.0)"
     local tmp dst="$HOME/.local/share/icons/$CURSOR_THEME"
     tmp="$(mktemp -d)"
-    if curl -sfL -o "$tmp/c.tar.gz" "$CURSOR_URL" \
+    if download "$CURSOR_URL" "$tmp/c.tar.gz" \
        && echo "$CURSOR_SHA256  $tmp/c.tar.gz" | sha256sum -c --status \
        && tar -xzf "$tmp/c.tar.gz" -C "$tmp" --wildcards '*/dist/*'; then
         ensure_dir "$dst"
@@ -200,7 +213,8 @@ PREBUILT_REPO_URL="https://github.com/Jeysef/KDE-Windows-Modern/releases/downloa
 plugin_platform_key() {
     command -v rpm &>/dev/null || return 0
     local id ver plasma qt
-    id="$(. /etc/os-release && echo "${ID:-}")"; ver="$(. /etc/os-release && echo "${VERSION_ID:-}")"
+    # Bazzite and other Fedora derivatives ship Fedora's Plasma and Qt.
+    id="$(. /etc/os-release && case " ${ID_LIKE:-} " in *" fedora "*) echo fedora ;; *) echo "${ID:-}" ;; esac)"; ver="$(. /etc/os-release && echo "${VERSION_ID:-}")"
     plasma="$(rpm -q --qf '%{VERSION}' plasma-workspace-libs 2>/dev/null)" || return 0
     qt="$(rpm -q --qf '%{VERSION}' qt6-qtbase 2>/dev/null)" || return 0
     [ -n "$id" ] && [ -n "$ver" ] && echo "${id}${ver}-plasma${plasma}-qt${qt}-$(uname -m)"
@@ -231,15 +245,29 @@ prebuilt_available() {
         tag="$(release_tag)"; [ -n "$tag" ] || return 1
         base="$PREBUILT_REPO_URL/$tag"
     fi
-    curl -sfIL -o /dev/null "$base/windows-modern-plugins-${key}.tar.gz" 2>/dev/null \
-        || [ -f "${base#file://}/windows-modern-plugins-${key}.tar.gz" ]
+    local sums; sums="$(mktemp)"
+    download "$base/SHA256SUMS" "$sums" || true
+    if grep -qF " windows-modern-plugins-${key}.tar.gz" "$sums"; then rm -f "$sums"; return 0; fi
+    rm -f "$sums"; return 1
+}
+
+# After a failed build: the ways that need no compiler, or how to get one.
+prebuilt_hint() {
+    local key; key="$(plugin_platform_key)"
+    if [[ "$key" == fedora* ]] && [ -z "$(release_tag)" ]; then
+        warn "Releases bring it ready-made for current Fedora systems (Bazzite and Kinoite"
+        warn "too), so no compiler is needed: use the zip of the latest release."
+        warn "https://github.com/Jeysef/KDE-Windows-Modern/releases/latest"
+    else
+        warn "Build packages: see the README (System Tray section)."
+    fi
 }
 
 # fetch_prebuilt_plugin <applet-id> <dest.so>: download this platform's
 # build, check it against the release's SHA256SUMS and extract <applet-id>.so.
 # Returns non-zero (quietly) when there is no usable prebuilt plugin.
 fetch_prebuilt_plugin() {
-    local applet="$1" dest="$2" key tag base file tmp
+    local applet="$1" dest="$2" key tag base file tmp rc=0
     key="$(plugin_platform_key)"; [ -n "$key" ] || return 1
     if [ -n "${WM_PREBUILT_URL:-}" ]; then
         base="$WM_PREBUILT_URL"
@@ -250,7 +278,9 @@ fetch_prebuilt_plugin() {
     fi
     file="windows-modern-plugins-${key}.tar.gz"
     tmp="$(mktemp -d)"
-    if ! curl -sfL -o "$tmp/$file" "$base/$file" || ! curl -sfL -o "$tmp/SHA256SUMS" "$base/SHA256SUMS"; then
+    { download "$base/$file" "$tmp/$file" && download "$base/SHA256SUMS" "$tmp/SHA256SUMS"; } || rc=$?
+    if [ "$rc" -ne 0 ]; then
+        [ "$rc" -eq 2 ] || warn "Could not download the ready-made plugin (connection problem). Run this again to retry; building it here instead."
         rm -rf "$tmp"; return 1
     fi
     if ! (cd "$tmp" && grep -F " $file" SHA256SUMS | sha256sum -c --status); then
@@ -259,6 +289,10 @@ fetch_prebuilt_plugin() {
     fi
     if ! tar -xzf "$tmp/$file" -C "$tmp" "$applet.so" 2>/dev/null \
        && ! tar -xzf "$tmp/$file" -C "$tmp" "./$applet.so" 2>/dev/null; then
+        rm -rf "$tmp"; return 1
+    fi
+    if ! "$SRC_DIR/scripts/binary-loads.sh" "$tmp/$applet.so" >/dev/null; then
+        warn "The prebuilt plugin does not load on this system — building from source instead."
         rm -rf "$tmp"; return 1
     fi
     mkdir -p "$(dirname "$dest")"
@@ -290,6 +324,13 @@ install_packages() {
     done
     [ "${#missing[@]}" -eq 0 ] && { step "Already installed: $*"; return 0; }
     local cmd
+    # Image-based systems: a package becomes part of the system image and needs
+    # a restart, so that is left to you.
+    if [ -e /run/ostree-booted ]; then
+        warn "Missing: ${missing[*]}"
+        warn "To add them:  rpm-ostree install ${missing[*]}   then restart the computer."
+        return 1
+    fi
     # zypper first: openSUSE can have dnf installed too.
     if command -v zypper &>/dev/null; then cmd="zypper --non-interactive install"
     elif command -v dnf &>/dev/null; then cmd="dnf install -y --skip-unavailable"
@@ -302,6 +343,23 @@ install_packages() {
     step "Installing ${missing[*]} (password prompt)..."
     # shellcheck disable=SC2086  # $cmd is a command line on purpose
     pkexec $cmd "${missing[@]}"
+}
+
+# Start Plasma Shell if it is stopped, and wait until it takes requests. The
+# C++ applets' installers leave it stopped in batch mode, and a layout or
+# wallpaper sent to a stopped shell is lost without an error.
+ensure_plasmashell() {
+    [ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ] || return 0
+    command -v busctl &>/dev/null || return 0
+    if ! pgrep -u "$UID" -x plasmashell >/dev/null 2>&1; then restart_plasmashell; fi
+    local i
+    for i in {1..50}; do
+        # Its desktops exist: it has finished loading.
+        if grep -q '[1-9]' <<< "$(busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell \
+                evaluateScript s 'print(desktops().length)' 2>/dev/null)"; then return 0; fi
+        sleep 0.2
+    done
+    warn "Plasma Shell does not answer; the panel layout and wallpaper may not be applied."
 }
 
 # Apply a global theme. Usage: apply_lookandfeel <theme-id> [reset]
@@ -318,6 +376,7 @@ apply_lookandfeel() {
         warn "plasma-apply-lookandfeel not found — apply manually in System Settings."
         return 0
     fi
+    ensure_plasmashell
     info "Applying $id ${reset_flag:+with layout reset}..."
     plasma-apply-lookandfeel -a "$id" $reset_flag
     # No splash screen. A global theme cannot ask for that: applying one
@@ -338,6 +397,12 @@ apply_kvantum_engine() {
     command -v kwriteconfig6 &>/dev/null || return 0
     local style="kvantum"
     [ "$variant" = "dark" ] && style="kvantum-dark"
+    # Without Kvantum, Qt would fall back to its own bare style.
+    if [ ! -e "$(bash "$SRC_DIR/scripts/qt-plugin-dir.sh")/styles/libkvantum.so" ]; then
+        warn "Kvantum is not installed: applications keep the Breeze style. Install it, then"
+        warn "run ./install.sh lookfeel."
+        style="Breeze"
+    fi
     step "Setting Application Style → $style"
     kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle "$style"
 }

@@ -82,6 +82,9 @@ If you have an old copy of the plugin at
 the system one, and your changes will appear to have no effect. The install
 scripts above remove these stale copies automatically.
 
+On systems with a read-only `/usr` the plugin is installed in the home folder
+on purpose, in a folder of its own: see `scripts/home-applets.sh`.
+
 ## Pre-compiled Binary Distribution
 
 After building, the only runtime artifact is:

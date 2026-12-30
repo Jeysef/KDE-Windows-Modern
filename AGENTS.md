@@ -141,3 +141,11 @@ at the machine can keep working:
   (stock taskbar, hovered icons lightened) until the next boot, when
   `windows-modern-taskbar.service` moves it aside. Check `/proc/$(pgrep -x plasmashell)/maps`
   for which `.so` is loaded.
+- **Read the reporter's whole log before answering an issue.** #41's log said
+  "Built target" and then "Read-only file system"; the first answer blamed a
+  hidden compiler error and called home-folder applets impossible. Try the
+  claim first; for Bazzite with `tests/bazzite.sh`.
+- **The live suites start from a home that is already set up**, so they miss
+  installer bugs. After changing `install.sh` or `scripts/install-*.sh`, run
+  `tests/bazzite.sh` (a real first install, about 3 minutes) and look at
+  `desktop.png`.

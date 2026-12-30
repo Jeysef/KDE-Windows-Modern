@@ -3,6 +3,8 @@
 #   - binary-loads.sh notices a plugin that no longer loads
 #   - windows-modern-taskbar.sh moves the restored stock taskbar aside, or
 #     puts it back when our plugin does not load
+#   - home-applets.sh (read-only /usr, #41) installs, gives way to the stock
+#     taskbar when ours does not load, and leaves nothing behind
 #   - greeter-lib.sh finds the login screen on Fedora, Arch and Debian (#40)
 # `ldd` is faked: "broken" in the file's name means it does not load.
 set -euo pipefail
@@ -21,7 +23,11 @@ else
     echo "	libQt6Qml.so.6 => /lib64/libQt6Qml.so.6 (0x0)"
 fi
 LDD
-chmod +x "$tmp/bin/ldd"
+cat > "$tmp/bin/systemctl" <<'CTL'
+#!/bin/bash
+[[ "$*" != *show-environment* ]] || echo "QT_PLUGIN_PATH=${FAKE_PLUGIN_PATH:-}"
+CTL
+chmod +x "$tmp/bin/ldd" "$tmp/bin/systemctl"
 export PATH="$tmp/bin:$PATH"
 touch "$tmp/ok.so" "$tmp/broken.so"
 
@@ -51,6 +57,37 @@ if [ -e "$WM_ROOT/$stock" ] || [ ! -e "$WM_ROOT/$backup" ]; then fail "nothing c
 [ -e "$WM_ROOT/$backup/metadata.json" ] || fail "its backup is kept"
 "$hook" "$tmp/broken.so" >/dev/null
 [ -e "$WM_ROOT/$stock/metadata.json" ] || fail "and it stays"
+
+# ── The applets in the home folder ──
+home_applets() { HOME="$tmp/my home" "$repo/scripts/home-applets.sh" "$@"; }
+tray=org.kde.windowsmodern.systemtray taskbar=org.kde.plasma.icontasks
+link="$tmp/my home/.local/share/plasma/plasmoids/$taskbar"
+dropin="$tmp/my home/.config/systemd/user/plasma-plasmashell.service.d/windows-modern.conf"
+WM_HOME_APPLETS=1 home_applets needed || fail "WM_HOME_APPLETS=1 uses the home folder"
+! WM_HOME_APPLETS=0 home_applets needed || fail "WM_HOME_APPLETS=0 does not"
+home_applets install "$tray" "$tmp/ok.so" "$repo/plasma/applets/$tray/metadata.json"
+[ ! -e "$link" ] || fail "the tray needs no package"
+FAKE_PLUGIN_PATH=/opt/other home_applets install "$taskbar" "$tmp/ok.so" \
+    "$repo/plasma/applets/org.kde.windowsmodern.icontasks/metadata.json"
+[ "$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["KPlugin"]["Id"])' "$link/metadata.json")" = "$taskbar" ] \
+    || fail "our package has the stock taskbar's ID"
+[ -f "$link/contents/ui/main.qml" ] || fail "our package is complete, or Plasma takes the stock one"
+grep -q "QT_PLUGIN_PATH=.*my home.*/plugins:/opt/other\"" "$dropin" || fail "plasmashell gets our folder and keeps others"
+[ -f "$(home_applets path "$taskbar")" ] || fail "the plugin is where 'path' says"
+
+# An update breaks it: Plasma's taskbar until it is rebuilt.
+sed -i 's/\*broken\*/*icontasks*/' "$tmp/bin/ldd"
+HOME="$tmp/my home" bash "$tmp/my home/.local/share/windows-modern/home-applets.sh" check
+[ ! -e "$link" ] || fail "our package goes when the plugin does not load"
+sed -i 's/\*icontasks\*/*broken*/' "$tmp/bin/ldd"
+home_applets check
+[ -e "$link" ] || fail "and returns when it loads again"
+
+home_applets remove "$taskbar"
+[ ! -L "$link" ] || fail "uninstalled: Plasma's taskbar"
+[ -f "$dropin" ] || fail "the tray still needs the drop-in"
+home_applets remove "$tray"
+[ -z "$(find "$tmp/my home" -type f -o -type l)" ] || fail "nothing is left behind"
 
 # ── The login screen's path ──
 greeter() (

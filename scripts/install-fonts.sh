@@ -60,7 +60,7 @@ else
     if ! has_font "Selawik"; then
         step "Segoe UI is not installed: fetching Selawik (Microsoft, OFL)"
         tmp="$(mktemp -d)"
-        if curl -sfL -o "$tmp/selawik.zip" "$SELAWIK_URL" \
+        if download "$SELAWIK_URL" "$tmp/selawik.zip" \
            && echo "$SELAWIK_SHA256  $tmp/selawik.zip" | sha256sum -c --status; then
             ensure_dir "$FONT_DIR"
             python3 -I -c '

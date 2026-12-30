@@ -30,8 +30,7 @@ install_component() {
         bash "$script" || {
             FAILED_COMPONENTS+=("$name")
             err "Component '$name' failed — continuing with remaining components."
-            err "If this is a C++ applet (systray/icontasks), install build deps and re-run:"
-            err "  ./install.sh $name"
+            err "To try only this one again:  ./install.sh $name"
         }
     else
         err "Unknown component: $name (no script at $script)"

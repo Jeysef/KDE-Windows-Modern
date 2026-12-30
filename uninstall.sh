@@ -154,6 +154,7 @@ uninstall_component() {
             info "Start Menu uninstalled."
             ;;
         systray|systemtray)
+            bash "$SCRIPT_DIR/scripts/home-applets.sh" remove org.kde.windowsmodern.systemtray
             rm_path "$(detect_systray_so_dir)/org.kde.windowsmodern.systemtray.so"
             rm_path "/usr/share/plasma/plasmoids/org.kde.windowsmodern.systemtray"
             rm_path "$HOME/.local/share/plasma/plasmoids/org.kde.windowsmodern.systemtray"
@@ -175,6 +176,7 @@ uninstall_component() {
             rm_path "/etc/systemd/system/graphical.target.wants/windows-modern-taskbar.service" \
                     "/etc/systemd/system/windows-modern-taskbar.service" \
                     "/usr/local/libexec/windows-modern-taskbar.sh"
+            bash "$SCRIPT_DIR/scripts/home-applets.sh" remove org.kde.plasma.icontasks
             rm_path "$(detect_systray_so_dir)/org.kde.plasma.icontasks.so"
             restore_backup "/var/lib/windows-modern/backup/plasmoids/org.kde.plasma.icontasks" \
                            "/usr/share/plasma/plasmoids/org.kde.plasma.icontasks"
